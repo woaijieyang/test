@@ -1,6 +1,6 @@
 {
   "description": "Content fingerprints for the preserved R2R runtime assets, shared interfaces and R2R teaching pools. These hashes are an integrity contract, not a release comparison.",
-  "file_count": 194,
+  "file_count": 195,
   "files": [
     {
       "path": "adapter/README.md",
@@ -20,7 +20,7 @@
     },
     {
       "path": "generator/dataset_rules/r2r_en.md",
-      "git_blob_sha1": "f9ed77aafd34284785c2153ad74d7d259698a547"
+      "git_blob_sha1": "383e16a892e536d28d5b8348396198e22755a75f"
     },
     {
       "path": "generator/dataset_rules/r2r_repair_examples.json",
@@ -232,7 +232,7 @@
     },
     {
       "path": "host/compile.py",
-      "git_blob_sha1": "7cb76a0622970db803f177d317a6c6887aef9caf"
+      "git_blob_sha1": "9ffaafa56c52278ccb58f80388fdc08f45faa094"
     },
     {
       "path": "host/r2r/__init__.py",
@@ -241,6 +241,10 @@
     {
       "path": "host/r2r/phase_teaching.py",
       "git_blob_sha1": "36c0ad95e3ee1fd9d899834363465a4317b7911e"
+    },
+    {
+      "path": "host/r2r/quantity.py",
+      "git_blob_sha1": "c19705a15b4aeeca3c4ce2afb9833c98460bff6e"
     },
     {
       "path": "host/r2r/relations.py",
@@ -260,7 +264,7 @@
     },
     {
       "path": "host/run.py",
-      "git_blob_sha1": "ea35c6821c7c0e573e331f5f61eb50c86e42989a"
+      "git_blob_sha1": "b85fc459caadd56a201311cd9b512e07656c252a"
     },
     {
       "path": "host/template_selector.py",
@@ -288,7 +292,7 @@
     },
     {
       "path": "reviewer/dataset_rules/r2r_en.md",
-      "git_blob_sha1": "df03eea948b5a79a08fcd436a707022e706418a4"
+      "git_blob_sha1": "44d21da9f2cae6020d2bac0a8264c22d7c891e79"
     },
     {
       "path": "reviewer/dataset_rules/r2r_recheck_examples.json",
@@ -716,7 +720,7 @@
     },
     {
       "path": "tools/r2r_authoring/integrate.py",
-      "git_blob_sha1": "7f36acbcc97af68647fa8ab1992c679b66f16e29"
+      "git_blob_sha1": "dbc4ca3496dd3a2952eddc518dded7c39c7c0a10"
     },
     {
       "path": "tools/r2r_authoring/metadata.py",

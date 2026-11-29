@@ -92,6 +92,7 @@ def prompt_components_metadata(role, phase, profile):
             root/"shared/dataset_rules/r2r_en.md",
             root/role/"dataset_rules/r2r_en.md",
         ])
+        paths.append(root/"host/r2r/quantity.py")
         paths.extend([root/"host/r2r/selection.py", root/"host/r2r/teaching.py", root/"host/r2r/relations.py",
                       root/"host/r2r/teaching_index.json",
                       root/"generator/templates_manifest.json", root/"reviewer/templates_manifest.json"])

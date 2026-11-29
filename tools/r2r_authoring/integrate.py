@@ -103,7 +103,21 @@ def expected():
     out[p]=rxr_workflow(s)
     # README and documentation are human-maintained, never reconstructed from history.
     from tools.r2r_authoring.runtime_layout import extend
-    return extend(out)
+    out = extend(out)
+    # Quantity guidance is source-scoped and implemented solely in host.r2r.
+    # Reconstruct both runtime hooks exactly; unregistered compiler drift still fails.
+    out['host/compile.py'] = replace(out['host/compile.py'],
+        "(d/'dataset_rules/r2r_en.md').read_text(encoding='utf-8')",
+        '_r2r_role_guidance(role, original_instruction)')
+    out['host/compile.py'] = replace(out['host/compile.py'],
+        "        parts.append(f'R2R ROLE GUIDANCE [{role}/dataset_rules/r2r_en.md]:\\n' +",
+        "        from host.r2r.quantity import _r2r_role_guidance\n" +
+        "        parts.append(f'R2R ROLE GUIDANCE [{role}/dataset_rules/r2r_en.md]:\\n' +")
+    out['host/run.py'] = replace(out['host/run.py'],
+        '        paths.extend([root/"host/r2r/selection.py",',
+        '        paths.append(root/"host/r2r/quantity.py")\n' +
+        '        paths.extend([root/"host/r2r/selection.py",')
+    return out
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--write',action='store_true');args=p.parse_args();changed=[]
