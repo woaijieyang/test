@@ -88,6 +88,9 @@ def repair_diagnostic(row,number):
     for c in a['source_coverage']:
         c['status']='altered_or_missing' if c['requirement_id']==rid else 'covered'
         if c['requirement_id']==rid:c['candidate_evidence']=[ev]
+        # Preserved requirements must cite their own unchanged candidate actions.
+        elif c['requirement_id'] in {2:('SRC-02','SRC-03'),3:('SRC-02',),13:('SRC-02','SRC-03','SRC-05','SRC-06')}.get(number,()):
+            c['candidate_evidence']=[evidence(stages,0,c['source_quote'])]
     issues={'L1_source_coverage':(problem,[0]),layer:(problem,[0]),'L6_route_readback':(repair,[0])}
     if related:issues['L3_stage_checks']=(problem,[0])
     levels(a,issues,len(stages))

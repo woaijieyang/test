@@ -192,4 +192,38 @@ class ComplementaryRanking(unittest.TestCase):
                     for span in spans:self.assertEqual(q[span['start']:span['end']],span['quote'])
 
 
+
+
+
+class DiagnosticEvidenceOwnership(unittest.TestCase):
+    def test_preserved_diagnostic_requirements_cite_their_own_action(self):
+        # Authored semantic fixtures only. A quote merely occurring elsewhere
+        # in a candidate does not cover this requirement. This is deliberately
+        # not a runtime substring rule: faithful paraphrases remain valid.
+        fixtures = {
+            'R2R-DIAG-02': {
+                'SRC-02': 'Walk into the doorway that is next to the short lamp.',
+                'SRC-03': 'Make a right and walk past the framed wall art into the locker room.'},
+            'R2R-DIAG-03': {
+                'SRC-02': 'Turn the corner to the left and walk into the room with wooden walls that is completely empty except for a ceiling lamp.'},
+            'R2R-DIAG-13': {
+                'SRC-02': 'Turn right at the table.',
+                'SRC-03': 'Turn left between the couch and the kitchen area.',
+                'SRC-05': 'Go left of the family photos into the bedroom.',
+                'SRC-06': 'Stop just inside the doorway.'}}
+        examples = bank('reviewer')
+        for tid, expected in fixtures.items():
+            case = examples[tid]
+            source = case['review_input']['original_instruction']
+            candidate = case['review_input']['candidate']['subtasks'][0]
+            coverage = {r['requirement_id']: r for r in case['expected_review']['source_coverage']}
+            for rid, quote in expected.items():
+                with self.subTest(template=tid, requirement=rid):
+                    self.assertEqual(coverage[rid]['source_quote'], quote)
+                    self.assertIn(quote, source)
+                    self.assertIn(quote, candidate)
+                    self.assertEqual(coverage[rid]['status'], 'covered')
+                    self.assertEqual(coverage[rid]['candidate_evidence'],
+                                     [{'subtask_index': 0, 'quote': quote}])
+
 if __name__=='__main__':unittest.main()
