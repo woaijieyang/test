@@ -64,3 +64,50 @@ inputs are unchanged. The resulting 1190 -> 1202 successful episodes in the
 1839-generation/navigation experiment. All target failures and loss 277 remain.
 The 102-case diagnostic includes all 62 OT cases and 40 off-type success controls;
 the diagnostic resampling losses 201/202 and semantic risk 107 remain documented.
+
+
+## Terminal-motion ordinal-step coverage (OS-motion v0)
+
+The same G-P2-A3-OS guidance now also reaches understandable terminal-motion
+forms such as "Go up the first step" and "Step to the third step down and stop".
+Only host/r2r/quantity.py changes runtime behavior. No guidance paragraph,
+Reviewer criterion, schema, template, Actor or evaluator is changed. The source
+predicate contains no episode IDs, GT, candidate scores or result lookup. Its
+negative boundaries exclude before/between placements, later goals, independent
+prior stops and conditional branches. All 98 previously accepted source cases
+retain byte-identical four-phase system prompts; only nine additional Generator
+sources change, verified over the full 1839 x 4 corpus.
+
+All nine matching corpus records were covered: five original failures improve
+0/5 -> 2/5 (241,1064); all four original successes remain 4/4. Twenty previously
+undispatched off-type success controls retain 19/20, with loss 144 retained and
+reviewed. The numeric gates were fixed before outputs. Five-case navigation is
+four fresh runs plus one strict exact-input reuse; protection is fourteen fresh
+plus ten strict reuses. All twelve new native jobs passed independent audits.
+CLI produced 58 G0/R0 calls with zero technical or semantic repairs. Nonpreferred
+but faithful splits remain reported: 241 recovered with two stages, while 1065
+keeps the exact original failing Actor text. Do not claim all outputs follow
+whole-source KEEP or that all remaining failures are numerical semantic errors.
+
+For 144, unchanged scientific Generator input was resampled from "Then turn
+left" to "Turn left". Stage order remains expressed. First model output differs
+at frame44 under equal images/preprocessing/decoding/rest-prompt; first primitive
+action differs at step69. The aligned after-poses remain different for the next
+57 common steps. This is behavioral evidence, not an invented online stage
+switch, landmark identification or attribution of the complete loss to Then.
+Reviewer passed and Renderer preserved G0 English. This episode does not load
+the new quantity gate, and no global connective/format rule is introduced for it.
+
+Combined stair types cover 41 cases: 26/41 -> 34/41, retaining all 26 original
+successes. Together with ordinal-object62 and quantitative-repair4, the fixed
+source update set has 107 cases: 66/107 -> 80/107, retaining 65/66, with prior loss
+277 still present. There are 15 recoveries and one loss. The other 1732 approved
+inputs remain original. The resulting 1190 -> 1204 successful inputs out of1839
+is an exact-input metrics-reuse calculation, not fresh full-corpus regeneration
+or navigation. Diagnostic off-type losses remain visible rather than cherry-picked.
+
+The corpus coverage ledger distinguishes 477 source lexical candidates from
+674 older broad associations (including next/next-to). Neither count is a count
+of confirmed semantic errors. Other four requested error categories remain
+unchanged. Source-code publication preserves original experimental source IDs
+and receipts; prompt-equivalence proof does not relabel them as new generation.

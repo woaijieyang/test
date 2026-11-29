@@ -1,6 +1,7 @@
 """Source-only quantity guidance routing; no output rewriting or ID lookup.
 
-Predicates and role-guidance bytes are retained from measured QOT-R2.
+Core guidance and predicates follow measured QOT-R2. The documented terminal-motion
+ordinal-step gate adds source coverage without changing its original 98 prompts.
 """
 import re
 from pathlib import Path
@@ -47,6 +48,23 @@ def _ordinal_count_event_roles(text):
     return roles
 
 
+ORDINAL_STAIR_MOTION_GOAL_PATTERN = re.compile('\\b(?:walk|go|step|climb|head|move|reach)\\b[^.!?]{0,45}\\b(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|\\d+(?:st|nd|rd|th))\\s+(?:step|stair)s?\\b', re.I)
+ORDINAL_STAIR_MOTION_GOAL_TAIL = re.compile('(?:\\s+(?:up|down|going\\s+up|going\\s+down))?\n    (?:\\s+from\\s+(?:the\\s+)?(?:top|bottom|landing))?\n    [\\s,;]*(?:(?:and\\s+)?(?:then\\s+)?(?:stop|wait)(?:\\s+(?:here|there))?\n    |stick\\s+around\\s+here\\s+and\\s+wait)?[\\s.!?]*$', re.I | re.X)
+
+def _ordinal_stair_motion_goal(text):
+    """Terminal motion to one ordinal step; before/between and later goals excluded."""
+    if re.search(r'\b(?:if|otherwise)\b', text, re.I):
+        return False
+    for match in ORDINAL_STAIR_MOTION_GOAL_PATTERN.finditer(text):
+        prefix=text[:match.start()]
+        if re.search(r'\b(?:stop|wait|stand|stay)\b', prefix, re.I):
+            continue
+        if re.search(r'\b(?:before|between|without|not|never|stop|wait|stand|stay)\b',match.group(),re.I):
+            continue
+        if ORDINAL_STAIR_MOTION_GOAL_TAIL.fullmatch(text[match.end():]):
+            return True
+    return False
+
 def _r2r_role_guidance(role, text):
     guide = (ROOT/role/'dataset_rules/r2r_en.md').read_text(encoding='utf-8')
     count_event = ''
@@ -61,7 +79,7 @@ def _r2r_role_guidance(role, text):
     if role == 'generator' and ORDINAL_STAIR_SPECIALIST in guide:
         base, specialist = guide.split(ORDINAL_STAIR_SPECIALIST, 1)
         match = re.search(ORDINAL_STAIR_PATTERN, text or '', re.I)
-        if not match or re.search(r'\b(?:stop|wait|stand|stay|if|otherwise)\b', (text or '')[:match.start()], re.I) or re.search(r'\b(?:go|walk|continue|turn|enter|leave|exit|climb|descend|return|if|otherwise)\b', (text or '')[match.end():], re.I):
+        if (not match or re.search(r'\b(?:stop|wait|stand|stay|if|otherwise)\b', (text or '')[:match.start()], re.I) or re.search(r'\b(?:go|walk|continue|turn|enter|leave|exit|climb|descend|return|if|otherwise)\b', (text or '')[match.end():], re.I)) and not _ordinal_stair_motion_goal(text or ''):
             guide = base
         else:
             guide = base + specialist
