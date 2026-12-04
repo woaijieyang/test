@@ -281,8 +281,11 @@ def compile_prompt(role,phase='initial',*,profile,examples=True,
         parts.append('R2R DATASET-SPECIFIC RULES [shared/dataset_rules/r2r_en.md]:\n' +
                      (ROOT/'shared/dataset_rules/r2r_en.md').read_text(encoding='utf-8'))
         from host.r2r.quantity import _r2r_role_guidance
-        parts.append(f'R2R ROLE GUIDANCE [{role}/dataset_rules/r2r_en.md]:\n' +
-                     _r2r_role_guidance(role, original_instruction))
+        role_guidance = _r2r_role_guidance(role, original_instruction)
+        if role == 'generator':
+            from host.r2r.reference_frame import source_scoped_guidance
+            role_guidance = source_scoped_guidance(role_guidance, original_instruction)
+        parts.append(f'R2R ROLE GUIDANCE [{role}/dataset_rules/r2r_en.md]:\n' + role_guidance)
     if profile == 'rxr-en-us':
         parts.append('RXR SHARED SEMANTIC RULES [shared/dataset_rules/rxr_en_us.md]:\n' +
                      (ROOT/'shared/dataset_rules/rxr_en_us.md').read_text(encoding='utf-8'))
@@ -356,6 +359,11 @@ def compile_prompt(role,phase='initial',*,profile,examples=True,
         parts.append('R2R PHASE-SPECIFIC ADVICE CONTRASTS: prior R0 advice below is intentionally fallible. Transfer the independent source check, not the mistaken advice; expected_output obeys the current phase schema.')
         from host.r2r.phase_teaching import phase_examples
         parts.extend(canonical(e) for e in phase_examples(role, phase))
+    if profile == 'r2r-en' and role == 'generator':
+        from host.r2r.placement_owner import guidance as placement_guidance
+        placement_owner = placement_guidance(original_instruction)
+        if placement_owner:
+            parts.append('R2R GENERATOR PLACEMENT RELATION OWNERSHIP:\n' + placement_owner)
     if profile == 'r2r-en':
         parts.append('ACTIVE OUTPUT SCHEMA for this phase (JSON only):\n'+canonical(schema))
     parts.append('ACTUAL INPUT: process only the current independent user message. Do not import a training example into this route. Return the ACTIVE schema JSON object.')

@@ -6,7 +6,15 @@ from host.compile import ROOT,build
 from host.template_selector import library
 from host.r2r.selection import select_bundle
 from evaluation.smoke24 import smoke
-from examples.demo import main as demo
+from runpy import run_path
+
+
+def demo():
+    # `examples` is a generic namespace and may be shadowed by an installed
+    # regular package. Always execute this repository's maintained fixture demo.
+    namespace=run_path(str(ROOT/'examples/demo.py'),run_name='r2r_repository_offline_demo')
+    return namespace['main']()
+
 PARENT='081db4b9ea0712ff720c137fe96c240c26f7b15c'
 EVALUATED='9dd24a655a845d59698e835c0326fbf73db5fbb8'
 

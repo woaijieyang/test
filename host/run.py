@@ -93,6 +93,12 @@ def prompt_components_metadata(role, phase, profile):
             root/role/"dataset_rules/r2r_en.md",
         ])
         paths.append(root/"host/r2r/quantity.py")
+        if role == "generator":
+            paths.extend([root/"host/r2r/placement_owner.py", root/role/"dataset_rules/r2r_placement_owner.md"])
+        if role == "generator":
+            paths.extend([root/"host/r2r/reference_frame.py",
+                          root/"generator/dataset_rules/r2r_reference_frame.md",
+                          root/"generator/dataset_rules/r2r_exit_relative_frame.md"])
         paths.extend([root/"host/r2r/selection.py", root/"host/r2r/teaching.py", root/"host/r2r/relations.py",
                       root/"host/r2r/teaching_index.json",
                       root/"generator/templates_manifest.json", root/"reviewer/templates_manifest.json"])

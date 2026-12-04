@@ -1,6 +1,6 @@
 {
   "description": "Content fingerprints for the preserved R2R runtime assets, shared interfaces and R2R teaching pools. These hashes are an integrity contract, not a release comparison.",
-  "file_count": 195,
+  "file_count": 201,
   "files": [
     {
       "path": "adapter/README.md",
@@ -21,6 +21,18 @@
     {
       "path": "generator/dataset_rules/r2r_en.md",
       "git_blob_sha1": "383e16a892e536d28d5b8348396198e22755a75f"
+    },
+    {
+      "path": "generator/dataset_rules/r2r_exit_relative_frame.md",
+      "git_blob_sha1": "d9239a0cc3a6a62b49cd42806a4cca82738157f6"
+    },
+    {
+      "path": "generator/dataset_rules/r2r_placement_owner.md",
+      "git_blob_sha1": "a8dba5f58d4014ea86f9922cb823ce6d76172e24"
+    },
+    {
+      "path": "generator/dataset_rules/r2r_reference_frame.md",
+      "git_blob_sha1": "feafa1202ac03f13acdbe7c625aab07f95f9c81a"
     },
     {
       "path": "generator/dataset_rules/r2r_repair_examples.json",
@@ -232,7 +244,7 @@
     },
     {
       "path": "host/compile.py",
-      "git_blob_sha1": "9ffaafa56c52278ccb58f80388fdc08f45faa094"
+      "git_blob_sha1": "e0add5b6d645b9a893027345966abdea6596a3de"
     },
     {
       "path": "host/r2r/__init__.py",
@@ -243,8 +255,16 @@
       "git_blob_sha1": "36c0ad95e3ee1fd9d899834363465a4317b7911e"
     },
     {
+      "path": "host/r2r/placement_owner.py",
+      "git_blob_sha1": "5fd960397dfec95d4d37e3aa70e6e59a09d27290"
+    },
+    {
       "path": "host/r2r/quantity.py",
       "git_blob_sha1": "884255ab6d77159885d33cef995da95cb1396d61"
+    },
+    {
+      "path": "host/r2r/reference_frame.py",
+      "git_blob_sha1": "48924a19c383146745e58da0d10bb7e1de060b84"
     },
     {
       "path": "host/r2r/relations.py",
@@ -264,7 +284,7 @@
     },
     {
       "path": "host/run.py",
-      "git_blob_sha1": "b85fc459caadd56a201311cd9b512e07656c252a"
+      "git_blob_sha1": "4726dfdaf2237e69a5495a75a98c27f14c33f67e"
     },
     {
       "path": "host/template_selector.py",
@@ -651,6 +671,10 @@
       "git_blob_sha1": "7f73ba6ccccf1a83d367dea28757d18fc18236c1"
     },
     {
+      "path": "tests/r2r/test_frame_freeze.py",
+      "git_blob_sha1": "bb6b3ecde5840abf01e042091d7c505f5305773d"
+    },
+    {
       "path": "tests/r2r/test_full_dynamic.py",
       "git_blob_sha1": "59f2732f4760fe462a2a0f58a447c94be23c29fe"
     },
@@ -720,7 +744,7 @@
     },
     {
       "path": "tools/r2r_authoring/integrate.py",
-      "git_blob_sha1": "dbc4ca3496dd3a2952eddc518dded7c39c7c0a10"
+      "git_blob_sha1": "b182e0f48f62df73ccfe1c2872e4e4031fd41cc0"
     },
     {
       "path": "tools/r2r_authoring/metadata.py",
@@ -740,7 +764,7 @@
     },
     {
       "path": "tools/r2r_authoring/publish.py",
-      "git_blob_sha1": "503ba1df3925dfd21486260b9a6d11f0c63b08a3"
+      "git_blob_sha1": "42665bb4739b723cbefe795db68eda3698720633"
     },
     {
       "path": "tools/r2r_authoring/regression.py",
@@ -764,7 +788,7 @@
     },
     {
       "path": "tools/r2r_authoring/smoke.py",
-      "git_blob_sha1": "05103324f848cc00187dbf26c380b67715f86846"
+      "git_blob_sha1": "20e7aaa16ac4d3ad3a6bc54d3f91d5c291678005"
     },
     {
       "path": "tools/r2r_authoring/source_inventory.json",

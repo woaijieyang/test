@@ -117,6 +117,15 @@ def expected():
         '        paths.extend([root/"host/r2r/selection.py",',
         '        paths.append(root/"host/r2r/quantity.py")\n' +
         '        paths.extend([root/"host/r2r/selection.py",')
+    # H51 continuity: original reference-frame hooks; no other C3 trial guidance.
+    out['host/compile.py'] = replace(out['host/compile.py'],
+        "        parts.append(f'R2R ROLE GUIDANCE [{role}/dataset_rules/r2r_en.md]:\\n' +\n                     _r2r_role_guidance(role, original_instruction))\n",
+        "        role_guidance = _r2r_role_guidance(role, original_instruction)\n        if role == 'generator':\n            from host.r2r.reference_frame import source_scoped_guidance\n            role_guidance = source_scoped_guidance(role_guidance, original_instruction)\n        parts.append(f'R2R ROLE GUIDANCE [{role}/dataset_rules/r2r_en.md]:\\n' + role_guidance)\n")
+    out['host/run.py'] = replace(out['host/run.py'],
+        '        paths.append(root/"host/r2r/quantity.py")\n',
+        '        paths.append(root/"host/r2r/quantity.py")\n        if role == "generator":\n            paths.extend([root/"host/r2r/reference_frame.py",\n                          root/"generator/dataset_rules/r2r_reference_frame.md",\n                          root/"generator/dataset_rules/r2r_exit_relative_frame.md"])\n')
+    out['host/compile.py'] = replace(out['host/compile.py'], "    if profile == 'r2r-en':\n        parts.append('ACTIVE OUTPUT SCHEMA for this phase (JSON only):\\n'+canonical(schema))", "    if profile == 'r2r-en' and role == 'generator':\n        from host.r2r.placement_owner import guidance as placement_guidance\n        placement_owner = placement_guidance(original_instruction)\n        if placement_owner:\n            parts.append('R2R GENERATOR PLACEMENT RELATION OWNERSHIP:\\n' + placement_owner)\n    if profile == 'r2r-en':\n        parts.append('ACTIVE OUTPUT SCHEMA for this phase (JSON only):\\n'+canonical(schema))")
+    out['host/run.py'] = replace(out['host/run.py'], '        paths.append(root/"host/r2r/quantity.py")', '        paths.append(root/"host/r2r/quantity.py")\n        if role == "generator":\n            paths.extend([root/"host/r2r/placement_owner.py", root/role/"dataset_rules/r2r_placement_owner.md"])')
     return out
 
 def main():
