@@ -25,6 +25,7 @@ EXACT.update({'evaluation/r2r_replay.py','tests/__init__.py','generator/dataset_
 EXACT.update({'generator/dataset_rules/r2r_reference_frame.md',
               'generator/dataset_rules/r2r_placement_owner.md',
               'generator/dataset_rules/r2r_exit_relative_frame.md'})
+EXACT.add('reviewer/dataset_rules/r2r_identity_source_facts.md')
 PREFIX=('r2r/','r2r_authoring/','host/r2r/','tests/r2r/','tools/r2r_authoring/','generator/templates/R2R/','reviewer/templates/R2R/','docs/R2R_','provenance/r2r_')
 
 def out(*args,cwd=ROOT):return subprocess.check_output(args,cwd=cwd,text=True).strip()

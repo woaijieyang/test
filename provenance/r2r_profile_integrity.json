@@ -1,6 +1,6 @@
 {
   "description": "Content fingerprints for the preserved R2R runtime assets, shared interfaces and R2R teaching pools. These hashes are an integrity contract, not a release comparison.",
-  "file_count": 201,
+  "file_count": 204,
   "files": [
     {
       "path": "adapter/README.md",
@@ -244,11 +244,15 @@
     },
     {
       "path": "host/compile.py",
-      "git_blob_sha1": "e0add5b6d645b9a893027345966abdea6596a3de"
+      "git_blob_sha1": "0c8acd8c50927a0ea26d81be8915bf4a02d91e29"
     },
     {
       "path": "host/r2r/__init__.py",
       "git_blob_sha1": "a376df65c2e762ae1192cca9c16fd3ca611192d2"
+    },
+    {
+      "path": "host/r2r/identity_source_facts.py",
+      "git_blob_sha1": "d5da859369122e7b1f84671a271851680cfc6e06"
     },
     {
       "path": "host/r2r/phase_teaching.py",
@@ -284,7 +288,7 @@
     },
     {
       "path": "host/run.py",
-      "git_blob_sha1": "4726dfdaf2237e69a5495a75a98c27f14c33f67e"
+      "git_blob_sha1": "2e30e79e85d99ceb2e1fe3ddeb471dba1b3fb46d"
     },
     {
       "path": "host/template_selector.py",
@@ -313,6 +317,10 @@
     {
       "path": "reviewer/dataset_rules/r2r_en.md",
       "git_blob_sha1": "44d21da9f2cae6020d2bac0a8264c22d7c891e79"
+    },
+    {
+      "path": "reviewer/dataset_rules/r2r_identity_source_facts.md",
+      "git_blob_sha1": "1f83225e0cecc42768452387abd5baa1b6d2d666"
     },
     {
       "path": "reviewer/dataset_rules/r2r_recheck_examples.json",
@@ -695,6 +703,10 @@
       "git_blob_sha1": "bb4df117743db59bc59a79b48bb36d2b332e47df"
     },
     {
+      "path": "tests/r2r/test_source_fact_isolation.py",
+      "git_blob_sha1": "e6b4483f0308b9fb3be3424135ecce6a9c09a0ed"
+    },
+    {
       "path": "tests/r2r/test_stability.py",
       "git_blob_sha1": "2e7b52487b58bddaba4aae73a803ce38aa1ea4f9"
     },
@@ -744,7 +756,7 @@
     },
     {
       "path": "tools/r2r_authoring/integrate.py",
-      "git_blob_sha1": "b182e0f48f62df73ccfe1c2872e4e4031fd41cc0"
+      "git_blob_sha1": "c10bbbd254abb7fa44da212f324c8484e23ff556"
     },
     {
       "path": "tools/r2r_authoring/metadata.py",
@@ -764,7 +776,7 @@
     },
     {
       "path": "tools/r2r_authoring/publish.py",
-      "git_blob_sha1": "42665bb4739b723cbefe795db68eda3698720633"
+      "git_blob_sha1": "f82d6dea0f0ecdc378d84b8af80fe4eef2169f5b"
     },
     {
       "path": "tools/r2r_authoring/regression.py",

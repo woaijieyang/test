@@ -364,6 +364,11 @@ def compile_prompt(role,phase='initial',*,profile,examples=True,
         placement_owner = placement_guidance(original_instruction)
         if placement_owner:
             parts.append('R2R GENERATOR PLACEMENT RELATION OWNERSHIP:\n' + placement_owner)
+    if profile == 'r2r-en' and role == 'reviewer':
+        from host.r2r.identity_source_facts import guidance
+        identity_facts = guidance(original_instruction)
+        if identity_facts:
+            parts.append('R2R REVIEWER SOURCE IDENTITY FACTS:\n' + identity_facts)
     if profile == 'r2r-en':
         parts.append('ACTIVE OUTPUT SCHEMA for this phase (JSON only):\n'+canonical(schema))
     parts.append('ACTUAL INPUT: process only the current independent user message. Do not import a training example into this route. Return the ACTIVE schema JSON object.')
