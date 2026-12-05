@@ -1,6 +1,6 @@
 {
   "description": "Content fingerprints for the preserved R2R runtime assets, shared interfaces and R2R teaching pools. These hashes are an integrity contract, not a release comparison.",
-  "file_count": 204,
+  "file_count": 205,
   "files": [
     {
       "path": "adapter/README.md",
@@ -32,7 +32,7 @@
     },
     {
       "path": "generator/dataset_rules/r2r_reference_frame.md",
-      "git_blob_sha1": "feafa1202ac03f13acdbe7c625aab07f95f9c81a"
+      "git_blob_sha1": "c3b3c44c923e20e0c2041778598dc724bf1407c5"
     },
     {
       "path": "generator/dataset_rules/r2r_repair_examples.json",
@@ -268,7 +268,7 @@
     },
     {
       "path": "host/r2r/reference_frame.py",
-      "git_blob_sha1": "48924a19c383146745e58da0d10bb7e1de060b84"
+      "git_blob_sha1": "6019b62f9d255c103c54c720423d59c6a60b2d22"
     },
     {
       "path": "host/r2r/relations.py",
@@ -677,6 +677,10 @@
     {
       "path": "tests/r2r/__init__.py",
       "git_blob_sha1": "7f73ba6ccccf1a83d367dea28757d18fc18236c1"
+    },
+    {
+      "path": "tests/r2r/test_H51_action_scope.py",
+      "git_blob_sha1": "0fd11b8ea6689aee0fa1f4f2df47733676a80c2d"
     },
     {
       "path": "tests/r2r/test_frame_freeze.py",

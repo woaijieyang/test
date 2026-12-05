@@ -63,6 +63,40 @@ def remaining_relative_scope(text):
                 relative_cues=[dict(text=m.group(), span=[m.start(), m.end()]) for m in relative])
 
 
+_ACTION_SCOPE_REGION=r'(?:bedroom|bathroom|washroom|restroom|room|kitchen|hallway|corridor|hall|dining room|living room|sitting room|closet|entryway|exercise room|laundry room|sitting area|living area)'
+_ACTION_SCOPE_DET=r'(?:(?:the|a|an|this|that|another)\s+)?'
+_ACTION_SCOPE_EVENT=re.compile(
+ r'(?P<exit>\b(?:exit|leave)\b|\b(?:walk|go|head|move)\s+out\b)'
+ r'|(?P<entry>\benter\b(?:\s+'+_ACTION_SCOPE_DET+_ACTION_SCOPE_REGION+r'\b)?|\binto\s+'+_ACTION_SCOPE_DET+_ACTION_SCOPE_REGION+r'\b|\b(?:walk|go|head|step|move)\s+inside\b)'
+ r'|(?P<travel>\b(?:walk|go|head|move|continue|proceed)\s+(?:straight\s+)?(?:down|up|along|through|across)\s+'+_ACTION_SCOPE_DET+r'(?:'+_ACTION_SCOPE_REGION+r'|doorway|door|opening|arch|stairs|staircase|stairway)\b)',re.I)
+_ACTION_SCOPE_TURN=re.compile(r'\b(?:turn|take|make)\s+(?:(?:a|the|another|your|to|sharp|sharply|slight|slightly)\s+){0,3}(?:left|right)\b(?!\s+of\b)|\bturn\s+around\b',re.I)
+_ACTION_SCOPE_BLOCKED=re.compile(r"(?:\b(?:before|until|without)|\bdo not|\bdon't|\bnever)\s+(?:you\s+)?$",re.I)
+_ACTION_SCOPE_CONDITION=re.compile(r'\b(?:once|when|after)\b',re.I)
+_ACTION_SCOPE_FRONTED_POSITION=re.compile(r'\b(?:at|in|inside|near|between|past|before)\b|\b(?:walk|go|head|move|proceed|continue)\s+(?:straight\s+)?to\b',re.I)
+
+def action_scope_needed(text):
+ if text is None:return False
+ if not isinstance(text,str):raise TypeError('Source must be a string or None')
+ events=[]
+ for event in _ACTION_SCOPE_EVENT.finditer(text):
+  kind=event.lastgroup
+  clause=max(text.rfind(c,0,event.start()) for c in '.!?;')+1
+  prefix=text[clause:event.start()]
+  if _ACTION_SCOPE_BLOCKED.search(prefix):continue
+  if kind=='entry' and re.search(r'\b(?:leading|leads|looking|look|seeing|see)\s*$',prefix,re.I):continue
+  events.append((event,kind,bool(_ACTION_SCOPE_CONDITION.search(prefix))))
+ for turn in _ACTION_SCOPE_TURN.finditer(text):
+  prior=[e for e in events if e[0].end()<=turn.start()]
+  if not prior:continue
+  event,kind,already_conditioned=prior[-1]
+  if kind=='exit' or already_conditioned:continue
+  between=text[event.end():turn.start()]
+  # A later named arrival or fronted state already supplies the turn reference.
+  if _ACTION_SCOPE_FRONTED_POSITION.search(between) or _ACTION_SCOPE_CONDITION.search(between):continue
+  return True
+ return False
+
+
 def source_scoped_guidance(guide, text):
     """Unmatched guidance is returned byte-for-byte; matched text is unchanged C3."""
     if any(marker in guide for marker in ('G-P2-A3-OS', 'G-P2-A3-OT',
@@ -83,4 +117,12 @@ def source_scoped_guidance(guide, text):
     supplement = raw.split(begin, 1)[1].split(end, 1)[0].strip()
     if not supplement:
         raise ValueError('Empty G-P2-B2 supplement')
+    if rule == RULE and action_scope_needed(text):
+        a, b = '<!-- ACTION_SCOPE_BEGIN -->', '<!-- ACTION_SCOPE_END -->'
+        if raw.count(a) != 1 or raw.count(b) != 1:
+            raise ValueError('H51 action-scope markers drift')
+        scope = raw.split(a, 1)[1].split(b, 1)[0].strip()
+        if not scope:
+            raise ValueError('Empty H51 action-scope clarification')
+        supplement += '\n\n' + scope
     return guide.replace(OLD, supplement, 1)
