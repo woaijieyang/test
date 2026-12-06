@@ -1,0 +1,548 @@
+{
+  "id": "859",
+  "scope": "portal_event",
+  "source": "Locate the large painting above the teapot. Go through the door to the right of it. Pass the white couch and go through the door to the right of the fireplace. Travel to the brown couch with the pillow. ",
+  "final_Actor": "Locate the large painting above the teapot. Go through the door to the right of the painting.\nPass the white couch and go through the door to the right of the fireplace.\nTravel to the brown couch with the pillow. ",
+  "metrics": {
+    "sr": 0.0,
+    "spl": 0.0,
+    "ndtw": 0.4907611123783067,
+    "ne": 4.782594203948975,
+    "oracle_sr": 0.0
+  },
+  "steps": 79,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2EB18-candidate-20261206-r0/records/7522c58f1aabd361cd4ade34/result.json",
+  "original_record_sha256": "9cf1273185f45ae004062811fe0d3123d5e51e388defcf30d6860389cd2d3795",
+  "trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch108/runs/D-r2r-108/trace/episodes/7522c58f1aabd361cd4ade34cc5f6325552c7f3e496acaa4a3aa292f7901cbb4/trace.jsonl",
+  "trace_sha256": "47a30c6afb0ad5d8f30ea580f29491d74d9217673eb3281405985a235cc9254d",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a249b0-b709-7112-859a-e7a72f619553",
+      "actual_system_sha256": "cf31fbc220812eaff3b1e71b5ede5c7eb94479bad6c078cce5edee9841bd97b6",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a249b1-3ead-7a71-a61b-36ee984be78c",
+      "actual_system_sha256": "9b43d2e2283b0e9f48729f70594022b969e109d7ccdea5c8be9a2a7fd5147876",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Locate the large painting above the teapot. Go through the door to the right of the painting.",
+          "Pass the white couch and go through the door to the right of the fireplace.",
+          "Travel to the brown couch with the pillow."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start; no additional pose is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The doorway to the right of the large painting above the teapot, crossed after locating the painting.",
+              "candidate_quotes": [
+                "Go through the door to the right of the painting."
+              ]
+            },
+            "process": {
+              "text": "Locate the specified painting, use it to select the door on its right, and go through that door.",
+              "candidate_quotes": [
+                "Locate the large painting above the teapot.",
+                "Go through the door to the right of the painting."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Crossing the door to the right of the painting completes this stage without adding a stop.",
+              "candidate_quotes": [
+                "Go through the door to the right of the painting."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The painting is identified as large and above the teapot; the crossed door is to the painting's right.",
+              "candidate_quotes": [
+                "large painting above the teapot",
+                "door to the right of the painting"
+              ]
+            },
+            "source_quotes": [
+              "Locate the large painting above the teapot.",
+              "Go through the door to the right of it."
+            ],
+            "carryover": [
+              "The first commanded doorway has been crossed, establishing the continuation to the white couch."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed first doorway crossing; passing the white couch is the first unperformed action.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The doorway to the right of the fireplace, crossed after passing the white couch.",
+              "candidate_quotes": [
+                "go through the door to the right of the fireplace."
+              ]
+            },
+            "process": {
+              "text": "Pass the white couch, then cross the door selected by its position to the right of the fireplace.",
+              "candidate_quotes": [
+                "Pass the white couch",
+                "go through the door to the right of the fireplace."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Crossing the door to the right of the fireplace completes this stage without adding a stop.",
+              "candidate_quotes": [
+                "go through the door to the right of the fireplace."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The white couch must be passed before crossing the door to the right of the fireplace.",
+              "candidate_quotes": [
+                "Pass the white couch and go through the door to the right of the fireplace."
+              ]
+            },
+            "source_quotes": [
+              "Pass the white couch and go through the door to the right of the fireplace."
+            ],
+            "carryover": [
+              "The fireplace-right doorway has been crossed, establishing the continuation toward the brown couch."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed doorway crossing to the final couch destination.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The brown couch identified by the pillow.",
+              "candidate_quotes": [
+                "Travel to the brown couch with the pillow."
+              ]
+            },
+            "process": {
+              "text": "Travel to the specified brown couch.",
+              "candidate_quotes": [
+                "Travel to the brown couch with the pillow."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Reaching the brown couch with the pillow is the source-directed final destination; no separate stop is added.",
+              "candidate_quotes": [
+                "Travel to the brown couch with the pillow."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Select the brown couch with the pillow.",
+              "candidate_quotes": [
+                "brown couch with the pillow"
+              ]
+            },
+            "source_quotes": [
+              "Travel to the brown couch with the pillow."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The door to the right of the painting has been crossed.",
+              "candidate_quote": "Go through the door to the right of the painting."
+            },
+            "next_entry": {
+              "text": "The next stage begins by passing the white couch.",
+              "candidate_quote": "Pass the white couch"
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The pose resulting from the first commanded doorway crossing supports continuation to the white couch."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first stage completes a source-commanded doorway crossing, and the next stage starts with the first remaining action, passing the white couch."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The door to the right of the fireplace has been crossed.",
+              "candidate_quote": "go through the door to the right of the fireplace."
+            },
+            "next_entry": {
+              "text": "The final stage begins by traveling to the brown couch with the pillow.",
+              "candidate_quote": "Travel to the brown couch with the pillow."
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The pose resulting from the fireplace-right doorway crossing supports continuation to the final couch."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The second stage completes the commanded fireplace-right doorway crossing before the final travel to the brown couch begins."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-017",
+        "R2R-GEN-030",
+        "R2R-GEN-013",
+        "R2R-GEN-010"
+      ],
+      "system_sha256": "cf31fbc220812eaff3b1e71b5ede5c7eb94479bad6c078cce5edee9841bd97b6",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a249b0-b709-7112-859a-e7a72f619553"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Locate the large painting above the teapot.",
+            "requirement": "Locate the large painting using its position above the teapot.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Locate the large painting above the teapot."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Go through the door to the right of it.",
+            "requirement": "Go through the door to the right of the identified painting.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Go through the door to the right of the painting."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Pass the white couch and go through the door to the right of the fireplace.",
+            "requirement": "Pass the white couch, then cross the door selected by its position to the right of the fireplace.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Pass the white couch and go through the door to the right of the fireplace."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "Travel to the brown couch with the pillow.",
+            "requirement": "Travel to the brown couch identified by the pillow.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "Travel to the brown couch with the pillow."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction lexically matches the three candidate stages, with only renderer line separation."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All source actions, landmark descriptors, spatial relations, transitions, and the final couch target are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The painting referent, action order, door-relative reference frames, and landmark identities remain correctly bound."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Each stage has a supported entry, complete process, identifiable target, and source-backed ending."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Each doorway crossing establishes a sufficient current pose for the next unperformed route leg."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The stages end at supported doorway crossings and expose distinct subsequent objectives without fragmenting coupled maneuvers."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The complete candidate preserves the source route in order and adds no unsupported navigation requirement."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start; no additional pose or completed event is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The door to the right of the large painting above the teapot.",
+              "candidate_quotes": [
+                "the large painting above the teapot",
+                "the door to the right of the painting"
+              ]
+            },
+            "process": {
+              "text": "Locate the specified painting and cross the door to its right.",
+              "candidate_quotes": [
+                "Locate the large painting above the teapot. Go through the door to the right of the painting."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the crossing through the door to the right of the painting; no physical stop is added.",
+              "candidate_quotes": [
+                "Go through the door to the right of the painting."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The painting is identified as large and above the teapot; the selected door is to the painting's right.",
+              "candidate_quotes": [
+                "large painting above the teapot",
+                "door to the right of the painting"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Locate the large painting above the teapot.",
+              "Go through the door to the right of it."
+            ],
+            "carryover": [
+              "The door to the right of the painting has been crossed, establishing the current pose for the white-couch route."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed crossing through the door to the right of the painting.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The door to the right of the fireplace, reached after passing the white couch.",
+              "candidate_quotes": [
+                "Pass the white couch",
+                "the door to the right of the fireplace"
+              ]
+            },
+            "process": {
+              "text": "Pass the white couch and cross the fireplace-relative door.",
+              "candidate_quotes": [
+                "Pass the white couch and go through the door to the right of the fireplace."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the crossing through the door to the right of the fireplace; no physical stop is added.",
+              "candidate_quotes": [
+                "go through the door to the right of the fireplace."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The white couch must be passed before crossing the door selected to the right of the fireplace.",
+              "candidate_quotes": [
+                "Pass the white couch and go through the door to the right of the fireplace."
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03"
+            ],
+            "source_quotes": [
+              "Pass the white couch and go through the door to the right of the fireplace."
+            ],
+            "carryover": [
+              "The fireplace-relative door has been crossed, establishing the current pose for travel to the brown couch."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed crossing through the door to the right of the fireplace.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The brown couch identified by the pillow.",
+              "candidate_quotes": [
+                "the brown couch with the pillow"
+              ]
+            },
+            "process": {
+              "text": "Travel to the brown couch with the pillow.",
+              "candidate_quotes": [
+                "Travel to the brown couch with the pillow."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Reach the brown couch identified by the pillow; the source does not require a physical stop.",
+              "candidate_quotes": [
+                "Travel to the brown couch with the pillow."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The pillow identifies the intended brown couch.",
+              "candidate_quotes": [
+                "brown couch with the pillow"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "Travel to the brown couch with the pillow."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The door to the right of the painting has been crossed.",
+              "candidate_quote": "Go through the door to the right of the painting."
+            },
+            "next_entry": {
+              "text": "From the resulting current pose, the next unperformed action is to pass the white couch.",
+              "candidate_quote": "Pass the white couch and go through the door to the right of the fireplace."
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The painting-relative doorway crossing is complete, and the route continues without an added stop or repeated crossing."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The first stage completes an explicit doorway crossing, which provides a supported current pose for the ordered white-couch and fireplace-door maneuver."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The door to the right of the fireplace has been crossed after passing the white couch.",
+              "candidate_quote": "Pass the white couch and go through the door to the right of the fireplace."
+            },
+            "next_entry": {
+              "text": "From the resulting current pose, travel to the brown couch identified by the pillow.",
+              "candidate_quote": "Travel to the brown couch with the pillow."
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The fireplace-relative doorway crossing is complete, and the final couch-directed leg remains."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04"
+            ],
+            "handoff_rationale": "The second stage completes the required doorway crossing, supporting immediate continuation to the final brown-couch target without an invented intermediate event."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-017",
+        "R2R-REV-030",
+        "R2R-REV-013",
+        "R2R-REV-010",
+        "R2R-DIAG-28",
+        "R2R-DIAG-14"
+      ],
+      "system_sha256": "9b43d2e2283b0e9f48729f70594022b969e109d7ccdea5c8be9a2a7fd5147876",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a249b1-3ead-7a71-a61b-36ee984be78c"
+    }
+  ]
+}

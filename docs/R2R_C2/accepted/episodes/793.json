@@ -1,0 +1,557 @@
+{
+  "id": "793",
+  "scope": "portal_event",
+  "source": "Go into the bathroom then exit through the other door on the left. Turn right and go out through the door on the right then go straight until you get near the top of the stairs. ",
+  "final_Actor": "Go into the bathroom, then exit through the other door on the left.\nTurn right and go out through the door on the right.\nThen go straight until you get near the top of the stairs. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 0.6383862239688298,
+    "ndtw": 0.5720340437162956,
+    "ne": 1.3189849853515625,
+    "oracle_sr": 1.0
+  },
+  "steps": 127,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2CS6-candidate-20261206-r0/records/51974f89964fc41500a542c6/result.json",
+  "original_record_sha256": "fb944d4ff209a6551b8062034c6a7770bb68412434a03decb29f4c47cfa37462",
+  "trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch015/runs/D-r2r-015/trace/episodes/51974f89964fc41500a542c6255400ac83efb0504d5bcf08d8f0d53e539fc1f2/trace.jsonl",
+  "trace_sha256": "34fad0463fcceb710bc37564d484e06f9aefabfc47323f268a88a6898111024f",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a24a2b-e84d-7641-a4fa-0a446ff03011",
+      "actual_system_sha256": "ea4847680f6518b269e5ca179dc6125b94bc87b05280885dd0288140abc26155",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a24a2c-9044-75d1-94c1-104dfe2751bb",
+      "actual_system_sha256": "e6d3c5ee2aa19aa7ac5fa76495619c0fabb913fccbd12e38c224369ba34499b0",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Go into the bathroom, then exit through the other door on the left.",
+          "Turn right and go out through the door on the right.",
+          "Then go straight until you get near the top of the stairs."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The bathroom's other left-hand doorway, crossed after entering the bathroom.",
+              "candidate_quotes": [
+                "exit through the other door on the left"
+              ]
+            },
+            "process": {
+              "text": "Enter the bathroom and then exit through its other door on the left.",
+              "candidate_quotes": [
+                "Go into the bathroom, then exit through the other door on the left."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The prescribed exit through the bathroom's other left-hand door completes this stage; no stop is introduced.",
+              "candidate_quotes": [
+                "exit through the other door on the left."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Enter the bathroom before exiting; select the other door on the left.",
+              "candidate_quotes": [
+                "then exit through the other door on the left"
+              ]
+            },
+            "source_quotes": [
+              "Go into the bathroom then exit through the other door on the left."
+            ],
+            "carryover": [
+              "The exit through the bathroom's other left-hand door establishes the pose from which the next right turn begins."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed exit through the bathroom's other left-hand door.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The door on the right, crossed after turning right.",
+              "candidate_quotes": [
+                "go out through the door on the right"
+              ]
+            },
+            "process": {
+              "text": "Turn right and exit through the door on the right.",
+              "candidate_quotes": [
+                "Turn right and go out through the door on the right."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Crossing the door on the right completes this stage; no stop is introduced.",
+              "candidate_quotes": [
+                "go out through the door on the right."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Turn right before crossing the door located on the right.",
+              "candidate_quotes": [
+                "Turn right",
+                "door on the right"
+              ]
+            },
+            "source_quotes": [
+              "Turn right and go out through the door on the right"
+            ],
+            "carryover": [
+              "The right-hand door crossing establishes the pose from which the straight movement begins."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed crossing of the door on the right.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "A position near the top of the stairs.",
+              "candidate_quotes": [
+                "get near the top of the stairs"
+              ]
+            },
+            "process": {
+              "text": "Proceed straight until reaching the source-defined near-stair-top condition.",
+              "candidate_quotes": [
+                "Then go straight until you get near the top of the stairs."
+              ]
+            },
+            "ending": {
+              "kind": "linked_trigger_or_refinement",
+              "text": "Getting near the top of the stairs terminates the ongoing straight movement; the source does not prescribe a stop.",
+              "candidate_quotes": [
+                "until you get near the top of the stairs."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Maintain straight movement until near the top of the stairs.",
+              "candidate_quotes": [
+                "go straight until you get near the top of the stairs"
+              ]
+            },
+            "source_quotes": [
+              "go straight until you get near the top of the stairs."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The bathroom's other left-hand doorway has been crossed.",
+              "candidate_quote": "exit through the other door on the left."
+            },
+            "next_entry": {
+              "text": "The right turn is the first unperformed action after that crossing.",
+              "candidate_quote": "Turn right and go out through the door on the right."
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The completed bathroom exit supplies the pose for the following right turn."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first stage explicitly completes the bathroom's other-door exit, so the next stage can inherit that pose and begin with the prescribed right turn."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The door on the right has been crossed.",
+              "candidate_quote": "go out through the door on the right."
+            },
+            "next_entry": {
+              "text": "Straight movement begins after that crossing.",
+              "candidate_quote": "Then go straight until you get near the top of the stairs."
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The completed right-hand door crossing precedes the straight movement toward the stair-top vicinity."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The second stage completes the commanded door crossing, establishing a supported continuation for the final straight movement."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-022",
+        "R2R-GEN-032",
+        "R2R-GEN-006",
+        "R2R-GEN-003"
+      ],
+      "system_sha256": "ea4847680f6518b269e5ca179dc6125b94bc87b05280885dd0288140abc26155",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a24a2b-e84d-7641-a4fa-0a446ff03011"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Go into the bathroom",
+            "requirement": "Enter the bathroom before proceeding to its other exit.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Go into the bathroom"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "then exit through the other door on the left.",
+            "requirement": "After entering the bathroom, exit through the other door on the left.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "then exit through the other door on the left."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Turn right and go out through the door on the right",
+            "requirement": "Turn right and complete the exit through the door on the right.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Turn right and go out through the door on the right."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "then go straight until you get near the top of the stairs.",
+            "requirement": "After the right-hand doorway exit, continue straight until reaching the approximate position near the top of the stairs.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "Then go straight until you get near the top of the stairs."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction reproduces all three candidate stages lexically; newline separation introduces no semantic mismatch."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All source-required entries, exits, turns, doorway identities, ordering, and the final until-bound movement are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the required order and keeps the final until condition attached to the straight movement."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Each stage has a supported entry, process, target, and ending; the final approximate stair-top condition closes the straight movement without adding a STOP."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both boundaries follow completed doorway exits and provide the supported pose needed for the next unperformed action."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The cuts occur after explicit doorway-crossing events and expose distinct subsequent objectives without fragmenting a coupled maneuver."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The complete candidate follows the source route in order and introduces no unsupported navigation action, target, or stopping requirement."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin from the episode start without inferring any additional location or heading.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The other door on the left, used to exit after entering the bathroom.",
+              "candidate_quotes": [
+                "exit through the other door on the left."
+              ]
+            },
+            "process": {
+              "text": "Enter the bathroom and then exit through its other door on the left.",
+              "candidate_quotes": [
+                "Go into the bathroom, then exit through the other door on the left."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the exit through the bathroom's other door on the left; the boundary adds no physical stop.",
+              "candidate_quotes": [
+                "exit through the other door on the left."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Preserve the order of bathroom entry before exit and select the other door on the left.",
+              "candidate_quotes": [
+                "then",
+                "the other door on the left"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Go into the bathroom",
+              "then exit through the other door on the left."
+            ],
+            "carryover": [
+              "The bathroom has been traversed and the other door on the left has been crossed."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the pose established by exiting through the bathroom's other left-hand door.",
+              "candidate_quotes": [
+                "Turn right"
+              ]
+            },
+            "target": {
+              "text": "The door on the right that must be crossed after the right turn.",
+              "candidate_quotes": [
+                "go out through the door on the right."
+              ]
+            },
+            "process": {
+              "text": "Turn right and exit through the door on the right.",
+              "candidate_quotes": [
+                "Turn right and go out through the door on the right."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the exit through the door on the right; the boundary adds no physical stop.",
+              "candidate_quotes": [
+                "go out through the door on the right."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Preserve both the right turn and the right-side identity of the exit door.",
+              "candidate_quotes": [
+                "Turn right",
+                "the door on the right"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03"
+            ],
+            "source_quotes": [
+              "Turn right and go out through the door on the right"
+            ],
+            "carryover": [
+              "The right-hand doorway has been crossed, establishing the starting pose for the straight movement."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed right-hand doorway exit; the straight movement is the first unperformed action.",
+              "candidate_quotes": [
+                "Then go straight"
+              ]
+            },
+            "target": {
+              "text": "The approximate position near the top of the stairs.",
+              "candidate_quotes": [
+                "near the top of the stairs."
+              ]
+            },
+            "process": {
+              "text": "Proceed straight until reaching the source-specified approximate position near the top of the stairs.",
+              "candidate_quotes": [
+                "Then go straight until you get near the top of the stairs."
+              ]
+            },
+            "ending": {
+              "kind": "linked_trigger_or_refinement",
+              "text": "The until-clause closes the same straight movement upon getting near the top of the stairs; no separate STOP is required.",
+              "candidate_quotes": [
+                "until you get near the top of the stairs."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Maintain straight travel until the approximate proximity condition near the stair top is met.",
+              "candidate_quotes": [
+                "go straight until",
+                "near the top of the stairs"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "then go straight until you get near the top of the stairs."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes the exit through the bathroom's other door on the left.",
+              "candidate_quote": "exit through the other door on the left."
+            },
+            "next_entry": {
+              "text": "From that established post-exit pose, the next unperformed action is the right turn followed by the right-hand doorway exit.",
+              "candidate_quote": "Turn right and go out through the door on the right."
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "Bathroom entry and the subsequent exit through its other left-hand door have been completed."
+              },
+              {
+                "kind": "inherited_context",
+                "text": "The current pose after that doorway crossing supports the immediately following right turn."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The left stage completes an explicit doorway crossing, and the source immediately prescribes the right turn and next exit from the resulting pose."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The second stage completes the exit through the door on the right.",
+              "candidate_quote": "go out through the door on the right."
+            },
+            "next_entry": {
+              "text": "The final stage continues from that completed exit with the source-ordered straight movement.",
+              "candidate_quote": "Then go straight until you get near the top of the stairs."
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The right turn and right-hand doorway exit have been completed before the straight movement begins."
+              },
+              {
+                "kind": "inherited_context",
+                "text": "The post-exit pose is retained for the final straight route toward the stair-top vicinity."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04"
+            ],
+            "handoff_rationale": "The doorway exit is an explicit completed event, and the next stage's 'Then' correctly continues with the first remaining action without inventing a stop or pose."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-022",
+        "R2R-REV-032",
+        "R2R-REV-006",
+        "R2R-REV-003",
+        "R2R-DIAG-13",
+        "R2R-DIAG-12"
+      ],
+      "system_sha256": "e6d3c5ee2aa19aa7ac5fa76495619c0fabb913fccbd12e38c224369ba34499b0",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a24a2c-9044-75d1-94c1-104dfe2751bb"
+    }
+  ]
+}

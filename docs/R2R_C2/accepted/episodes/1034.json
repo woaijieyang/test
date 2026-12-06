@@ -1,0 +1,454 @@
+{
+  "id": "1034",
+  "scope": "portal_event",
+  "source": "With your back faced towards the doorway leading outside, walk through the door with the wooden frame and into the kitchen area. Take an immediate right and walk into the kitchen area. There should be counter tops on either side of you. Walk past the fridge and sink and through the door. Once past the door you should see the entrance of a bathroom and there you will reach your destination. ",
+  "final_Actor": "With your back faced towards the doorway leading outside, walk through the door with the wooden frame and into the kitchen area.\nTake an immediate right and walk into the kitchen area, with counter tops on either side of you. Walk past the fridge and sink and through the door. Once past the door, you should see the entrance of a bathroom, and there you will reach your destination. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 0.754220566741576,
+    "ndtw": 0.8760088209302849,
+    "ne": 0.7036811113357544,
+    "oracle_sr": 1.0
+  },
+  "steps": 121,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2EB18-candidate-20261206-r0/records/e122f35cbd1d703321ce941e/result.json",
+  "original_record_sha256": "ce7ffcb2ae65facbfe3e054d0b7dceff9c72c0eb5c1df611a3b8171d3b523253",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EB18-gpu67/v664-p2-C2EB18-candidate-20261206-r0/navigation-batch004/runs/D-r2r-004/trace/episodes/e122f35cbd1d703321ce941e36196b58829a0e056a00ed74d81c3fcf75f34c62/trace.jsonl",
+  "trace_sha256": "ff6825b98a8b0018149893de15e39a1a61055cb2bfcf6e07a5e3c5ac30d5c098",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a249b0-b6d6-7c50-9502-3fcb19d88a14",
+      "actual_system_sha256": "ee7cbef765e58b445405e17880c79abfcc6e521946f4ec69130e58360ae163d7",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a249b1-4860-7ec2-b585-fcf870aa48a1",
+      "actual_system_sha256": "7e0be9a7145404408753136397cd8a9b0e7e9d0d08189479350a653819c1d410",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "With your back faced towards the doorway leading outside, walk through the door with the wooden frame and into the kitchen area.",
+          "Take an immediate right and walk into the kitchen area, with counter tops on either side of you. Walk past the fridge and sink and through the door. Once past the door, you should see the entrance of a bathroom, and there you will reach your destination."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The initial orientation is defined relative to the doorway leading outside.",
+              "candidate_quotes": [
+                "With your back faced towards the doorway leading outside"
+              ]
+            },
+            "target": {
+              "text": "The kitchen area reached through the wooden-framed door.",
+              "candidate_quotes": [
+                "walk through the door with the wooden frame and into the kitchen area."
+              ]
+            },
+            "process": {
+              "text": "Maintain the stated initial frame, cross the wooden-framed door, and enter the kitchen area.",
+              "candidate_quotes": [
+                "With your back faced towards the doorway leading outside, walk through the door with the wooden frame and into the kitchen area."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Entry into the kitchen area through the wooden-framed door completes this stage; no stop is added.",
+              "candidate_quotes": [
+                "walk through the door with the wooden frame and into the kitchen area."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Begin with your back toward the outside-leading doorway and use the door with the wooden frame.",
+              "candidate_quotes": [
+                "With your back faced towards the doorway leading outside",
+                "the door with the wooden frame"
+              ]
+            },
+            "source_quotes": [
+              "With your back faced towards the doorway leading outside, walk through the door with the wooden frame and into the kitchen area."
+            ],
+            "carryover": [
+              "The wooden-framed doorway has been crossed into the kitchen area, establishing the position for the immediate right."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed entry through the wooden-framed door; the immediate right is the first unperformed action.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The destination past the second door at the position where the bathroom entrance should be visible.",
+              "candidate_quotes": [
+                "Once past the door, you should see the entrance of a bathroom, and there you will reach your destination."
+              ]
+            },
+            "process": {
+              "text": "Turn immediately right, proceed into the kitchen area between the countertops, pass the fridge and sink, cross the door, and use the bathroom entrance as the destination cue.",
+              "candidate_quotes": [
+                "Take an immediate right and walk into the kitchen area, with counter tops on either side of you.",
+                "Walk past the fridge and sink and through the door.",
+                "Once past the door, you should see the entrance of a bathroom, and there you will reach your destination."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The source explicitly places the destination past the door where the bathroom entrance should be visible; it does not require entering the bathroom or stopping.",
+              "candidate_quotes": [
+                "there you will reach your destination."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Turn immediately right; proceed with countertops on either side; pass the fridge and sink; reach the destination only once past the door, where the bathroom entrance should be visible.",
+              "candidate_quotes": [
+                "Take an immediate right",
+                "with counter tops on either side of you",
+                "Walk past the fridge and sink",
+                "Once past the door"
+              ]
+            },
+            "source_quotes": [
+              "Take an immediate right and walk into the kitchen area.",
+              "There should be counter tops on either side of you.",
+              "Walk past the fridge and sink and through the door.",
+              "Once past the door you should see the entrance of a bathroom and there you will reach your destination."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The wooden-framed doorway has been crossed into the kitchen area.",
+              "candidate_quote": "walk through the door with the wooden frame and into the kitchen area."
+            },
+            "next_entry": {
+              "text": "From that established position, take the source-required immediate right.",
+              "candidate_quote": "Take an immediate right and walk into the kitchen area"
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The agent has entered the kitchen area through the wooden-framed door."
+              },
+              {
+                "kind": "orientation",
+                "text": "The completed doorway crossing establishes the position from which the immediate right is taken."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first stage completes the commanded wooden-framed doorway crossing into the kitchen area. The next stage begins with the still-unperformed immediate right and continues through the kitchen to the destination past the second door."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-035",
+        "R2R-GEN-006",
+        "R2R-GEN-017",
+        "R2R-GEN-022"
+      ],
+      "system_sha256": "ee7cbef765e58b445405e17880c79abfcc6e521946f4ec69130e58360ae163d7",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a249b0-b6d6-7c50-9502-3fcb19d88a14"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "With your back faced towards the doorway leading outside, walk through the door with the wooden frame and into the kitchen area.",
+            "requirement": "Preserve the initial outside-doorway-relative orientation, cross the wooden-frame door, and enter the kitchen area.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "With your back faced towards the doorway leading outside, walk through the door with the wooden frame and into the kitchen area."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Take an immediate right and walk into the kitchen area.",
+            "requirement": "Immediately turn right after the preceding kitchen entry and continue into the kitchen area.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Take an immediate right and walk into the kitchen area"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "There should be counter tops on either side of you.",
+            "requirement": "Preserve the countertops on both sides as a route-orientation cue during the kitchen movement.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "with counter tops on either side of you"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "Walk past the fridge and sink and through the door.",
+            "requirement": "Pass the fridge and sink, then complete the specified doorway crossing.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Walk past the fridge and sink and through the door."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-05",
+            "source_quote": "Once past the door you should see the entrance of a bathroom and there you will reach your destination.",
+            "requirement": "After crossing the door, use the visible bathroom entrance to identify the stated destination location and reach it.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Once past the door, you should see the entrance of a bathroom, and there you will reach your destination."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction matches the two candidate stages lexically, with only the expected newline separator."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All active actions, spatial cues, doorway transitions, landmarks, and the final destination event are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The immediate right follows the first kitchen entry, and the bathroom-entrance destination remains conditioned on passing through the later door."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both stages have supported entries, targets, processes, conditions, and completion events."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The first stage completes entry through the wooden-frame door into the kitchen, providing the pose from which the immediate right begins."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The completed kitchen entry supports the boundary, while the second stage retains the distinct right-turn, kitchen traversal, later doorway crossing, and destination objective."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the complete source route in order and adds no unsupported navigation requirement."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start with the source-stated orientation relative to the doorway leading outside.",
+              "candidate_quotes": [
+                "With your back faced towards the doorway leading outside"
+              ]
+            },
+            "target": {
+              "text": "The kitchen area reached through the wooden-frame door.",
+              "candidate_quotes": [
+                "walk through the door with the wooden frame and into the kitchen area"
+              ]
+            },
+            "process": {
+              "text": "Maintain the stated initial orientation, cross the wooden-frame door, and enter the kitchen area.",
+              "candidate_quotes": [
+                "With your back faced towards the doorway leading outside, walk through the door with the wooden frame and into the kitchen area."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete entry into the kitchen area through the wooden-frame door; no physical stop is added.",
+              "candidate_quotes": [
+                "into the kitchen area."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Keep the initial orientation with the agent's back toward the doorway leading outside and select the door by its wooden frame.",
+              "candidate_quotes": [
+                "With your back faced towards the doorway leading outside",
+                "the door with the wooden frame"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01"
+            ],
+            "source_quotes": [
+              "With your back faced towards the doorway leading outside, walk through the door with the wooden frame and into the kitchen area."
+            ],
+            "carryover": [
+              "The wooden-frame doorway has been crossed and the kitchen area has been entered; the immediate right is the next unperformed action."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed kitchen entry and immediately take the source-required right turn.",
+              "candidate_quotes": [
+                "Take an immediate right"
+              ]
+            },
+            "target": {
+              "text": "The destination reached after the later doorway crossing, at the location identified by seeing the bathroom entrance.",
+              "candidate_quotes": [
+                "Once past the door, you should see the entrance of a bathroom, and there you will reach your destination."
+              ]
+            },
+            "process": {
+              "text": "Turn immediately right, proceed through the kitchen with countertops on both sides, pass the fridge and sink, cross the door, and reach the destination where the bathroom entrance becomes visible.",
+              "candidate_quotes": [
+                "Take an immediate right and walk into the kitchen area, with counter tops on either side of you.",
+                "Walk past the fridge and sink and through the door.",
+                "Once past the door, you should see the entrance of a bathroom, and there you will reach your destination."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Reach the stated destination after passing through the door, at the location identified by the visible bathroom entrance; the source does not require a physical stop.",
+              "candidate_quotes": [
+                "there you will reach your destination."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Take the right immediately, retain the countertops-on-both-sides cue, pass both the fridge and sink before crossing the door, and apply the bathroom-entrance observation only once past that door.",
+              "candidate_quotes": [
+                "Take an immediate right",
+                "with counter tops on either side of you",
+                "Walk past the fridge and sink and through the door.",
+                "Once past the door, you should see the entrance of a bathroom"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03",
+              "SRC-04",
+              "SRC-05"
+            ],
+            "source_quotes": [
+              "Take an immediate right and walk into the kitchen area.",
+              "There should be counter tops on either side of you.",
+              "Walk past the fridge and sink and through the door.",
+              "Once past the door you should see the entrance of a bathroom and there you will reach your destination."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The wooden-frame doorway has been crossed and the kitchen area has been entered.",
+              "candidate_quote": "walk through the door with the wooden frame and into the kitchen area."
+            },
+            "next_entry": {
+              "text": "From that established kitchen-entry pose, the next unperformed action is the immediate right turn.",
+              "candidate_quote": "Take an immediate right and walk into the kitchen area"
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The agent has entered the kitchen area through the wooden-frame door."
+              },
+              {
+                "kind": "temporal_state",
+                "text": "The immediate right occurs directly after that entry."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first stage completes the source-required kitchen entry, which uniquely supports the second stage's immediate right without requiring a redundant From clause."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-035",
+        "R2R-REV-006",
+        "R2R-REV-017",
+        "R2R-REV-022",
+        "R2R-DIAG-13",
+        "R2R-DIAG-22",
+        "R2R-DIAG-14"
+      ],
+      "system_sha256": "7e0be9a7145404408753136397cd8a9b0e7e9d0d08189479350a653819c1d410",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a249b1-4860-7ec2-b585-fcf870aa48a1"
+    }
+  ]
+}

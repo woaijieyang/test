@@ -1,0 +1,430 @@
+{
+  "id": "180",
+  "scope": "portal_event",
+  "source": "Go straight through the doorway.  Go to the left and then left again till you see the star burst pattern on the floor  Go through the bedroom doorway and stop when you get to the bed.  Wait there. ",
+  "final_Actor": "Go straight through the doorway. Go to the left and then left again till you see the star burst pattern on the floor.\nGo through the bedroom doorway and stop when you get to the bed. Wait there. ",
+  "metrics": {
+    "sr": 0.0,
+    "spl": 0.0,
+    "ndtw": 0.021847307329971203,
+    "ne": 8.488304138183594,
+    "oracle_sr": 0.0
+  },
+  "steps": 201,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2CF6-candidate-20261206-r0/records/952a7c5c5e9100707ec85722/result.json",
+  "original_record_sha256": "1cfaab38052a6d1fdf531b4ac613842e95a33d2651490c539600bbba3aedcbe0",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2CF6-gpu67/v664-p2-C2CF6-candidate-20261206-r0/navigation-batch001/runs/D-r2r-001/trace/episodes/952a7c5c5e9100707ec85722a73f13523930ef344e4a43b3097a7c52d51202a0/trace.jsonl",
+  "trace_sha256": "c7017788bcc9f75fc42a44ea8869460c666e9b3fbd894de09d22fcf51f1eb1d0",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a24a22-3dd4-7521-8f2d-c616ddd3004b",
+      "actual_system_sha256": "6a4fc4c5e50578262968a82fb439532a2dadeca7292023b880c2e29894c4380d",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a24a22-e06b-70a3-9782-89119e1d3b57",
+      "actual_system_sha256": "63dad35442496cf527d706315a55ddce5cbef8a44aac3d5c569efc3f9b881a43",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Go straight through the doorway. Go to the left and then left again till you see the star burst pattern on the floor.",
+          "Go through the bedroom doorway and stop when you get to the bed. Wait there."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The point after the second left where the star burst pattern on the floor becomes visible.",
+              "candidate_quotes": [
+                "till you see the star burst pattern on the floor"
+              ]
+            },
+            "process": {
+              "text": "Cross the doorway straight ahead, go left, and then go left again until the floor pattern is visible.",
+              "candidate_quotes": [
+                "Go straight through the doorway.",
+                "Go to the left and then left again till you see the star burst pattern on the floor."
+              ]
+            },
+            "ending": {
+              "kind": "linked_trigger_or_refinement",
+              "text": "Seeing the star burst pattern closes the movement after the second left; no stop is added.",
+              "candidate_quotes": [
+                "till you see the star burst pattern on the floor"
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Go straight through the doorway, then left and left again, continuing the latter movement until the star burst pattern is visible.",
+              "candidate_quotes": [
+                "straight through the doorway",
+                "left and then left again",
+                "till you see the star burst pattern on the floor"
+              ]
+            },
+            "source_quotes": [
+              "Go straight through the doorway.",
+              "Go to the left and then left again till you see the star burst pattern on the floor"
+            ],
+            "carryover": [
+              "The star burst pattern has become visible after the ordered doorway crossing and two left movements; the bedroom-doorway crossing remains unperformed."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the pose established when the star burst pattern becomes visible; the bedroom-doorway crossing is the first unperformed action.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The stopping and waiting position at the bed after crossing the bedroom doorway.",
+              "candidate_quotes": [
+                "stop when you get to the bed",
+                "Wait there."
+              ]
+            },
+            "process": {
+              "text": "Cross the bedroom doorway, continue to the bed, stop upon reaching it, and wait at that position.",
+              "candidate_quotes": [
+                "Go through the bedroom doorway and stop when you get to the bed.",
+                "Wait there."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The source-prescribed terminal stop and wait at the bed.",
+              "candidate_quotes": [
+                "stop when you get to the bed. Wait there."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Cross through the bedroom doorway; stop when the bed is reached and wait at that same position.",
+              "candidate_quotes": [
+                "through the bedroom doorway",
+                "when you get to the bed",
+                "Wait there."
+              ]
+            },
+            "source_quotes": [
+              "Go through the bedroom doorway and stop when you get to the bed.",
+              "Wait there."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The second leftward movement continues until the star burst floor pattern is visible.",
+              "candidate_quote": "Go to the left and then left again till you see the star burst pattern on the floor."
+            },
+            "next_entry": {
+              "text": "The next unperformed action is crossing the bedroom doorway.",
+              "candidate_quote": "Go through the bedroom doorway and stop when you get to the bed."
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The bedroom-doorway crossing follows the completed movement that ends when the star burst pattern becomes visible."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first stage ends at its source-specified visual trigger. From that resulting pose, the ordered route continues with the still-unperformed bedroom-doorway crossing, bed arrival, stop, and wait."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-006",
+        "R2R-GEN-009",
+        "R2R-GEN-018",
+        "R2R-GEN-034"
+      ],
+      "system_sha256": "6a4fc4c5e50578262968a82fb439532a2dadeca7292023b880c2e29894c4380d",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a24a22-3dd4-7521-8f2d-c616ddd3004b"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Go straight through the doorway.",
+            "requirement": "Go straight through the initial doorway.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Go straight through the doorway."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Go to the left and then left again till you see the star burst pattern on the floor",
+            "requirement": "Turn or move left, then left again, continuing until the star-burst floor pattern is visible.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Go to the left and then left again till you see the star burst pattern on the floor."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Go through the bedroom doorway and stop when you get to the bed.",
+            "requirement": "Cross the bedroom doorway and stop upon reaching the bed.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Go through the bedroom doorway and stop when you get to the bed."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "Wait there.",
+            "requirement": "Wait at the bed stopping position.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Wait there."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction lexically matches the two candidate stages; the newline and trailing whitespace are nonsemantic."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All commanded movements, the star-burst observation trigger, the bedroom-doorway crossing, the bed stop, and the wait are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the action order, binds the until condition to the second leftward movement, and keeps the wait at the bed stopping position."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both stages have supported entries, processes, targets, conditions, and endings."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The first stage ends when the star-burst pattern becomes visible, and the second continues from that current pose with the bedroom-doorway crossing."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The cut follows the completed observation-triggered maneuver and exposes the distinct bedroom-entry and terminal waiting objective without breaking a dependency."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Every source requirement is represented in order, and the candidate introduces no unsupported navigation action, arrival, or stop."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The point at which the star-burst pattern on the floor becomes visible after the doorway crossing and two leftward movements.",
+              "candidate_quotes": [
+                "till you see the star burst pattern on the floor"
+              ]
+            },
+            "process": {
+              "text": "Cross the doorway straight ahead, go left, then left again, continuing until the stated floor pattern is visible.",
+              "candidate_quotes": [
+                "Go straight through the doorway.",
+                "Go to the left and then left again till you see the star burst pattern on the floor."
+              ]
+            },
+            "ending": {
+              "kind": "linked_trigger_or_refinement",
+              "text": "The continuing leftward movement ends when the star-burst floor pattern becomes visible; this does not assert arrival at the pattern or add a stop.",
+              "candidate_quotes": [
+                "till you see the star burst pattern on the floor"
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The second leftward movement continues until the star-burst pattern on the floor is seen.",
+              "candidate_quotes": [
+                "left again till you see the star burst pattern on the floor"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Go straight through the doorway.",
+              "Go to the left and then left again till you see the star burst pattern on the floor"
+            ],
+            "carryover": [
+              "The star-burst pattern has become visible at the end of the continuing leftward movement; no arrival at the pattern or physical stop is implied."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the current pose established when the star-burst observation condition is met; the bedroom-doorway crossing is the first unperformed action.",
+              "candidate_quotes": [
+                "Go through the bedroom doorway"
+              ]
+            },
+            "target": {
+              "text": "The bed reached through the bedroom doorway, where the navigator must stop and wait.",
+              "candidate_quotes": [
+                "stop when you get to the bed",
+                "Wait there."
+              ]
+            },
+            "process": {
+              "text": "Cross the bedroom doorway, proceed to the bed, stop upon reaching it, and wait at that position.",
+              "candidate_quotes": [
+                "Go through the bedroom doorway and stop when you get to the bed.",
+                "Wait there."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Stop upon reaching the bed and wait there; the two clauses describe the same terminal position, with no intervening movement.",
+              "candidate_quotes": [
+                "stop when you get to the bed.",
+                "Wait there."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "The stop is triggered by reaching the bed, and “there” retains that bed-relative position for the wait.",
+              "candidate_quotes": [
+                "when you get to the bed",
+                "Wait there."
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "Go through the bedroom doorway and stop when you get to the bed.",
+              "Wait there."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The leftward movement has continued until the star-burst floor pattern is visible, without asserting that the navigator reaches it or stops.",
+              "candidate_quote": "till you see the star burst pattern on the floor."
+            },
+            "next_entry": {
+              "text": "From that current pose, the next unperformed action is to cross the bedroom doorway.",
+              "candidate_quote": "Go through the bedroom doorway"
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The star-burst observation trigger has occurred before the bedroom-doorway crossing begins."
+              },
+              {
+                "kind": "inherited_context",
+                "text": "The navigator continues from the ordinary current pose at the trigger; no unsupported location or heading is inferred."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The source orders the bedroom-doorway crossing after the star-burst observation condition. The candidate preserves that sequence, and the next stage needs no additional region, heading, or counting anchor."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-006",
+        "R2R-REV-009",
+        "R2R-REV-018",
+        "R2R-REV-034",
+        "R2R-DIAG-22",
+        "R2R-DIAG-15"
+      ],
+      "system_sha256": "63dad35442496cf527d706315a55ddce5cbef8a44aac3d5c569efc3f9b881a43",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a24a22-e06b-70a3-9782-89119e1d3b57"
+    }
+  ]
+}

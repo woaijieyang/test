@@ -1,0 +1,546 @@
+{
+  "id": "1102",
+  "scope": "portal_event",
+  "source": "Enter the dining room through the closest doorway. Follow the red carpet around to the right. Head through the doorway directly ahead. Wait by the rug. ",
+  "final_Actor": "Enter the dining room through the closest doorway.\nFollow the red carpet around to the right. Head through the doorway directly ahead.\nWait by the rug. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 0.8727665793530114,
+    "ndtw": 0.8986582573688989,
+    "ne": 1.0691561698913574,
+    "oracle_sr": 1.0
+  },
+  "steps": 79,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2EB18-candidate-20261206-r0/records/a26adc8d435c0854cdb16fad/result.json",
+  "original_record_sha256": "7d4abed7bebbf78b5b5507a70c9b85ec99bfe6fe33c33d853252ed1a3fd62f28",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EB18-gpu67/v664-p2-C2EB18-candidate-20261206-r0/navigation-batch005/runs/D-r2r-005/trace/episodes/a26adc8d435c0854cdb16fadcb6add9de80c2ea000c4f2139a052885e8b3ffaf/trace.jsonl",
+  "trace_sha256": "bdc51e7c5ea7f7693fd20567be058cd048060f5f0f855b3066f19a9381f04a92",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a249b1-217d-7383-86a9-a8df975a91c5",
+      "actual_system_sha256": "e0919aa08208db0276d54cd0df8f147f0bf5bc23d5e949c7918902cb7c576010",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a249b1-bc7c-7472-9e53-fb18c3c4bc88",
+      "actual_system_sha256": "bfc5440ba904923f39e395a08570bdbb7c73f108a21ed22754cde71b39e28d5c",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Enter the dining room through the closest doorway.",
+          "Follow the red carpet around to the right. Head through the doorway directly ahead.",
+          "Wait by the rug."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring any additional pose or location.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The dining-room interior reached through the closest doorway.",
+              "candidate_quotes": [
+                "Enter the dining room through the closest doorway."
+              ]
+            },
+            "process": {
+              "text": "Enter the dining room through the closest doorway.",
+              "candidate_quotes": [
+                "Enter the dining room through the closest doorway."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Entry into the dining room through the selected closest doorway completes this stage.",
+              "candidate_quotes": [
+                "Enter the dining room through the closest doorway."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Select the closest doorway as the dining-room entrance.",
+              "candidate_quotes": [
+                "through the closest doorway"
+              ]
+            },
+            "source_quotes": [
+              "Enter the dining room through the closest doorway."
+            ],
+            "carryover": [
+              "The dining room has been entered, establishing the region for following the red carpet."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed entry into the dining room.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The doorway directly ahead, crossed after following the red carpet around to the right.",
+              "candidate_quotes": [
+                "Head through the doorway directly ahead."
+              ]
+            },
+            "process": {
+              "text": "Follow the red carpet around to the right, then head through the doorway directly ahead.",
+              "candidate_quotes": [
+                "Follow the red carpet around to the right.",
+                "Head through the doorway directly ahead."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Crossing the doorway directly ahead completes this stage.",
+              "candidate_quotes": [
+                "Head through the doorway directly ahead."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Follow the red carpet around to the right before crossing the doorway directly ahead.",
+              "candidate_quotes": [
+                "Follow the red carpet around to the right.",
+                "doorway directly ahead"
+              ]
+            },
+            "source_quotes": [
+              "Follow the red carpet around to the right.",
+              "Head through the doorway directly ahead."
+            ],
+            "carryover": [
+              "The doorway directly ahead has been crossed, establishing the position from which to wait by the rug."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed doorway crossing.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The waiting position by the rug.",
+              "candidate_quotes": [
+                "Wait by the rug."
+              ]
+            },
+            "process": {
+              "text": "Wait by the rug.",
+              "candidate_quotes": [
+                "Wait by the rug."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Waiting by the rug is the required terminal placement.",
+              "candidate_quotes": [
+                "Wait by the rug."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "The waiting position must be by the rug.",
+              "candidate_quotes": [
+                "by the rug"
+              ]
+            },
+            "source_quotes": [
+              "Wait by the rug."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The dining room has been entered through the closest doorway.",
+              "candidate_quote": "Enter the dining room through the closest doorway."
+            },
+            "next_entry": {
+              "text": "The first unperformed action is to follow the red carpet around to the right.",
+              "candidate_quote": "Follow the red carpet around to the right."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The completed dining-room entry establishes the region containing the red-carpet route."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first stage explicitly completes dining-room entry, so the next stage can continue from that pose with the red-carpet traversal."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The doorway directly ahead has been crossed.",
+              "candidate_quote": "Head through the doorway directly ahead."
+            },
+            "next_entry": {
+              "text": "The next action is to wait by the rug from the resulting pose.",
+              "candidate_quote": "Wait by the rug."
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The completed doorway crossing supplies the sequential context for the rug-side waiting placement."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The second stage explicitly completes the doorway crossing before the final instruction places the agent by the rug."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-016",
+        "R2R-GEN-025",
+        "R2R-GEN-009",
+        "R2R-GEN-030"
+      ],
+      "system_sha256": "e0919aa08208db0276d54cd0df8f147f0bf5bc23d5e949c7918902cb7c576010",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a249b1-217d-7383-86a9-a8df975a91c5"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Enter the dining room through the closest doorway.",
+            "requirement": "Enter the dining room using the closest doorway.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Enter the dining room through the closest doorway."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Follow the red carpet around to the right.",
+            "requirement": "Follow the red carpet around in the specified rightward direction.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Follow the red carpet around to the right."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Head through the doorway directly ahead.",
+            "requirement": "Proceed through the doorway directly ahead after following the carpet.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Head through the doorway directly ahead."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "Wait by the rug.",
+            "requirement": "Wait beside the rug as the final stationary placement.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "Wait by the rug."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction and candidate contain the same route text in the same order; newline and trailing-space differences are nonsemantic."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Every active source action, target cue, direction, transition, and final wait is preserved by exact candidate wording."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the required order: dining-room entry, rightward carpet following, crossing the doorway ahead, and waiting by the rug."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Each stage has a supported entry, process, target, and closing event, including the final rug-side wait."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Dining-room entry supports the carpet-following stage, and the completed doorway crossing supports continuation to the rug-side wait."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The cuts follow explicit completed transitions and preserve the coupled carpet-following and doorway-crossing maneuver as one focused stage."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The complete candidate is bidirectionally supported by the source without omissions, strengthened meanings, unsupported actions, or broken boundaries."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional location or heading.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The dining-room interior reached through the closest doorway.",
+              "candidate_quotes": [
+                "Enter the dining room through the closest doorway."
+              ]
+            },
+            "process": {
+              "text": "Enter the dining room through the closest doorway.",
+              "candidate_quotes": [
+                "Enter the dining room through the closest doorway."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete entry into the dining room through the closest doorway; no physical stop is added at the boundary.",
+              "candidate_quotes": [
+                "Enter the dining room through the closest doorway."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Select the closest doorway as the required dining-room entrance.",
+              "candidate_quotes": [
+                "through the closest doorway"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01"
+            ],
+            "source_quotes": [
+              "Enter the dining room through the closest doorway."
+            ],
+            "carryover": [
+              "The dining room has been entered through the selected closest doorway."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed dining-room entry; no redundant entry command is needed.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The doorway directly ahead after following the red carpet around to the right.",
+              "candidate_quotes": [
+                "Head through the doorway directly ahead."
+              ]
+            },
+            "process": {
+              "text": "Follow the red carpet around to the right, then proceed through the doorway directly ahead.",
+              "candidate_quotes": [
+                "Follow the red carpet around to the right.",
+                "Head through the doorway directly ahead."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the crossing through the doorway directly ahead; the boundary adds no stop.",
+              "candidate_quotes": [
+                "Head through the doorway directly ahead."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Remain guided by the red carpet around to the right and select the doorway directly ahead.",
+              "candidate_quotes": [
+                "Follow the red carpet around to the right.",
+                "doorway directly ahead"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "source_quotes": [
+              "Follow the red carpet around to the right.",
+              "Head through the doorway directly ahead."
+            ],
+            "carryover": [
+              "The doorway directly ahead has been crossed, establishing the current pose for the final rug-side wait."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed doorway crossing and execute the remaining rug-side placement.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The position beside the rug.",
+              "candidate_quotes": [
+                "Wait by the rug."
+              ]
+            },
+            "process": {
+              "text": "Wait by the rug.",
+              "candidate_quotes": [
+                "Wait by the rug."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Assume and maintain the source-required waiting position beside the rug.",
+              "candidate_quotes": [
+                "Wait by the rug."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "The stationary placement must be by the rug.",
+              "candidate_quotes": [
+                "by the rug"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "Wait by the rug."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes entry into the dining room through the closest doorway.",
+              "candidate_quote": "Enter the dining room through the closest doorway."
+            },
+            "next_entry": {
+              "text": "The next stage begins from that entered dining-room pose by following the red carpet.",
+              "candidate_quote": "Follow the red carpet around to the right."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The dining room has been entered through the closest doorway."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The explicit dining-room entry provides a sufficient supported state for beginning the red-carpet maneuver without repeating the completed transition."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The second stage completes passage through the doorway directly ahead.",
+              "candidate_quote": "Head through the doorway directly ahead."
+            },
+            "next_entry": {
+              "text": "The final stage begins from the resulting current pose and requires waiting beside the rug.",
+              "candidate_quote": "Wait by the rug."
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The directly-ahead doorway has been crossed before the rug-side wait begins."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04"
+            ],
+            "handoff_rationale": "The doorway crossing is an explicit completed event, and the final wait is the next unperformed action; no unsupported intermediate pose or stop is assumed."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-016",
+        "R2R-REV-025",
+        "R2R-REV-009",
+        "R2R-REV-030",
+        "R2R-DIAG-21",
+        "R2R-DIAG-07"
+      ],
+      "system_sha256": "bfc5440ba904923f39e395a08570bdbb7c73f108a21ed22754cde71b39e28d5c",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a249b1-bc7c-7472-9e53-fb18c3c4bc88"
+    }
+  ]
+}

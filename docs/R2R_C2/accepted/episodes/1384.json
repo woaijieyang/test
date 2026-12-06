@@ -1,0 +1,560 @@
+{
+  "id": "1384",
+  "scope": "portal_event",
+  "source": "Walk through the open door into the dining room area. turn the corner and walk through the kitchen along the counter passing the bar stools and sink. Continue through the open door at the end of the kitchen and follow the hall to a bedroom at the end. ",
+  "final_Actor": "Walk through the open door into the dining room area.\nFrom the dining room area, turn the corner and walk through the kitchen along the counter, passing the bar stools and sink. Continue through the open door at the end of the kitchen.\nAfter passing through the open door at the end of the kitchen, follow the hall to a bedroom at the end. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 1.0,
+    "ndtw": 0.9153299613371688,
+    "ne": 2.2791388034820557,
+    "oracle_sr": 1.0
+  },
+  "steps": 79,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2EB18-candidate-20261206-r0/records/42f1dacfc1231bb3d13a578d/result.json",
+  "original_record_sha256": "9128a27f2c760784046b96aa854959a88ef1879e2fa57ae31daae412463f3997",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EB18-gpu67/v664-p2-C2EB18-candidate-20261206-r0/navigation-batch006/runs/D-r2r-006/trace/episodes/42f1dacfc1231bb3d13a578d68dbb75768007ef47455d0a4fb5fbead8d241b7d/trace.jsonl",
+  "trace_sha256": "32ddf0590272cff2e28c4e12a75aebad8282b316c115808d128f002dded588e2",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a249b0-b709-7d13-af71-1d431fa10754",
+      "actual_system_sha256": "fa53c581d0b4bae97f831faab4367997836ec3a7a1e09d9f040552bf880e6a5f",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a249b1-3671-72a2-8d48-3891fd67b293",
+      "actual_system_sha256": "292ab3c86cf982349598721672b69a00adce523142da5b54419331f5b8892f66",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Walk through the open door into the dining room area.",
+          "From the dining room area, turn the corner and walk through the kitchen along the counter, passing the bar stools and sink. Continue through the open door at the end of the kitchen.",
+          "After passing through the open door at the end of the kitchen, follow the hall to a bedroom at the end."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The dining room area entered through the open door.",
+              "candidate_quotes": [
+                "Walk through the open door into the dining room area."
+              ]
+            },
+            "process": {
+              "text": "Cross the open doorway into the dining room area.",
+              "candidate_quotes": [
+                "Walk through the open door into the dining room area."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Entry into the dining room area completes the source-directed transition; no physical stop is added.",
+              "candidate_quotes": [
+                "into the dining room area"
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The passage is through the open door.",
+              "candidate_quotes": [
+                "through the open door"
+              ]
+            },
+            "source_quotes": [
+              "Walk through the open door into the dining room area."
+            ],
+            "carryover": [
+              "The dining room entry establishes the region from which the route turns the corner toward the kitchen."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly continues from the entered dining room area.",
+              "candidate_quotes": [
+                "From the dining room area"
+              ]
+            },
+            "target": {
+              "text": "The open doorway at the end of the kitchen, crossed after traversing the kitchen.",
+              "candidate_quotes": [
+                "Continue through the open door at the end of the kitchen."
+              ]
+            },
+            "process": {
+              "text": "Turn the corner, traverse the kitchen along the counter while passing the bar stools and sink, and cross the open door at the kitchen's end.",
+              "candidate_quotes": [
+                "turn the corner and walk through the kitchen along the counter, passing the bar stools and sink.",
+                "Continue through the open door at the end of the kitchen."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Crossing the open door at the end of the kitchen completes this stage; no physical stop is added.",
+              "candidate_quotes": [
+                "Continue through the open door at the end of the kitchen."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Turn the corner, remain along the counter while traversing the kitchen, pass the bar stools and sink, and use the open door at the end of the kitchen.",
+              "candidate_quotes": [
+                "turn the corner",
+                "along the counter, passing the bar stools and sink",
+                "open door at the end of the kitchen"
+              ]
+            },
+            "source_quotes": [
+              "turn the corner and walk through the kitchen along the counter passing the bar stools and sink.",
+              "Continue through the open door at the end of the kitchen"
+            ],
+            "carryover": [
+              "The kitchen-end doorway crossing establishes the start of the hall-following leg."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly begins after crossing the open door at the end of the kitchen.",
+              "candidate_quotes": [
+                "After passing through the open door at the end of the kitchen"
+              ]
+            },
+            "target": {
+              "text": "A bedroom located at the end of the hall.",
+              "candidate_quotes": [
+                "follow the hall to a bedroom at the end."
+              ]
+            },
+            "process": {
+              "text": "Follow the hall to the bedroom at its end.",
+              "candidate_quotes": [
+                "follow the hall to a bedroom at the end."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Reaching the bedroom at the end of the hall completes the source-directed destination; entry into the bedroom and a physical stop are not added.",
+              "candidate_quotes": [
+                "to a bedroom at the end."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The bedroom is selected by its position at the end of the hall.",
+              "candidate_quotes": [
+                "at the end"
+              ]
+            },
+            "source_quotes": [
+              "follow the hall to a bedroom at the end."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The open doorway has been crossed into the dining room area.",
+              "candidate_quote": "Walk through the open door into the dining room area."
+            },
+            "next_entry": {
+              "text": "Continue from the dining room area by turning the corner toward the kitchen route.",
+              "candidate_quote": "From the dining room area, turn the corner"
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The entered dining room area establishes the region for the corner turn and kitchen traversal."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first stage completes entry into the dining room area, and the next stage begins with the still-unperformed corner turn before traversing the kitchen."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The open door at the end of the kitchen has been crossed.",
+              "candidate_quote": "Continue through the open door at the end of the kitchen."
+            },
+            "next_entry": {
+              "text": "Continue from that completed crossing by following the hall.",
+              "candidate_quote": "After passing through the open door at the end of the kitchen, follow the hall"
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The kitchen-end doorway crossing is complete before the hall-following leg begins."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The second stage completes the commanded kitchen-end doorway crossing, which directly supports following the hall to the bedroom in the final stage."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-013",
+        "R2R-GEN-035",
+        "R2R-GEN-008",
+        "R2R-GEN-010"
+      ],
+      "system_sha256": "fa53c581d0b4bae97f831faab4367997836ec3a7a1e09d9f040552bf880e6a5f",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a249b0-b709-7d13-af71-1d431fa10754"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Walk through the open door into the dining room area.",
+            "requirement": "Cross the already-open door and enter the dining room area.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Walk through the open door into the dining room area."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "turn the corner and walk through the kitchen along the counter passing the bar stools and sink.",
+            "requirement": "Turn the corner and traverse the kitchen along the counter, passing the bar stools and sink.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "From the dining room area, turn the corner and walk through the kitchen along the counter, passing the bar stools and sink."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Continue through the open door at the end of the kitchen",
+            "requirement": "Continue through the already-open door at the end of the kitchen.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Continue through the open door at the end of the kitchen."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "follow the hall to a bedroom at the end.",
+            "requirement": "Follow the hall to the bedroom at its end.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "After passing through the open door at the end of the kitchen, follow the hall to a bedroom at the end."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction matches the three candidate stages; newline separation and trailing whitespace do not change its lexical content."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All source-directed crossings, room transitions, landmarks, and the final bedroom destination are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The dining-room entry, kitchen traversal, end-door crossing, and hallway traversal remain in source order with their relations attached correctly."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Each stage has a supported entry, process, target, and completion event."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Dining-room entry supports the kitchen leg, and crossing the kitchen-end doorway supports the subsequent hallway leg."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The cuts follow completed room or doorway transitions and expose distinct subsequent objectives without fragmenting a coupled maneuver."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The complete candidate is source-faithful, continuous, and contains no unsupported navigation requirement."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring any additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The dining room area reached through the open door.",
+              "candidate_quotes": [
+                "Walk through the open door into the dining room area."
+              ]
+            },
+            "process": {
+              "text": "Cross the open door and enter the dining room area.",
+              "candidate_quotes": [
+                "Walk through the open door into the dining room area."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Entry into the dining room area completes the stage; no physical stop is added.",
+              "candidate_quotes": [
+                "into the dining room area."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The passage door is already open.",
+              "candidate_quotes": [
+                "the open door"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01"
+            ],
+            "source_quotes": [
+              "Walk through the open door into the dining room area."
+            ],
+            "carryover": [
+              "The dining room area has been entered, establishing the context for the corner turn and kitchen traversal."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly begins from the dining room area established by the preceding entry.",
+              "candidate_quotes": [
+                "From the dining room area"
+              ]
+            },
+            "target": {
+              "text": "The open doorway at the end of the kitchen, reached after traversing the kitchen along the counter.",
+              "candidate_quotes": [
+                "Continue through the open door at the end of the kitchen."
+              ]
+            },
+            "process": {
+              "text": "Turn the corner, traverse the kitchen along the counter past the bar stools and sink, and cross the open door at the kitchen's end.",
+              "candidate_quotes": [
+                "From the dining room area, turn the corner and walk through the kitchen along the counter, passing the bar stools and sink.",
+                "Continue through the open door at the end of the kitchen."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Crossing the open door at the end of the kitchen completes the stage without adding a stop.",
+              "candidate_quotes": [
+                "Continue through the open door at the end of the kitchen."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Maintain the counter-relative kitchen route, pass the bar stools and sink, and select the open door at the kitchen's end.",
+              "candidate_quotes": [
+                "along the counter",
+                "passing the bar stools and sink",
+                "the open door at the end of the kitchen"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "source_quotes": [
+              "turn the corner and walk through the kitchen along the counter passing the bar stools and sink.",
+              "Continue through the open door at the end of the kitchen"
+            ],
+            "carryover": [
+              "The open door at the end of the kitchen has been crossed, establishing the entry context for following the hall."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "status": "supported",
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly binds its entry to the completed crossing of the open door at the end of the kitchen.",
+              "candidate_quotes": [
+                "After passing through the open door at the end of the kitchen"
+              ]
+            },
+            "target": {
+              "text": "The bedroom at the end of the hall.",
+              "candidate_quotes": [
+                "a bedroom at the end"
+              ]
+            },
+            "process": {
+              "text": "Follow the hall from the crossed kitchen-end doorway to the bedroom at the hall's end.",
+              "candidate_quotes": [
+                "After passing through the open door at the end of the kitchen, follow the hall to a bedroom at the end."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Reaching the bedroom at the end of the hall completes the final route directive; no stop is specified.",
+              "candidate_quotes": [
+                "follow the hall to a bedroom at the end."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Select the bedroom located at the end of the hall.",
+              "candidate_quotes": [
+                "a bedroom at the end"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "follow the hall to a bedroom at the end."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes entry into the dining room area.",
+              "candidate_quote": "Walk through the open door into the dining room area."
+            },
+            "next_entry": {
+              "text": "The next stage explicitly begins from that established dining room area and starts with the corner turn.",
+              "candidate_quote": "From the dining room area, turn the corner and walk through the kitchen along the counter, passing the bar stools and sink."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The dining room area entered in stage 0 is the source-supported region from which the kitchen leg begins."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "Actual dining-room entry establishes the region needed for the next unperformed action, the corner turn and kitchen traversal."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The second stage completes the crossing of the open door at the end of the kitchen.",
+              "candidate_quote": "Continue through the open door at the end of the kitchen."
+            },
+            "next_entry": {
+              "text": "The final stage explicitly uses that completed doorway crossing as context before following the hall.",
+              "candidate_quote": "After passing through the open door at the end of the kitchen, follow the hall to a bedroom at the end."
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The kitchen-end doorway crossing is complete before the hallway traversal begins."
+              },
+              {
+                "kind": "entity_or_region",
+                "text": "The crossed kitchen-end doorway establishes the transition into the hall-leading leg."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04"
+            ],
+            "handoff_rationale": "The doorway crossing is an explicit completed transition, and the next stage begins with the remaining source action of following the hall to its end bedroom."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-013",
+        "R2R-REV-035",
+        "R2R-REV-008",
+        "R2R-REV-010",
+        "R2R-DIAG-15",
+        "R2R-DIAG-03"
+      ],
+      "system_sha256": "292ab3c86cf982349598721672b69a00adce523142da5b54419331f5b8892f66",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a249b1-3671-72a2-8d48-3891fd67b293"
+    }
+  ]
+}

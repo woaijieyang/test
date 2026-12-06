@@ -364,6 +364,16 @@ def compile_prompt(role,phase='initial',*,profile,examples=True,
         placement_owner = placement_guidance(original_instruction)
         if placement_owner:
             parts.append('R2R GENERATOR PLACEMENT RELATION OWNERSHIP:\n' + placement_owner)
+    if profile == 'r2r-en' and role == 'generator':
+        from host.r2r.identity_micro import guidance as identity_micro_guidance
+        identity_micro = identity_micro_guidance(original_instruction)
+        if identity_micro:
+            parts.append('R2R GENERATOR CROSS-VISIT IDENTITY BOUND:\n' + identity_micro)
+    if profile == 'r2r-en' and role == 'generator':
+        from host.r2r.event_identity import guidance as event_identity_guidance
+        event_identity = event_identity_guidance(original_instruction)
+        if event_identity:
+            parts.append('R2R GENERATOR CROSSING EVENT AUTHORITY:\n' + event_identity)
     if profile == 'r2r-en' and role == 'reviewer':
         from host.r2r.identity_source_facts import guidance
         identity_facts = guidance(original_instruction)

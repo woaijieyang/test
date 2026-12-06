@@ -101,6 +101,10 @@ def prompt_components_metadata(role, phase, profile):
             paths.extend([root/"host/r2r/reference_frame.py",
                           root/"generator/dataset_rules/r2r_reference_frame.md",
                           root/"generator/dataset_rules/r2r_exit_relative_frame.md"])
+        if role == "generator":
+            paths.extend([root/"host/r2r/identity_micro.py", root/"generator/dataset_rules/r2r_identity_micro.md"])
+        if role == "generator":
+            paths.extend([root/"host/r2r/event_identity.py", root/"generator/dataset_rules/r2r_event_identity.md"])
         paths.extend([root/"host/r2r/selection.py", root/"host/r2r/teaching.py", root/"host/r2r/relations.py",
                       root/"host/r2r/teaching_index.json",
                       root/"generator/templates_manifest.json", root/"reviewer/templates_manifest.json"])

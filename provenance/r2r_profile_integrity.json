@@ -1,6 +1,6 @@
 {
   "description": "Content fingerprints for the preserved R2R runtime assets, shared interfaces and R2R teaching pools. These hashes are an integrity contract, not a release comparison.",
-  "file_count": 205,
+  "file_count": 211,
   "files": [
     {
       "path": "adapter/README.md",
@@ -23,8 +23,16 @@
       "git_blob_sha1": "383e16a892e536d28d5b8348396198e22755a75f"
     },
     {
+      "path": "generator/dataset_rules/r2r_event_identity.md",
+      "git_blob_sha1": "993c8a54f820864ea107eda6c043502ea62da992"
+    },
+    {
       "path": "generator/dataset_rules/r2r_exit_relative_frame.md",
       "git_blob_sha1": "d9239a0cc3a6a62b49cd42806a4cca82738157f6"
+    },
+    {
+      "path": "generator/dataset_rules/r2r_identity_micro.md",
+      "git_blob_sha1": "c17ed63166a10c947618710f157d7ce0a1832be2"
     },
     {
       "path": "generator/dataset_rules/r2r_placement_owner.md",
@@ -244,11 +252,19 @@
     },
     {
       "path": "host/compile.py",
-      "git_blob_sha1": "0c8acd8c50927a0ea26d81be8915bf4a02d91e29"
+      "git_blob_sha1": "b01830cc768f5f5e62a253c5e8858e84d52f9c16"
     },
     {
       "path": "host/r2r/__init__.py",
       "git_blob_sha1": "a376df65c2e762ae1192cca9c16fd3ca611192d2"
+    },
+    {
+      "path": "host/r2r/event_identity.py",
+      "git_blob_sha1": "c85de647828c5cc0437ea8236d23ff999a74a2fe"
+    },
+    {
+      "path": "host/r2r/identity_micro.py",
+      "git_blob_sha1": "6d6524a0068261fb991b51fb647ccc451c07a13f"
     },
     {
       "path": "host/r2r/identity_source_facts.py",
@@ -288,7 +304,7 @@
     },
     {
       "path": "host/run.py",
-      "git_blob_sha1": "2e30e79e85d99ceb2e1fe3ddeb471dba1b3fb46d"
+      "git_blob_sha1": "660c635e8fa842c1e30a451c3398a70262a63a87"
     },
     {
       "path": "host/template_selector.py",
@@ -683,6 +699,14 @@
       "git_blob_sha1": "0fd11b8ea6689aee0fa1f4f2df47733676a80c2d"
     },
     {
+      "path": "tests/r2r/test_c2_identity_scope.py",
+      "git_blob_sha1": "64ff1cbf778575e77918037236dc85633cc01a0c"
+    },
+    {
+      "path": "tests/r2r/test_cli_lossless_transport.py",
+      "git_blob_sha1": "e10d5dc400a1662a669ef7835f62f2dc60158d29"
+    },
+    {
       "path": "tests/r2r/test_frame_freeze.py",
       "git_blob_sha1": "bb6b3ecde5840abf01e042091d7c505f5305773d"
     },
@@ -760,7 +784,7 @@
     },
     {
       "path": "tools/r2r_authoring/integrate.py",
-      "git_blob_sha1": "c10bbbd254abb7fa44da212f324c8484e23ff556"
+      "git_blob_sha1": "3bea306c2bc46a24c36e1350e789c1c0ac52db4b"
     },
     {
       "path": "tools/r2r_authoring/metadata.py",
@@ -780,7 +804,7 @@
     },
     {
       "path": "tools/r2r_authoring/publish.py",
-      "git_blob_sha1": "f82d6dea0f0ecdc378d84b8af80fe4eef2169f5b"
+      "git_blob_sha1": "844c2093eb34fcdab1e88af743f43afe5c8eb068"
     },
     {
       "path": "tools/r2r_authoring/regression.py",

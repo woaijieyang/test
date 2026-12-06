@@ -26,6 +26,8 @@ EXACT.update({'generator/dataset_rules/r2r_reference_frame.md',
               'generator/dataset_rules/r2r_placement_owner.md',
               'generator/dataset_rules/r2r_exit_relative_frame.md'})
 EXACT.add('reviewer/dataset_rules/r2r_identity_source_facts.md')
+EXACT.update({'generator/dataset_rules/r2r_identity_micro.md','generator/dataset_rules/r2r_event_identity.md'})
+EXACT.update({'host/cli_journal.py','host/cli_schema_projection.py'})
 PREFIX=('r2r/','r2r_authoring/','host/r2r/','tests/r2r/','tools/r2r_authoring/','generator/templates/R2R/','reviewer/templates/R2R/','docs/R2R_','provenance/r2r_')
 
 def out(*args,cwd=ROOT):return subprocess.check_output(args,cwd=cwd,text=True).strip()

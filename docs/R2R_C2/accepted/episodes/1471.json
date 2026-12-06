@@ -1,0 +1,410 @@
+{
+  "id": "1471",
+  "scope": "portal_event",
+  "source": "Go through the double doors and walk straight. Bear to the right and exit through the open sliding glass doors. Turn to the right and stand and wait by the corner of the pool table. ",
+  "final_Actor": "Go through the double doors and walk straight. Bear to the right and exit through the open sliding glass doors.\nTurn to the right and stand and wait by the corner of the pool table. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 0.27729383471663344,
+    "ndtw": 0.06838130499935414,
+    "ne": 1.6314568519592285,
+    "oracle_sr": 1.0
+  },
+  "steps": 294,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2CS6-candidate-20261206-r0/records/48a0497ee17f5a55f51ba121/result.json",
+  "original_record_sha256": "38099ce8c6ebd3b4c272e9e832bb75a300056073b40460102d5ca2256bbec3f8",
+  "trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch192/runs/D-r2r-192/trace/episodes/48a0497ee17f5a55f51ba1218d2c9c0c6aa1bb4b5eba4cbe874112159003a4c3/trace.jsonl",
+  "trace_sha256": "79f25ae3047a90f57a0ee36e5dbaad00635e3770f5ac801f90f5558ce19fccef",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a24a2b-e57e-7401-8d5c-55e19d62bfb4",
+      "actual_system_sha256": "36e269087cb211d03117ee7ac37eabec3c818d7c3b831c03d90d3a8c7e5a4aec",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a24a2c-4cb3-7001-869c-cdbf1c4b7455",
+      "actual_system_sha256": "1c9d4f69d44f9663e250c85b0433e0522119f488a9383f6b94d77761e7115ecc",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Go through the double doors and walk straight. Bear to the right and exit through the open sliding glass doors.",
+          "Turn to the right and stand and wait by the corner of the pool table."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The exit through the open sliding glass doors after crossing the double doors and bearing right.",
+              "candidate_quotes": [
+                "exit through the open sliding glass doors."
+              ]
+            },
+            "process": {
+              "text": "Cross the double doors, walk straight, bear right, and exit through the open sliding glass doors.",
+              "candidate_quotes": [
+                "Go through the double doors and walk straight.",
+                "Bear to the right and exit through the open sliding glass doors."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Exiting through the open sliding glass doors completes the stage; the boundary adds no physical stop.",
+              "candidate_quotes": [
+                "exit through the open sliding glass doors."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Walk straight after crossing the double doors, then bear right to use the open sliding glass doors.",
+              "candidate_quotes": [
+                "walk straight",
+                "Bear to the right",
+                "open sliding glass doors"
+              ]
+            },
+            "source_quotes": [
+              "Go through the double doors and walk straight.",
+              "Bear to the right and exit through the open sliding glass doors."
+            ],
+            "carryover": [
+              "The exit through the open sliding glass doors establishes the pose from which the following right turn begins."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed exit through the open sliding glass doors.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "A standing and waiting position by the corner of the pool table after turning right.",
+              "candidate_quotes": [
+                "stand and wait by the corner of the pool table."
+              ]
+            },
+            "process": {
+              "text": "Turn right, then stand and wait by the corner of the pool table.",
+              "candidate_quotes": [
+                "Turn to the right",
+                "stand and wait by the corner of the pool table."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The final standing and waiting position by the corner of the pool table.",
+              "candidate_quotes": [
+                "stand and wait by the corner of the pool table."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Turn right after the exit and take the waiting position by the corner of the pool table.",
+              "candidate_quotes": [
+                "Turn to the right",
+                "by the corner of the pool table"
+              ]
+            },
+            "source_quotes": [
+              "Turn to the right and stand and wait by the corner of the pool table."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The open sliding-glass-door exit is completed before the right turn.",
+              "candidate_quote": "exit through the open sliding glass doors."
+            },
+            "next_entry": {
+              "text": "The next stage begins with the right turn from the completed exit.",
+              "candidate_quote": "Turn to the right"
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The pose established immediately after exiting through the open sliding glass doors is retained for the right turn."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The commanded exit is an explicit completed transition, and the first remaining action is the right turn leading to the final pool-table waiting position."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-027",
+        "R2R-GEN-022",
+        "R2R-GEN-011",
+        "R2R-GEN-016"
+      ],
+      "system_sha256": "36e269087cb211d03117ee7ac37eabec3c818d7c3b831c03d90d3a8c7e5a4aec",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a24a2b-e57e-7401-8d5c-55e19d62bfb4"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Go through the double doors and walk straight.",
+            "requirement": "Cross the double doors and continue straight.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Go through the double doors and walk straight."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Bear to the right and exit through the open sliding glass doors.",
+            "requirement": "Bear right and complete the exit through the open sliding glass doors.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Bear to the right and exit through the open sliding glass doors."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Turn to the right and stand and wait by the corner of the pool table.",
+            "requirement": "After exiting, turn right and assume the terminal standing and waiting position by the corner of the pool table.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Turn to the right and stand and wait by the corner of the pool table."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction matches the two candidate stages lexically; the newline is only the intended stage boundary."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All commanded crossings, directions, the sliding-door exit, and the final standing and waiting placement are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the source order: double-door traversal, right-bearing sliding-door exit, then the right turn and terminal placement."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both stages have supported entry context, processes, targets, and endings; the final stand-and-wait clause remains attached to the pool-table-corner position."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The first stage completes the sliding-glass-door exit before the second stage begins the subsequent right turn."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The completed exit provides a supported boundary, and the final right turn with standing and waiting forms a distinct terminal objective."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The complete candidate is source-faithful in both directions, continuous across its boundary, and appropriately segmented."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring any additional pose or location.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The exterior or next region reached by exiting through the open sliding glass doors after bearing right.",
+              "candidate_quotes": [
+                "exit through the open sliding glass doors."
+              ]
+            },
+            "process": {
+              "text": "Cross the double doors, walk straight, bear right, and exit through the open sliding glass doors.",
+              "candidate_quotes": [
+                "Go through the double doors and walk straight.",
+                "Bear to the right and exit through the open sliding glass doors."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the exit through the open sliding glass doors; no physical stop is added at the boundary.",
+              "candidate_quotes": [
+                "exit through the open sliding glass doors."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Preserve the straight movement after the double doors, the right-bearing direction, and the fact that the sliding glass doors are open.",
+              "candidate_quotes": [
+                "walk straight",
+                "Bear to the right",
+                "open sliding glass doors"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Go through the double doors and walk straight.",
+              "Bear to the right and exit through the open sliding glass doors."
+            ],
+            "carryover": [
+              "The open sliding glass doors have been exited, establishing the pose from which the following right turn begins."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed exit through the open sliding glass doors; the right turn is the first unperformed action.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "A standing and waiting position by the corner of the pool table.",
+              "candidate_quotes": [
+                "stand and wait by the corner of the pool table."
+              ]
+            },
+            "process": {
+              "text": "Turn right, then stand and wait by the corner of the pool table.",
+              "candidate_quotes": [
+                "Turn to the right and stand and wait by the corner of the pool table."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Assume and maintain the source-required terminal standing and waiting position by the pool-table corner.",
+              "candidate_quotes": [
+                "stand and wait by the corner of the pool table."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "The right turn precedes the standing and waiting placement, whose spatial relation is by the corner of the pool table.",
+              "candidate_quotes": [
+                "Turn to the right",
+                "by the corner of the pool table"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03"
+            ],
+            "source_quotes": [
+              "Turn to the right and stand and wait by the corner of the pool table."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes the exit through the open sliding glass doors.",
+              "candidate_quote": "exit through the open sliding glass doors."
+            },
+            "next_entry": {
+              "text": "From that completed exit pose, the next unperformed action is the right turn leading to the terminal pool-table placement.",
+              "candidate_quote": "Turn to the right and stand and wait by the corner of the pool table."
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The sliding-glass-door exit occurs before the final right turn."
+              },
+              {
+                "kind": "inherited_context",
+                "text": "The ordinary current pose immediately after the completed exit supports the following turn without a redundant From clause."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The left stage actually completes the source-required sliding-door exit, and the right stage begins with the source's next action. No missing transition, invented pose, or extra stop separates them."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-027",
+        "R2R-REV-022",
+        "R2R-REV-011",
+        "R2R-REV-016",
+        "R2R-DIAG-12",
+        "R2R-DIAG-17"
+      ],
+      "system_sha256": "1c9d4f69d44f9663e250c85b0433e0522119f488a9383f6b94d77761e7115ecc",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a24a2c-4cb3-7001-869c-cdbf1c4b7455"
+    }
+  ]
+}

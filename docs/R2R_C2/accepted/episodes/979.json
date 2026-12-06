@@ -1,0 +1,414 @@
+{
+  "id": "979",
+  "scope": "portal_event",
+  "source": "walk away from fireplace, through the doorway on the left side of the bed, continue straight, turn left through doorway to bathroom and stop. ",
+  "final_Actor": "Walk away from the fireplace and through the doorway on the left side of the bed.\nContinue straight, then turn left through the doorway to the bathroom and stop. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 1.0,
+    "ndtw": 0.9495397522756956,
+    "ne": 0.2435656487941742,
+    "oracle_sr": 1.0
+  },
+  "steps": 38,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2EB18-candidate-20261206-r0/records/aaf4c9e09d39ac3340200d2a/result.json",
+  "original_record_sha256": "c9ec0418582a2d4297e7beb45c97bac595705540a896ecec44d9d9c079fcb74b",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EV7-gpu67/v664-p2-C2EV7-candidate-20261206-r0/navigation-batch003/runs/D-r2r-003/trace/episodes/aaf4c9e09d39ac3340200d2acf51850114c49c0324799e659dc0859b1f1cf1dc/trace.jsonl",
+  "trace_sha256": "61f410d58bb97d41989f80030e831c88a783da8c4763e6647d0054854b996272",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a249b0-b63d-75b2-a497-6ed3a5eb837c",
+      "actual_system_sha256": "639d64d084823bfb0be34dcc047541a72dbdf2c59ec06347e6656f8541741b2e",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a249b1-1cdc-79e2-83f1-6ccf424bea9c",
+      "actual_system_sha256": "b4692197ccfc9c5676f7104204cdc018b3e19e6aa754ac9c3825d67851eaa8c1",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Walk away from the fireplace and through the doorway on the left side of the bed.",
+          "Continue straight, then turn left through the doorway to the bathroom and stop."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The doorway on the left side of the bed, crossed while moving away from the fireplace.",
+              "candidate_quotes": [
+                "through the doorway on the left side of the bed"
+              ]
+            },
+            "process": {
+              "text": "Move away from the fireplace and cross the doorway located on the left side of the bed.",
+              "candidate_quotes": [
+                "Walk away from the fireplace and through the doorway on the left side of the bed."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Crossing the doorway on the left side of the bed completes this stage; the boundary adds no physical stop.",
+              "candidate_quotes": [
+                "through the doorway on the left side of the bed"
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Move away from the fireplace; select the doorway on the left side of the bed.",
+              "candidate_quotes": [
+                "away from the fireplace",
+                "doorway on the left side of the bed"
+              ]
+            },
+            "source_quotes": [
+              "walk away from fireplace, through the doorway on the left side of the bed"
+            ],
+            "carryover": [
+              "The doorway crossing establishes the pose from which the straight continuation begins."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the preceding doorway crossing; the straight movement is the first unperformed action.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The bathroom reached through the doorway after the left turn, where the route stops.",
+              "candidate_quotes": [
+                "turn left through the doorway to the bathroom and stop"
+              ]
+            },
+            "process": {
+              "text": "Continue straight, turn left, pass through the doorway to the bathroom, and stop.",
+              "candidate_quotes": [
+                "Continue straight, then turn left through the doorway to the bathroom and stop."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The source requires stopping after going through the doorway to the bathroom.",
+              "candidate_quotes": [
+                "through the doorway to the bathroom and stop"
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Continue straight before turning left and going through the doorway to the bathroom.",
+              "candidate_quotes": [
+                "Continue straight, then turn left through the doorway to the bathroom"
+              ]
+            },
+            "source_quotes": [
+              "continue straight, turn left through doorway to bathroom and stop."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The doorway on the left side of the bed has been crossed.",
+              "candidate_quote": "through the doorway on the left side of the bed"
+            },
+            "next_entry": {
+              "text": "The next action is to continue straight from that crossing.",
+              "candidate_quote": "Continue straight"
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The completed doorway crossing establishes the current pose for the straight continuation."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first commanded doorway crossing is an explicit completed transition. The remaining route begins with the distinct straight continuation before the left turn and bathroom doorway crossing."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-022",
+        "R2R-GEN-009",
+        "R2R-GEN-011",
+        "R2R-GEN-027"
+      ],
+      "system_sha256": "639d64d084823bfb0be34dcc047541a72dbdf2c59ec06347e6656f8541741b2e",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a249b0-b63d-75b2-a497-6ed3a5eb837c"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "walk away from fireplace",
+            "requirement": "Walk away from the fireplace before approaching the doorway.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Walk away from the fireplace"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "through the doorway on the left side of the bed",
+            "requirement": "Pass through the doorway identified by its position on the left side of the bed.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "through the doorway on the left side of the bed"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "continue straight",
+            "requirement": "Continue straight after crossing the first doorway.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Continue straight"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "turn left through doorway to bathroom and stop",
+            "requirement": "Turn left, pass through the doorway to the bathroom, and stop there.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "then turn left through the doorway to the bathroom and stop"
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction lexically matches the two candidate stages; the newline is only stage formatting."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All source-directed movements, doorway-identifying cues, transitions, and the final stop are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the required order: leave the fireplace, cross the bed-side doorway, continue straight, then turn left through the bathroom doorway and stop."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both stages have supported entries, processes, targets, conditions, and endings."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The first stage completes the identified doorway crossing, providing a supported pose from which the second stage continues straight."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The doorway crossing supplies a supported boundary, and the remaining straight movement and bathroom-entry maneuver form a coherent next objective."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate fully matches the source route without adding or strengthening any navigation requirement."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring any additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The doorway on the left side of the bed.",
+              "candidate_quotes": [
+                "the doorway on the left side of the bed"
+              ]
+            },
+            "process": {
+              "text": "Walk away from the fireplace and pass through the doorway on the left side of the bed.",
+              "candidate_quotes": [
+                "Walk away from the fireplace and through the doorway on the left side of the bed."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the crossing through the doorway on the left side of the bed; no physical stop is added at the boundary.",
+              "candidate_quotes": [
+                "through the doorway on the left side of the bed"
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The fireplace supplies the movement origin, and the bed-side relation identifies the correct doorway.",
+              "candidate_quotes": [
+                "away from the fireplace",
+                "on the left side of the bed"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "walk away from fireplace",
+              "through the doorway on the left side of the bed"
+            ],
+            "carryover": [
+              "The doorway on the left side of the bed has been crossed, establishing the pose from which the route continues straight."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed crossing of the doorway on the left side of the bed.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The bathroom reached through the left-hand doorway, where the navigator must stop.",
+              "candidate_quotes": [
+                "turn left through the doorway to the bathroom and stop"
+              ]
+            },
+            "process": {
+              "text": "Continue straight, then turn left through the doorway to the bathroom and stop.",
+              "candidate_quotes": [
+                "Continue straight, then turn left through the doorway to the bathroom and stop."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Pass through the bathroom doorway and execute the source-required final stop.",
+              "candidate_quotes": [
+                "turn left through the doorway to the bathroom and stop"
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "The left turn occurs after the straight continuation and governs the bathroom-doorway crossing.",
+              "candidate_quotes": [
+                "Continue straight, then turn left",
+                "through the doorway to the bathroom"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "continue straight",
+              "turn left through doorway to bathroom and stop"
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes the crossing through the doorway on the left side of the bed.",
+              "candidate_quote": "through the doorway on the left side of the bed"
+            },
+            "next_entry": {
+              "text": "The second stage begins with the still-unperformed straight continuation from that crossed doorway.",
+              "candidate_quote": "Continue straight"
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The first doorway has been crossed, and the route continues from the resulting pose without an implied stop."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03",
+              "SRC-04"
+            ],
+            "handoff_rationale": "The first stage establishes an explicit doorway-crossing event, which supports the second stage's immediate straight continuation before the left turn into the bathroom."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-022",
+        "R2R-REV-009",
+        "R2R-REV-011",
+        "R2R-REV-027",
+        "R2R-DIAG-12",
+        "R2R-DIAG-28"
+      ],
+      "system_sha256": "b4692197ccfc9c5676f7104204cdc018b3e19e6aa754ac9c3825d67851eaa8c1",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a249b1-1cdc-79e2-83f1-6ccf424bea9c"
+    }
+  ]
+}

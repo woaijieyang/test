@@ -1,0 +1,1355 @@
+{
+  "status": "PILOT_PROTECTION_GATE_FAILED",
+  "passed": false,
+  "source_manifest_sha256": "c1992c0a0a70c77bacac18d1fd68d65ba7af0e8b14307d45a67a65e0b6a6bf63",
+  "n": 20,
+  "restored_historical_success_ids": [
+    "155",
+    "1102",
+    "1327"
+  ],
+  "retained_parent_new_success_ids": [
+    "176",
+    "381"
+  ],
+  "protected_success": 5,
+  "protected_n": 10,
+  "new_failure_recovery_ids": [
+    "1496"
+  ],
+  "new_failure_n": 10,
+  "actual_CLI_calls": 42,
+  "technical_corrections": 0,
+  "semantic_repairs": 1,
+  "fresh_native": 7,
+  "strict_reuse": 13,
+  "parent_rejected_decision_preserved": true,
+  "adopted": false,
+  "published": false,
+  "rows": [
+    {
+      "id": "155",
+      "group": "restore_protected_success",
+      "source": "TURN SLIGHTLY TO THE RIGHT AND WALK THROUGH THE DOOR TOWARDS THE BUTLERS PANTRY, WALK FORWARD INTO THE KITCHEN, AT THE END OF THE KITCHEN COUNTER TURN LEFT TOWARDS THE HALL,  WALK FORWARD THROUGH THE OPEN DOOR TO THE SINK. ",
+      "old_Actor": "Turn slightly to the right and walk through the door towards the butler's pantry. Walk forward into the kitchen.\nIn the kitchen, at the end of the kitchen counter, turn left towards the hall. Walk forward through the open door to the sink. ",
+      "new_Actor": "Turn slightly to the right and walk through the door towards the butler's pantry.\nWalk forward into the kitchen, and at the end of the kitchen counter, turn left towards the hall. Walk forward through the open door to the sink. ",
+      "first_G0_Subtasks": [
+        "Turn slightly to the right and walk through the door towards the butler's pantry. Walk forward into the kitchen.",
+        "In the kitchen, at the end of the kitchen counter, turn left towards the hall. Walk forward through the open door to the sink."
+      ],
+      "Reviewer_verdict": "pass",
+      "old_metrics": {
+        "sr": 1.0,
+        "spl": 1.0,
+        "ndtw": 0.8867343398112448,
+        "ne": 2.4978251457214355,
+        "oracle_sr": 1.0
+      },
+      "new_metrics": {
+        "sr": 1.0,
+        "spl": 1.0,
+        "ndtw": 0.8867343398112448,
+        "ne": 2.4978251457214355,
+        "oracle_sr": 1.0
+      },
+      "delta": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0,
+        "oracle_sr": 0.0
+      },
+      "old_steps": 48,
+      "new_steps": 48,
+      "step_delta": 0,
+      "outcome": "Both Success",
+      "old_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EB18-gpu67/v664-p2-C2EB18-candidate-20261206-r0/navigation-batch002/runs/D-r2r-002/trace/episodes/f3fe90a6e767ec5ca39b69c2403500b3c6d96cfd79d0c826ebced70113fcd997/trace.jsonl",
+      "old_trace_sha256": "888d846e85405ce1efdb8d783f83e7a4ab40a0a9259216452c95ce713dc4ac85",
+      "new_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2CL20-gpu47-shared/v664-p2-C2CL20-candidate-20261206-r0/navigation-batch001/runs/D-r2r-001/trace/episodes/f3fe90a6e767ec5ca39b69c2403500b3c6d96cfd79d0c826ebced70113fcd997/trace.jsonl",
+      "new_trace_sha256": "db57cef9f6439d526c28d28a732c066786061cf74d54a1da219ca241ea4c4f7b",
+      "evidence_origin": {
+        "kind": "fresh_original_Actor_GPU4_7_shared",
+        "trial": "C2CL20",
+        "actual_gpu": 4
+      },
+      "initial_text_changed": true,
+      "technical_corrections": 0,
+      "semantic_repairs": 1,
+      "reference_kind": "frozen_measurement_receipt",
+      "parent_v1_Actor": "Turn slightly to the right and walk through the door towards the butler's pantry, then walk forward into the kitchen.\nIn the kitchen, at the end of the kitchen counter, turn left towards the hall. Walk forward through the open door to the sink. ",
+      "parent_v1_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.269957386351329,
+        "ne": 11.43407154083252,
+        "oracle_sr": 0.0
+      },
+      "parent_v1_steps": 80,
+      "delta_vs_parent_v1": {
+        "sr": 1.0,
+        "spl": 1.0,
+        "ndtw": 0.6167769534599159,
+        "ne": -8.936246395111084
+      }
+    },
+    {
+      "id": "793",
+      "group": "restore_protected_success",
+      "source": "Go into the bathroom then exit through the other door on the left. Turn right and go out through the door on the right then go straight until you get near the top of the stairs. ",
+      "old_Actor": "Go into the bathroom, then exit through the other door on the left.\nTurn right and go out through the door on the right.\nThen go straight until you get near the top of the stairs. ",
+      "new_Actor": "Go into the bathroom, then exit through the other door on the left.\nTurn right and go out through the door on the right, then go straight until you get near the top of the stairs. ",
+      "first_G0_Subtasks": [
+        "Go into the bathroom, then exit through the other door on the left.",
+        "Turn right and go out through the door on the right, then go straight until you get near the top of the stairs."
+      ],
+      "Reviewer_verdict": "pass",
+      "old_metrics": {
+        "sr": 1.0,
+        "spl": 0.6383862239688298,
+        "ndtw": 0.5720340437162956,
+        "ne": 1.3189849853515625,
+        "oracle_sr": 1.0
+      },
+      "new_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.025295054635178366,
+        "ne": 10.123337745666504,
+        "oracle_sr": 0.0
+      },
+      "delta": {
+        "sr": -1.0,
+        "spl": -0.6383862239688298,
+        "ndtw": -0.5467389890811173,
+        "ne": 8.804352760314941,
+        "oracle_sr": -1.0
+      },
+      "old_steps": 127,
+      "new_steps": 500,
+      "step_delta": 373,
+      "outcome": "Regression",
+      "old_trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch015/runs/D-r2r-015/trace/episodes/51974f89964fc41500a542c6255400ac83efb0504d5bcf08d8f0d53e539fc1f2/trace.jsonl",
+      "old_trace_sha256": "34fad0463fcceb710bc37564d484e06f9aefabfc47323f268a88a6898111024f",
+      "new_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2CL20-gpu47-shared/v664-p2-C2CL20-candidate-20261206-r0/navigation-batch002/runs/D-r2r-002/trace/episodes/51974f89964fc41500a542c6255400ac83efb0504d5bcf08d8f0d53e539fc1f2/trace.jsonl",
+      "new_trace_sha256": "8054e9d2f89ba3f0bd0b53be9c890a021771812dfdc5777729033f007a3d216b",
+      "evidence_origin": {
+        "kind": "fresh_original_Actor_GPU4_7_shared",
+        "trial": "C2CL20",
+        "actual_gpu": 5
+      },
+      "initial_text_changed": true,
+      "technical_corrections": 0,
+      "semantic_repairs": 0,
+      "reference_kind": "frozen_measurement_receipt",
+      "parent_v1_Actor": "Go into the bathroom, then exit through the other door on the left.\nAfter exiting through the other bathroom door on the left, turn right and go out through the door on the right. Then go straight until you get near the top of the stairs. ",
+      "parent_v1_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0056926303025124185,
+        "ne": 10.151717185974121,
+        "oracle_sr": 0.0
+      },
+      "parent_v1_steps": 500,
+      "delta_vs_parent_v1": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.019602424332665947,
+        "ne": -0.028379440307617188
+      }
+    },
+    {
+      "id": "403",
+      "group": "retain_v1_recovery",
+      "source": "Turn right to walk through the right doorway. Walk through the left doorway. Stop at the entrance to the dining room. ",
+      "old_Actor": "Turn right to walk through the right doorway.\nAfter walking through the right doorway, walk through the left doorway. Stop at the entrance to the dining room. ",
+      "new_Actor": "Turn right and walk through the right doorway.\nWalk through the left doorway. Stop at the entrance to the dining room. ",
+      "first_G0_Subtasks": [
+        "Turn right and walk through the right doorway.",
+        "Walk through the left doorway. Stop at the entrance to the dining room."
+      ],
+      "Reviewer_verdict": "pass",
+      "old_metrics": {
+        "sr": 1.0,
+        "spl": 1.0,
+        "ndtw": 0.9187450455480292,
+        "ne": 1.3911871910095215,
+        "oracle_sr": 1.0
+      },
+      "new_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.8259671892979121,
+        "ne": 3.1145849227905273,
+        "oracle_sr": 0.0
+      },
+      "delta": {
+        "sr": -1.0,
+        "spl": -1.0,
+        "ndtw": -0.09277785625011703,
+        "ne": 1.7233977317810059,
+        "oracle_sr": -1.0
+      },
+      "old_steps": 49,
+      "new_steps": 32,
+      "step_delta": -17,
+      "outcome": "Regression",
+      "old_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EO11-gpu47-shared/v664-p2-C2EO11-candidate-20261206-r0/navigation-batch005/runs/D-r2r-005/trace/episodes/4b6a8fbf9ba9a3e712406627dbd50f320fec4db8bbc6b3187a276ea88f0da4a0/trace.jsonl",
+      "old_trace_sha256": "7ef044680c8e6844b2d2eafe12d35076220f713a20978c5abad0fbda43a19b0c",
+      "new_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2CL20-gpu47-shared/v664-p2-C2CL20-candidate-20261206-r0/navigation-batch003/runs/D-r2r-003/trace/episodes/4b6a8fbf9ba9a3e712406627dbd50f320fec4db8bbc6b3187a276ea88f0da4a0/trace.jsonl",
+      "new_trace_sha256": "e3a9efadbf9de2960bbcd3c8f51603112d99896e0df07a1c83b8aafcba0ec9e2",
+      "evidence_origin": {
+        "kind": "fresh_original_Actor_GPU4_7_shared",
+        "trial": "C2CL20",
+        "actual_gpu": 6
+      },
+      "initial_text_changed": true,
+      "technical_corrections": 0,
+      "semantic_repairs": 0,
+      "reference_kind": "frozen_measurement_receipt",
+      "parent_v1_Actor": "Turn right to walk through the right doorway.\nAfter walking through the right doorway, walk through the left doorway. Stop at the entrance to the dining room. ",
+      "parent_v1_metrics": {
+        "sr": 1.0,
+        "spl": 1.0,
+        "ndtw": 0.9187450455480292,
+        "ne": 1.3911871910095215,
+        "oracle_sr": 1.0
+      },
+      "parent_v1_steps": 49,
+      "delta_vs_parent_v1": {
+        "sr": -1.0,
+        "spl": -1.0,
+        "ndtw": -0.09277785625011703,
+        "ne": 1.7233977317810059
+      }
+    },
+    {
+      "id": "180",
+      "group": "unresolved_current_type_failure",
+      "source": "Go straight through the doorway.  Go to the left and then left again till you see the star burst pattern on the floor  Go through the bedroom doorway and stop when you get to the bed.  Wait there. ",
+      "old_Actor": "Go straight through the doorway.\nGo to the left and then left again until you see the star burst pattern on the floor.\nGo through the bedroom doorway and stop when you get to the bed. Wait there. ",
+      "new_Actor": "Go straight through the doorway.\nGo to the left and then left again till you see the star burst pattern on the floor.\nGo through the bedroom doorway and stop when you get to the bed. Wait there. ",
+      "first_G0_Subtasks": [
+        "Go straight through the doorway.",
+        "Go to the left and then left again till you see the star burst pattern on the floor.",
+        "Go through the bedroom doorway and stop when you get to the bed. Wait there."
+      ],
+      "Reviewer_verdict": "pass",
+      "old_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.40523399452616854,
+        "ne": 8.016459465026855,
+        "oracle_sr": 0.0
+      },
+      "new_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.09784643764271352,
+        "ne": 4.274003982543945,
+        "oracle_sr": 1.0
+      },
+      "delta": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": -0.30738755688345504,
+        "ne": -3.74245548248291,
+        "oracle_sr": 1.0
+      },
+      "old_steps": 65,
+      "new_steps": 300,
+      "step_delta": 235,
+      "outcome": "Both Failure",
+      "old_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EO11-gpu47-shared/v664-p2-C2EO11-candidate-20261206-r0/navigation-batch003/runs/D-r2r-003/trace/episodes/952a7c5c5e9100707ec85722a73f13523930ef344e4a43b3097a7c52d51202a0/trace.jsonl",
+      "old_trace_sha256": "2c6b432c2be02ca36fb1d9334d9d2c92501734c1878efecd932a3d4d1f2649f9",
+      "new_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2CL20-gpu47-shared/v664-p2-C2CL20-candidate-20261206-r0/navigation-batch004/runs/D-r2r-004/trace/episodes/952a7c5c5e9100707ec85722a73f13523930ef344e4a43b3097a7c52d51202a0/trace.jsonl",
+      "new_trace_sha256": "6dcb914b6f7343a9bb3671f704c176c83a91e407406c39aaee072ee56822726a",
+      "evidence_origin": {
+        "kind": "fresh_original_Actor_GPU4_7_shared",
+        "trial": "C2CL20",
+        "actual_gpu": 7
+      },
+      "initial_text_changed": true,
+      "technical_corrections": 0,
+      "semantic_repairs": 0,
+      "reference_kind": "frozen_measurement_receipt",
+      "parent_v1_Actor": "Go straight through the doorway.\nGo to the left and then left again until you see the star burst pattern on the floor.\nGo through the bedroom doorway and stop when you get to the bed. Wait there. ",
+      "parent_v1_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.40523399452616854,
+        "ne": 8.016459465026855,
+        "oracle_sr": 0.0
+      },
+      "parent_v1_steps": 65,
+      "delta_vs_parent_v1": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": -0.30738755688345504,
+        "ne": -3.74245548248291
+      }
+    },
+    {
+      "id": "1496",
+      "group": "unresolved_current_type_failure",
+      "source": "Turn right and follow the red rug to exit out the door to the left of the painting of a man. Follow the red carpet all the way to the other side of the table. Turn and exit out the door to the left of the red chairs along the wall. ",
+      "old_Actor": "Turn right and follow the red rug to exit out the door to the left of the painting of a man.\nFollow the red carpet all the way to the other side of the table.\nAt the other side of the table, turn and exit out the door to the left of the red chairs along the wall. ",
+      "new_Actor": "Turn right and follow the red rug to exit through the door to the left of the painting of a man.\nAfter exiting through the door to the left of the painting of a man, follow the red carpet all the way to the other side of the table.\nTurn and exit through the door to the left of the red chairs along the wall. ",
+      "first_G0_Subtasks": [
+        "Turn right and follow the red rug to exit through the door to the left of the painting of a man.",
+        "After exiting through the door to the left of the painting of a man, follow the red carpet all the way to the other side of the table.",
+        "Turn and exit through the door to the left of the red chairs along the wall."
+      ],
+      "Reviewer_verdict": "pass",
+      "old_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 5.864437688275577e-06,
+        "ne": 21.456260681152344,
+        "oracle_sr": 0.0
+      },
+      "new_metrics": {
+        "sr": 1.0,
+        "spl": 0.999687744588333,
+        "ndtw": 0.8691340320079851,
+        "ne": 0.2532687187194824,
+        "oracle_sr": 1.0
+      },
+      "delta": {
+        "sr": 1.0,
+        "spl": 0.999687744588333,
+        "ndtw": 0.8691281675702969,
+        "ne": -21.20299196243286,
+        "oracle_sr": 1.0
+      },
+      "old_steps": 347,
+      "new_steps": 67,
+      "step_delta": -280,
+      "outcome": "Recovery",
+      "old_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2ER10-gpu47-shared/v664-p2-C2ER10-candidate-20261206-r0/navigation-batch007/runs/D-r2r-007/trace/episodes/171a99e7bf3aa63bf969791f0b0c8296401135fd40f5cb24dbfd3213a40584d1/trace.jsonl",
+      "old_trace_sha256": "26773089d79e24d8a5781bb88e3f85bc5b87eb1a76ebdd0e0cafa80d617877fa",
+      "new_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2CL20-gpu47-shared/v664-p2-C2CL20-candidate-20261206-r0/navigation-batch005/runs/D-r2r-005/trace/episodes/171a99e7bf3aa63bf969791f0b0c8296401135fd40f5cb24dbfd3213a40584d1/trace.jsonl",
+      "new_trace_sha256": "2028c3e943ebafe0f32f3cc6322c45dddd5765f72b879a8ea0b11be0b0df8d11",
+      "evidence_origin": {
+        "kind": "fresh_original_Actor_GPU4_7_shared",
+        "trial": "C2CL20",
+        "actual_gpu": 4
+      },
+      "initial_text_changed": true,
+      "technical_corrections": 0,
+      "semantic_repairs": 0,
+      "reference_kind": "frozen_measurement_receipt",
+      "parent_v1_Actor": "Turn right and follow the red rug to exit out the door to the left of the painting of a man.\nFollow the red carpet all the way to the other side of the table.\nAt the other side of the table, turn and exit out the door to the left of the red chairs along the wall. ",
+      "parent_v1_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 5.864437688275577e-06,
+        "ne": 21.456260681152344,
+        "oracle_sr": 0.0
+      },
+      "parent_v1_steps": 347,
+      "delta_vs_parent_v1": {
+        "sr": 1.0,
+        "spl": 0.999687744588333,
+        "ndtw": 0.8691281675702969,
+        "ne": -21.20299196243286
+      }
+    },
+    {
+      "id": "1089",
+      "group": "unresolved_current_type_failure",
+      "source": "With the grill/oven on your left, walk straight through to the room with the microwaves.  Walk straight through this room and out the door on the other side.  Stop after stepping through the door at the end. ",
+      "old_Actor": "With the grill/oven on your left, walk straight through to the room with the microwaves.\nWalk straight through this room and out the door on the other side.  Stop after stepping through the door at the end. ",
+      "new_Actor": "With the grill/oven on your left, walk straight through to the room with the microwaves.\nWalk straight through the room with the microwaves and out the door on the other side. Stop after stepping through the door at the end. ",
+      "first_G0_Subtasks": [
+        "With the grill/oven on your left, walk straight through to the room with the microwaves.",
+        "Walk straight through the room with the microwaves and out the door on the other side. Stop after stepping through the door at the end."
+      ],
+      "Reviewer_verdict": "pass",
+      "old_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.6180139984668469,
+        "ne": 3.4097676277160645,
+        "oracle_sr": 1.0
+      },
+      "new_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.6180139984668469,
+        "ne": 3.4097676277160645,
+        "oracle_sr": 1.0
+      },
+      "delta": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0,
+        "oracle_sr": 0.0
+      },
+      "old_steps": 43,
+      "new_steps": 43,
+      "step_delta": 0,
+      "outcome": "Both Failure",
+      "old_trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch001/runs/D-r2r-001/trace/episodes/1157ce194d6473b77a68e76c1ab9acd6c8fdc2442bb07782337823a734e46d6d/trace.jsonl",
+      "old_trace_sha256": "56e50ffa529a4aab0dd6f39207b5aa57fbd5ac1aba9884e1394c2c85df628b92",
+      "new_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2CL20-gpu47-shared/v664-p2-C2CL20-candidate-20261206-r0/navigation-batch006/runs/D-r2r-006/trace/episodes/1157ce194d6473b77a68e76c1ab9acd6c8fdc2442bb07782337823a734e46d6d/trace.jsonl",
+      "new_trace_sha256": "7012043f4504313020d363a43cd991305cde809c1e7221fe31cdb98b7ef8cad9",
+      "evidence_origin": {
+        "kind": "fresh_original_Actor_GPU4_7_shared",
+        "trial": "C2CL20",
+        "actual_gpu": 5
+      },
+      "initial_text_changed": true,
+      "technical_corrections": 0,
+      "semantic_repairs": 0,
+      "reference_kind": "frozen_measurement_receipt",
+      "parent_v1_Actor": "With the grill/oven on your left, walk straight through to the room with the microwaves.\nWalk straight through this room and out the door on the other side.  Stop after stepping through the door at the end. ",
+      "parent_v1_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.6180139984668469,
+        "ne": 3.4097676277160645,
+        "oracle_sr": 1.0
+      },
+      "parent_v1_steps": 43,
+      "delta_vs_parent_v1": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0
+      }
+    },
+    {
+      "id": "108",
+      "group": "unresolved_current_type_failure",
+      "source": "Walk into the bedroom and turn around the corner through the door with a hanging letter \"B\" near the door. Walk into the hallway and walk along the banister rail into the room on the right that has a human figured coat rack. Walk over the floor rug and into the doorway leading to the closet. ",
+      "old_Actor": "Walk into the bedroom and turn around the corner through the door with a hanging letter \"B\" near the door.\nWalk into the hallway and walk along the banister rail into the room on the right that has a human-figured coat rack.\nWalk over the floor rug and into the doorway leading to the closet. ",
+      "new_Actor": "Walk into the bedroom and turn around the corner through the door with a hanging letter \"B\" near the door.\nWalk into the hallway and walk along the banister rail into the room on the right that has a human figured coat rack.\nWalk over the floor rug and into the doorway leading to the closet. ",
+      "first_G0_Subtasks": [
+        "Walk into the bedroom and turn around the corner through the door with a hanging letter \"B\" near the door.",
+        "Walk into the hallway and walk along the banister rail into the room on the right that has a human figured coat rack.",
+        "Walk over the floor rug and into the doorway leading to the closet."
+      ],
+      "Reviewer_verdict": "pass",
+      "old_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.2944784028352304,
+        "ne": 7.0120320320129395,
+        "oracle_sr": 0.0
+      },
+      "new_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.2944784028352304,
+        "ne": 7.0120320320129395,
+        "oracle_sr": 0.0
+      },
+      "delta": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0,
+        "oracle_sr": 0.0
+      },
+      "old_steps": 73,
+      "new_steps": 73,
+      "step_delta": 0,
+      "outcome": "Both Failure",
+      "old_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2ER10-gpu47-shared/v664-p2-C2ER10-candidate-20261206-r0/navigation-batch002/runs/D-r2r-002/trace/episodes/e1343d3fa08de4bac9ff38a2038ff81d60d14493342e4971034301ae8749d9c9/trace.jsonl",
+      "old_trace_sha256": "f0600f3422aad7e55ff91f1f1fe22225500e412f5c47aa80dab00e6feb97aa19",
+      "new_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2CL20-gpu47-shared/v664-p2-C2CL20-candidate-20261206-r0/navigation-batch007/runs/D-r2r-007/trace/episodes/e1343d3fa08de4bac9ff38a2038ff81d60d14493342e4971034301ae8749d9c9/trace.jsonl",
+      "new_trace_sha256": "d28ba18a010efec5ecaa554a7608e02b80c69a008e55c827f405dc435c9ab8e0",
+      "evidence_origin": {
+        "kind": "fresh_original_Actor_GPU4_7_shared",
+        "trial": "C2CL20",
+        "actual_gpu": 6
+      },
+      "initial_text_changed": true,
+      "technical_corrections": 0,
+      "semantic_repairs": 0,
+      "reference_kind": "frozen_measurement_receipt",
+      "parent_v1_Actor": "Walk into the bedroom and turn around the corner through the door with a hanging letter \"B\" near the door.\nWalk into the hallway and walk along the banister rail into the room on the right that has a human-figured coat rack.\nWalk over the floor rug and into the doorway leading to the closet. ",
+      "parent_v1_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.2944784028352304,
+        "ne": 7.0120320320129395,
+        "oracle_sr": 0.0
+      },
+      "parent_v1_steps": 73,
+      "delta_vs_parent_v1": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0
+      }
+    },
+    {
+      "id": "1102",
+      "group": "restore_protected_success",
+      "source": "Enter the dining room through the closest doorway. Follow the red carpet around to the right. Head through the doorway directly ahead. Wait by the rug. ",
+      "old_Actor": "Enter the dining room through the closest doorway.\nFollow the red carpet around to the right. Head through the doorway directly ahead.\nWait by the rug. ",
+      "new_Actor": "Enter the dining room through the closest doorway.\nInside the dining room, follow the red carpet around to the right. Head through the doorway directly ahead.\nAfter going through that doorway, wait by the rug. ",
+      "first_G0_Subtasks": [
+        "Enter the dining room through the closest doorway.",
+        "Inside the dining room, follow the red carpet around to the right. Head through the doorway directly ahead.",
+        "After going through that doorway, wait by the rug."
+      ],
+      "Reviewer_verdict": "pass",
+      "old_metrics": {
+        "sr": 1.0,
+        "spl": 0.8727665793530114,
+        "ndtw": 0.8986582573688989,
+        "ne": 1.0691561698913574,
+        "oracle_sr": 1.0
+      },
+      "new_metrics": {
+        "sr": 1.0,
+        "spl": 0.8738274403799287,
+        "ndtw": 0.8957589309358345,
+        "ne": 1.116843342781067,
+        "oracle_sr": 1.0
+      },
+      "delta": {
+        "sr": 0.0,
+        "spl": 0.0010608610269172702,
+        "ndtw": -0.002899326433064453,
+        "ne": 0.04768717288970947,
+        "oracle_sr": 0.0
+      },
+      "old_steps": 79,
+      "new_steps": 79,
+      "step_delta": 0,
+      "outcome": "Both Success",
+      "old_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EB18-gpu67/v664-p2-C2EB18-candidate-20261206-r0/navigation-batch005/runs/D-r2r-005/trace/episodes/a26adc8d435c0854cdb16fadcb6add9de80c2ea000c4f2139a052885e8b3ffaf/trace.jsonl",
+      "old_trace_sha256": "bdc51e7c5ea7f7693fd20567be058cd048060f5f0f855b3066f19a9381f04a92",
+      "new_trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch123/runs/D-r2r-123/trace/episodes/a26adc8d435c0854cdb16fadcb6add9de80c2ea000c4f2139a052885e8b3ffaf/trace.jsonl",
+      "new_trace_sha256": "30f4ff91f8324c3bc8b0ba84471e9998c1f571f476e4acc5ff6f909b94982136",
+      "evidence_origin": {
+        "kind": "reverified_exact_input_original_Actor_reuse",
+        "origin_packs": [
+          "ASSEMBLY_END_TO_END_ACTOR_EVIDENCE.json.gz"
+        ]
+      },
+      "initial_text_changed": true,
+      "technical_corrections": 0,
+      "semantic_repairs": 0,
+      "reference_kind": "frozen_measurement_receipt",
+      "parent_v1_Actor": "Enter the dining room through the closest doorway.\nInside the dining room, follow the red carpet around to the right and head through the doorway directly ahead.\nAfter going through that doorway, wait by the rug. ",
+      "parent_v1_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.3216810914814882,
+        "ne": 8.698604583740234,
+        "oracle_sr": 1.0
+      },
+      "parent_v1_steps": 132,
+      "delta_vs_parent_v1": {
+        "sr": 1.0,
+        "spl": 0.8738274403799287,
+        "ndtw": 0.5740778394543462,
+        "ne": -7.5817612409591675
+      }
+    },
+    {
+      "id": "1327",
+      "group": "restore_protected_success",
+      "source": "With the door to your immediate left, go through the opening and turn ninety degrees to the right. Continue forward past the kitchen island on your right and stop at the entrance to the dining room. ",
+      "old_Actor": "With the door to your immediate left, go through the opening and turn ninety degrees to the right.\nContinue forward past the kitchen island on your right and stop at the entrance to the dining room. ",
+      "new_Actor": "With the door to your immediate left, go through the opening and turn ninety degrees to the right.\nContinue forward past the kitchen island on your right and stop at the entrance to the dining room. ",
+      "first_G0_Subtasks": [
+        "With the door to your immediate left, go through the opening and turn ninety degrees to the right.",
+        "Continue forward past the kitchen island on your right and stop at the entrance to the dining room."
+      ],
+      "Reviewer_verdict": "pass",
+      "old_metrics": {
+        "sr": 1.0,
+        "spl": 0.33337358907868564,
+        "ndtw": 0.15286089521520552,
+        "ne": 0.5800767540931702,
+        "oracle_sr": 1.0
+      },
+      "new_metrics": {
+        "sr": 1.0,
+        "spl": 0.33337358907868564,
+        "ndtw": 0.15286089521520552,
+        "ne": 0.5800767540931702,
+        "oracle_sr": 1.0
+      },
+      "delta": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0,
+        "oracle_sr": 0.0
+      },
+      "old_steps": 222,
+      "new_steps": 222,
+      "step_delta": 0,
+      "outcome": "Both Success",
+      "old_trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch012/runs/D-r2r-012/trace/episodes/e18473a39f86bbdcb0bdecdda2b0a9cd2f21c29842914f4f6f52432132fc0740/trace.jsonl",
+      "old_trace_sha256": "2ae3c5523a0bbb4760e75bc4cffe79c943852d38f6703442d3c7f6d983552fc4",
+      "new_trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch012/runs/D-r2r-012/trace/episodes/e18473a39f86bbdcb0bdecdda2b0a9cd2f21c29842914f4f6f52432132fc0740/trace.jsonl",
+      "new_trace_sha256": "2ae3c5523a0bbb4760e75bc4cffe79c943852d38f6703442d3c7f6d983552fc4",
+      "evidence_origin": {
+        "kind": "reverified_exact_input_original_Actor_reuse",
+        "origin_packs": [
+          "ASSEMBLY_END_TO_END_ACTOR_EVIDENCE.json.gz"
+        ]
+      },
+      "initial_text_changed": false,
+      "technical_corrections": 0,
+      "semantic_repairs": 0,
+      "reference_kind": "frozen_measurement_receipt",
+      "parent_v1_Actor": "With the door to your immediate left, go through the opening and turn ninety degrees to the right. Continue forward past the kitchen island on your right and stop at the entrance to the dining room. ",
+      "parent_v1_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.18316500124019108,
+        "ne": 4.75516414642334,
+        "oracle_sr": 0.0
+      },
+      "parent_v1_steps": 81,
+      "delta_vs_parent_v1": {
+        "sr": 1.0,
+        "spl": 0.33337358907868564,
+        "ndtw": -0.030304106024985566,
+        "ne": -4.17508739233017
+      }
+    },
+    {
+      "id": "551",
+      "group": "restore_protected_success",
+      "source": "Facing the long table in the center of the room, turn left, then walk straight, and turn left and go through the open doorway to the right of a blue vase on a table. Continue straight down the red path until it turns left and goes through a doorway. Stop in that doorway. ",
+      "old_Actor": "Facing the long table in the center of the room, turn left, then walk straight, turn left, and go through the open doorway to the right of a blue vase on a table.\nContinue straight down the red path until the path turns left, then follow it left and through a doorway. Stop in that doorway. ",
+      "new_Actor": "Facing the long table in the center of the room, turn left, then walk straight, and turn left and go through the open doorway to the right of a blue vase on a table.\nContinue straight down the red path until it turns left and goes through a doorway. Stop in that doorway. ",
+      "first_G0_Subtasks": [
+        "Facing the long table in the center of the room, turn left, then walk straight, and turn left and go through the open doorway to the right of a blue vase on a table.",
+        "Continue straight down the red path until it turns left and goes through a doorway. Stop in that doorway."
+      ],
+      "Reviewer_verdict": "pass",
+      "old_metrics": {
+        "sr": 1.0,
+        "spl": 0.8713139882216535,
+        "ndtw": 0.9251370301566648,
+        "ne": 1.4914401769638062,
+        "oracle_sr": 1.0
+      },
+      "new_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.04710920421002582,
+        "ne": 22.81878089904785,
+        "oracle_sr": 0.0
+      },
+      "delta": {
+        "sr": -1.0,
+        "spl": -0.8713139882216535,
+        "ndtw": -0.878027825946639,
+        "ne": 21.327340722084045,
+        "oracle_sr": -1.0
+      },
+      "old_steps": 96,
+      "new_steps": 67,
+      "step_delta": -29,
+      "outcome": "Regression",
+      "old_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EB18-gpu67/v664-p2-C2EB18-candidate-20261206-r0/navigation-batch003/runs/D-r2r-003/trace/episodes/f46b5dff77f81187f3d16b286b882dce8f7293318a6e8a9a0f9d6738f65be02d/trace.jsonl",
+      "old_trace_sha256": "0a8e68afe2967e53d115b3fc9cc175b2ba070132bbde062a642ff7666afb7d14",
+      "new_trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch099/runs/D-r2r-099/trace/episodes/f46b5dff77f81187f3d16b286b882dce8f7293318a6e8a9a0f9d6738f65be02d/trace.jsonl",
+      "new_trace_sha256": "ccaaa646b0fa5252863b36ba831aec5f97ccab757790428c14b2aa9441cbb86f",
+      "evidence_origin": {
+        "kind": "reverified_exact_input_original_Actor_reuse",
+        "origin_packs": [
+          "C2SP46_NAVIGATION_EVIDENCE.json.gz"
+        ]
+      },
+      "initial_text_changed": true,
+      "technical_corrections": 0,
+      "semantic_repairs": 0,
+      "reference_kind": "frozen_measurement_receipt",
+      "parent_v1_Actor": "Facing the long table in the center of the room, turn left, then walk straight, and turn left and go through the open doorway to the right of a blue vase on a table.\nContinue straight down the red path until it turns left and goes through a doorway. Stop in that doorway. ",
+      "parent_v1_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.04710920421002582,
+        "ne": 22.81878089904785,
+        "oracle_sr": 0.0
+      },
+      "parent_v1_steps": 67,
+      "delta_vs_parent_v1": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0
+      }
+    },
+    {
+      "id": "48",
+      "group": "retain_v1_recovery",
+      "source": "Go up the stairs and straight forward through the doorway. Turn right, move forward, and enter the doorway on the right. Move forward into the bathroom and stop in front of the toilet. ",
+      "old_Actor": "Go up the stairs and straight forward through the doorway.\nAfter going through the first doorway, turn right, move forward, and enter the doorway on the right. Move forward into the bathroom and stop in front of the toilet. ",
+      "new_Actor": "Go up the stairs and straight forward through the doorway.\nTurn right, move forward, and enter the doorway on the right.\nMove forward into the bathroom and stop in front of the toilet. ",
+      "first_G0_Subtasks": [
+        "Go up the stairs and straight forward through the doorway.",
+        "Turn right, move forward, and enter the doorway on the right.",
+        "Move forward into the bathroom and stop in front of the toilet."
+      ],
+      "Reviewer_verdict": "pass",
+      "old_metrics": {
+        "sr": 1.0,
+        "spl": 0.9878800947830745,
+        "ndtw": 0.9506008831360916,
+        "ne": 0.7443048357963562,
+        "oracle_sr": 1.0
+      },
+      "new_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.46192683811466967,
+        "ne": 10.705642700195312,
+        "oracle_sr": 0.0
+      },
+      "delta": {
+        "sr": -1.0,
+        "spl": -0.9878800947830745,
+        "ndtw": -0.4886740450214219,
+        "ne": 9.961337864398956,
+        "oracle_sr": -1.0
+      },
+      "old_steps": 63,
+      "new_steps": 41,
+      "step_delta": -22,
+      "outcome": "Regression",
+      "old_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EL10-gpu67/v664-p2-C2EL10-candidate-20261206-r0/navigation-batch002/runs/D-r2r-002/trace/episodes/2b8ee739ebabfd69fd000388080a0d6d4d5c0314e0d84458ccc9ca51e6174952/trace.jsonl",
+      "old_trace_sha256": "0ec3146b00d4921a744b475345366c404de3db2c1b84b2586f829216041953a9",
+      "new_trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch112/runs/D-r2r-112/trace/episodes/2b8ee739ebabfd69fd000388080a0d6d4d5c0314e0d84458ccc9ca51e6174952/trace.jsonl",
+      "new_trace_sha256": "8b029d6b5844efae966e12b5ecdc04b261fdb4b73592a69a35b8b19d14a5f09a",
+      "evidence_origin": {
+        "kind": "reverified_exact_input_original_Actor_reuse",
+        "origin_packs": [
+          "ASSEMBLY_END_TO_END_ACTOR_EVIDENCE.json.gz"
+        ]
+      },
+      "initial_text_changed": true,
+      "technical_corrections": 0,
+      "semantic_repairs": 0,
+      "reference_kind": "frozen_measurement_receipt",
+      "parent_v1_Actor": "Go up the stairs and straight forward through the doorway.\nAfter going through the first doorway, turn right, move forward, and enter the doorway on the right. Move forward into the bathroom and stop in front of the toilet. ",
+      "parent_v1_metrics": {
+        "sr": 1.0,
+        "spl": 0.9878800947830745,
+        "ndtw": 0.9506008831360916,
+        "ne": 0.7443048357963562,
+        "oracle_sr": 1.0
+      },
+      "parent_v1_steps": 63,
+      "delta_vs_parent_v1": {
+        "sr": -1.0,
+        "spl": -0.9878800947830745,
+        "ndtw": -0.4886740450214219,
+        "ne": 9.961337864398956
+      }
+    },
+    {
+      "id": "176",
+      "group": "retain_v1_recovery",
+      "source": "Go straight and then turn to the right and go to the bathroom door.  Go through the doorway and walk through the bathroom to the other door.  You will then be in a gym.  Stop when you get into this room and wait. ",
+      "old_Actor": "Go straight and then turn to the right and go to the bathroom door.\nGo through the doorway and walk through the bathroom to the other door.  You will then be in a gym.  Stop when you get into this room and wait. ",
+      "new_Actor": "Go straight and then turn to the right and go to the bathroom door.\nGo through the doorway and walk through the bathroom to the other door.  You will then be in a gym.  Stop when you get into this room and wait. ",
+      "first_G0_Subtasks": [
+        "Go straight and then turn to the right and go to the bathroom door.",
+        "Go through the doorway and walk through the bathroom to the other door. You will then be in a gym. Stop when you get into this room and wait."
+      ],
+      "Reviewer_verdict": "pass",
+      "old_metrics": {
+        "sr": 1.0,
+        "spl": 0.5513355610507523,
+        "ndtw": 0.7197345249967559,
+        "ne": 0.5156826376914978,
+        "oracle_sr": 1.0
+      },
+      "new_metrics": {
+        "sr": 1.0,
+        "spl": 0.5513355610507523,
+        "ndtw": 0.7197345249967559,
+        "ne": 0.5156826376914978,
+        "oracle_sr": 1.0
+      },
+      "delta": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0,
+        "oracle_sr": 0.0
+      },
+      "old_steps": 120,
+      "new_steps": 120,
+      "step_delta": 0,
+      "outcome": "Both Success",
+      "old_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2ER10-gpu47-shared/v664-p2-C2ER10-candidate-20261206-r0/navigation-batch003/runs/D-r2r-003/trace/episodes/4b9374cb9326df6c9351507f5527ed64cf6f196ebf8b93d543be812626526343/trace.jsonl",
+      "old_trace_sha256": "4133617b3630ee864b3ffd908c3d20a840da23ce048cc509a74d351c4d5138e3",
+      "new_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2ER10-gpu47-shared/v664-p2-C2ER10-candidate-20261206-r0/navigation-batch003/runs/D-r2r-003/trace/episodes/4b9374cb9326df6c9351507f5527ed64cf6f196ebf8b93d543be812626526343/trace.jsonl",
+      "new_trace_sha256": "4133617b3630ee864b3ffd908c3d20a840da23ce048cc509a74d351c4d5138e3",
+      "evidence_origin": {
+        "kind": "reverified_exact_input_original_Actor_reuse",
+        "origin_packs": [
+          "C2ER10_NAVIGATION_EVIDENCE.json.gz"
+        ]
+      },
+      "initial_text_changed": false,
+      "technical_corrections": 0,
+      "semantic_repairs": 0,
+      "reference_kind": "frozen_measurement_receipt",
+      "parent_v1_Actor": "Go straight and then turn to the right and go to the bathroom door.\nGo through the doorway and walk through the bathroom to the other door.  You will then be in a gym.  Stop when you get into this room and wait. ",
+      "parent_v1_metrics": {
+        "sr": 1.0,
+        "spl": 0.5513355610507523,
+        "ndtw": 0.7197345249967559,
+        "ne": 0.5156826376914978,
+        "oracle_sr": 1.0
+      },
+      "parent_v1_steps": 120,
+      "delta_vs_parent_v1": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0
+      }
+    },
+    {
+      "id": "140",
+      "group": "retain_v1_recovery",
+      "source": "Walk through the doorway to the right of the dining room table then go through the doorway by the flower pot.  Take the doorway directly left of the staircase and wait there. ",
+      "old_Actor": "Walk through the doorway to the right of the dining room table.\nThen go through the doorway by the flower pot.\nAfter going through the doorway by the flower pot, take the doorway directly left of the staircase and wait there. ",
+      "new_Actor": "Walk through the doorway to the right of the dining room table, then go through the doorway by the flower pot.\nTake the doorway directly left of the staircase and wait there. ",
+      "first_G0_Subtasks": [
+        "Walk through the doorway to the right of the dining room table, then go through the doorway by the flower pot.",
+        "Take the doorway directly left of the staircase and wait there."
+      ],
+      "Reviewer_verdict": "pass",
+      "old_metrics": {
+        "sr": 1.0,
+        "spl": 0.32449692031592775,
+        "ndtw": 0.0041141529151233844,
+        "ne": 1.8739100694656372,
+        "oracle_sr": 1.0
+      },
+      "new_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.027088198568394166,
+        "ne": 22.95465850830078,
+        "oracle_sr": 0.0
+      },
+      "delta": {
+        "sr": -1.0,
+        "spl": -0.32449692031592775,
+        "ndtw": 0.022974045653270783,
+        "ne": 21.080748438835144,
+        "oracle_sr": -1.0
+      },
+      "old_steps": 280,
+      "new_steps": 127,
+      "step_delta": -153,
+      "outcome": "Regression",
+      "old_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EO11-gpu47-shared/v664-p2-C2EO11-candidate-20261206-r0/navigation-batch002/runs/D-r2r-002/trace/episodes/f59fc148a5677a940549608525bb1657c872130e8e24328769290c6e78d1d4dc/trace.jsonl",
+      "old_trace_sha256": "9a9bc2f310a2731f7a1d08160c4334df0f6be2ab952b8f3295957e170e7d5ee9",
+      "new_trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch190/runs/D-r2r-190/trace/episodes/f59fc148a5677a940549608525bb1657c872130e8e24328769290c6e78d1d4dc/trace.jsonl",
+      "new_trace_sha256": "54face91ea4ce983ea4db769a4e2de3869449bc08efc1aa7e3aea817e67254de",
+      "evidence_origin": {
+        "kind": "reverified_exact_input_original_Actor_reuse",
+        "origin_packs": [
+          "C2_ALL_ADMITTED36_CURRENT_CONTEXT_COMPATIBILITY.json"
+        ]
+      },
+      "initial_text_changed": true,
+      "technical_corrections": 0,
+      "semantic_repairs": 0,
+      "reference_kind": "frozen_measurement_receipt",
+      "parent_v1_Actor": "Walk through the doorway to the right of the dining room table.\nThen go through the doorway by the flower pot.\nAfter going through the doorway by the flower pot, take the doorway directly left of the staircase and wait there. ",
+      "parent_v1_metrics": {
+        "sr": 1.0,
+        "spl": 0.32449692031592775,
+        "ndtw": 0.0041141529151233844,
+        "ne": 1.8739100694656372,
+        "oracle_sr": 1.0
+      },
+      "parent_v1_steps": 280,
+      "delta_vs_parent_v1": {
+        "sr": -1.0,
+        "spl": -0.32449692031592775,
+        "ndtw": 0.022974045653270783,
+        "ne": 21.080748438835144
+      }
+    },
+    {
+      "id": "381",
+      "group": "retain_v1_recovery",
+      "source": "Pass through the bedroom with the bed to your left. Move into the hallway just past the cream-colored curtain on the window. Move through the doorway. Move down the hallway and pass through the hall entryway. Continue forward, crossing another hallway running parallel. Move just past the lone bar stool on your left and then stop. ",
+      "old_Actor": "Pass through the bedroom with the bed to your left. Move into the hallway just past the cream-colored curtain on the window. Move through the doorway.\nMove down the hallway and pass through the hall entryway. Continue forward, crossing another hallway running parallel.\nMove just past the lone bar stool on your left and then stop. ",
+      "new_Actor": "Pass through the bedroom with the bed to your left. Move into the hallway just past the cream-colored curtain on the window. Move through the doorway.\nMove down the hallway and pass through the hall entryway. Continue forward, crossing another hallway running parallel.\nMove just past the lone bar stool on your left and then stop. ",
+      "first_G0_Subtasks": [
+        "Pass through the bedroom with the bed to your left. Move into the hallway just past the cream-colored curtain on the window. Move through the doorway.",
+        "Move down the hallway and pass through the hall entryway. Continue forward, crossing another hallway running parallel.",
+        "Move just past the lone bar stool on your left and then stop."
+      ],
+      "Reviewer_verdict": "pass",
+      "old_metrics": {
+        "sr": 1.0,
+        "spl": 0.3683828560568644,
+        "ndtw": 0.3399787003510729,
+        "ne": 2.1279919147491455,
+        "oracle_sr": 1.0
+      },
+      "new_metrics": {
+        "sr": 1.0,
+        "spl": 0.3683828560568644,
+        "ndtw": 0.3399787003510729,
+        "ne": 2.1279919147491455,
+        "oracle_sr": 1.0
+      },
+      "delta": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0,
+        "oracle_sr": 0.0
+      },
+      "old_steps": 271,
+      "new_steps": 271,
+      "step_delta": 0,
+      "outcome": "Both Success",
+      "old_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EO11-gpu47-shared/v664-p2-C2EO11-candidate-20261206-r0/navigation-batch004/runs/D-r2r-004/trace/episodes/3f363f5ccb7d1bd5702d66dae3168bc7e073f3790879e0a5eabae4216d0443fd/trace.jsonl",
+      "old_trace_sha256": "ec7ffe2b2baf1f7f4c7be95b3e5e3a062947d94eb9f97ba6c706bd932d6c50a1",
+      "new_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EO11-gpu47-shared/v664-p2-C2EO11-candidate-20261206-r0/navigation-batch004/runs/D-r2r-004/trace/episodes/3f363f5ccb7d1bd5702d66dae3168bc7e073f3790879e0a5eabae4216d0443fd/trace.jsonl",
+      "new_trace_sha256": "ec7ffe2b2baf1f7f4c7be95b3e5e3a062947d94eb9f97ba6c706bd932d6c50a1",
+      "evidence_origin": {
+        "kind": "reverified_exact_input_original_Actor_reuse",
+        "origin_packs": [
+          "C2EO11_NAVIGATION_EVIDENCE.json.gz"
+        ]
+      },
+      "initial_text_changed": false,
+      "technical_corrections": 0,
+      "semantic_repairs": 0,
+      "reference_kind": "frozen_measurement_receipt",
+      "parent_v1_Actor": "Pass through the bedroom with the bed to your left. Move into the hallway just past the cream-colored curtain on the window. Move through the doorway.\nMove down the hallway and pass through the hall entryway. Continue forward, crossing another hallway running parallel.\nMove just past the lone bar stool on your left and then stop. ",
+      "parent_v1_metrics": {
+        "sr": 1.0,
+        "spl": 0.3683828560568644,
+        "ndtw": 0.3399787003510729,
+        "ne": 2.1279919147491455,
+        "oracle_sr": 1.0
+      },
+      "parent_v1_steps": 271,
+      "delta_vs_parent_v1": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0
+      }
+    },
+    {
+      "id": "1087",
+      "group": "unresolved_current_type_failure",
+      "source": "Face the indoor grill and turn right. Walk straight through the door way.  Walk passed the microwave on the left. Walk through the doorway and stop beside the door. ",
+      "old_Actor": "Face the indoor grill and turn right. Walk straight through the doorway.\nAfter walking straight through the doorway, walk past the microwave on the left. Walk through the doorway and stop beside the door. ",
+      "new_Actor": "Face the indoor grill and turn right. Walk straight through the doorway.\nWalk past the microwave on the left. Walk through the doorway and stop beside the door. ",
+      "first_G0_Subtasks": [
+        "Face the indoor grill and turn right. Walk straight through the doorway.",
+        "Walk past the microwave on the left. Walk through the doorway and stop beside the door."
+      ],
+      "Reviewer_verdict": "pass",
+      "old_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.552122789760241,
+        "ne": 3.8499114513397217,
+        "oracle_sr": 1.0
+      },
+      "new_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.6180139984668469,
+        "ne": 3.4097676277160645,
+        "oracle_sr": 1.0
+      },
+      "delta": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.06589120870660592,
+        "ne": -0.4401438236236572,
+        "oracle_sr": 0.0
+      },
+      "old_steps": 47,
+      "new_steps": 43,
+      "step_delta": -4,
+      "outcome": "Both Failure",
+      "old_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EO11-gpu47-shared/v664-p2-C2EO11-candidate-20261206-r0/navigation-batch007/runs/D-r2r-007/trace/episodes/047d57d370b09ff9bebab9af42c869e32af53a8a4fcec38a03a893ac916441ec/trace.jsonl",
+      "old_trace_sha256": "64f4d14d8223a25dd469c8fc75f66221681694fec3118a866ddd565e01ba2c54",
+      "new_trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch001/runs/D-r2r-001/trace/episodes/047d57d370b09ff9bebab9af42c869e32af53a8a4fcec38a03a893ac916441ec/trace.jsonl",
+      "new_trace_sha256": "6e3193feae4245a81a2b2ac5af87085ac1f264acd3a614e24b1cdcfa6b95de9c",
+      "evidence_origin": {
+        "kind": "reverified_exact_input_original_Actor_reuse",
+        "origin_packs": [
+          "C2_ALL_ADMITTED36_CURRENT_CONTEXT_COMPATIBILITY.json"
+        ]
+      },
+      "initial_text_changed": true,
+      "technical_corrections": 0,
+      "semantic_repairs": 0,
+      "reference_kind": "frozen_measurement_receipt",
+      "parent_v1_Actor": "Face the indoor grill and turn right. Walk straight through the doorway.\nAfter walking straight through the doorway, walk past the microwave on the left. Walk through the doorway and stop beside the door. ",
+      "parent_v1_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.552122789760241,
+        "ne": 3.8499114513397217,
+        "oracle_sr": 1.0
+      },
+      "parent_v1_steps": 47,
+      "delta_vs_parent_v1": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.06589120870660592,
+        "ne": -0.4401438236236572
+      }
+    },
+    {
+      "id": "891",
+      "group": "unresolved_current_type_failure",
+      "source": "Walk past the end table and down the hallway. Walk past the glass doors. Turn right just past the stars. Walk to the end of the hallway and stop just outside the door. ",
+      "old_Actor": "Walk past the end table and down the hallway. Walk past the glass doors. Turn right just past the stars.\nWalk to the end of the hallway and stop just outside the door. ",
+      "new_Actor": "Walk past the end table and down the hallway. Walk past the glass doors. Turn right just past the stars.\nWalk to the end of the hallway and stop just outside the door. ",
+      "first_G0_Subtasks": [
+        "Walk past the end table and down the hallway. Walk past the glass doors. Turn right just past the stars.",
+        "Walk to the end of the hallway and stop just outside the door."
+      ],
+      "Reviewer_verdict": "pass",
+      "old_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.6889610164638751,
+        "ne": 8.050032615661621,
+        "oracle_sr": 0.0
+      },
+      "new_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.6889610164638751,
+        "ne": 8.050032615661621,
+        "oracle_sr": 0.0
+      },
+      "delta": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0,
+        "oracle_sr": 0.0
+      },
+      "old_steps": 109,
+      "new_steps": 109,
+      "step_delta": 0,
+      "outcome": "Both Failure",
+      "old_trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch054/runs/D-r2r-054/trace/episodes/c5161c37a31a84f1fa6feeadc7a7bc7900d944b5170df1b4a7a5acef88353c9c/trace.jsonl",
+      "old_trace_sha256": "b84c3945a790c58df961c8371c1a3f15e6c98296ce977a6dc6eddcc88e6d1050",
+      "new_trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch054/runs/D-r2r-054/trace/episodes/c5161c37a31a84f1fa6feeadc7a7bc7900d944b5170df1b4a7a5acef88353c9c/trace.jsonl",
+      "new_trace_sha256": "b84c3945a790c58df961c8371c1a3f15e6c98296ce977a6dc6eddcc88e6d1050",
+      "evidence_origin": {
+        "kind": "reverified_exact_input_original_Actor_reuse",
+        "origin_packs": [
+          "C2EL10_NAVIGATION_EVIDENCE.json.gz"
+        ]
+      },
+      "initial_text_changed": false,
+      "technical_corrections": 0,
+      "semantic_repairs": 0,
+      "reference_kind": "frozen_measurement_receipt",
+      "parent_v1_Actor": "Walk past the end table and down the hallway. Walk past the glass doors. Turn right just past the stars.\nWalk to the end of the hallway and stop just outside the door. ",
+      "parent_v1_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.6889610164638751,
+        "ne": 8.050032615661621,
+        "oracle_sr": 0.0
+      },
+      "parent_v1_steps": 109,
+      "delta_vs_parent_v1": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0
+      }
+    },
+    {
+      "id": "920",
+      "group": "unresolved_current_type_failure",
+      "source": "Walk through the TV room. Go to the door to the outside area that is on the left side Stop to the right of the door. ",
+      "old_Actor": "Walk through the TV room. Go to the door to the outside area that is on the left side. Stop to the right of the door. ",
+      "new_Actor": "Walk through the TV room. Go to the door to the outside area that is on the left side. Stop to the right of the door. ",
+      "first_G0_Subtasks": [
+        "Walk through the TV room. Go to the door to the outside area that is on the left side. Stop to the right of the door."
+      ],
+      "Reviewer_verdict": "pass",
+      "old_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0018210990048756837,
+        "ne": 19.038986206054688,
+        "oracle_sr": 0.0
+      },
+      "new_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0018210990048756837,
+        "ne": 19.038986206054688,
+        "oracle_sr": 0.0
+      },
+      "delta": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0,
+        "oracle_sr": 0.0
+      },
+      "old_steps": 346,
+      "new_steps": 346,
+      "step_delta": 0,
+      "outcome": "Both Failure",
+      "old_trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch114/runs/D-r2r-114/trace/episodes/1d7a4b715c07545bb16430486ea6224cda85692451f910819e4d6ec9427882a5/trace.jsonl",
+      "old_trace_sha256": "7894ab5200ff3dc2106546f8905760a214b11ef2e8d7a2c506b8e3d0d9cb149f",
+      "new_trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch114/runs/D-r2r-114/trace/episodes/1d7a4b715c07545bb16430486ea6224cda85692451f910819e4d6ec9427882a5/trace.jsonl",
+      "new_trace_sha256": "7894ab5200ff3dc2106546f8905760a214b11ef2e8d7a2c506b8e3d0d9cb149f",
+      "evidence_origin": {
+        "kind": "reverified_exact_input_original_Actor_reuse",
+        "origin_packs": [
+          "C2ER10_NAVIGATION_EVIDENCE.json.gz"
+        ]
+      },
+      "initial_text_changed": false,
+      "technical_corrections": 0,
+      "semantic_repairs": 0,
+      "reference_kind": "frozen_measurement_receipt",
+      "parent_v1_Actor": "Walk through the TV room. Go to the door to the outside area that is on the left side. Stop to the right of the door. ",
+      "parent_v1_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0018210990048756837,
+        "ne": 19.038986206054688,
+        "oracle_sr": 0.0
+      },
+      "parent_v1_steps": 346,
+      "delta_vs_parent_v1": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0
+      }
+    },
+    {
+      "id": "832",
+      "group": "unresolved_current_type_failure",
+      "source": "Walk toward the oven.  Go through the archway on your right that is past the painting of the girl in a blue bonnet.  Go through the doorway on your left.  Stop in front of the small sink, before you reach the grill. ",
+      "old_Actor": "Walk toward the oven.  Go through the archway on your right that is past the painting of the girl in a blue bonnet.\nGo through the doorway on your left.  Stop in front of the small sink, before you reach the grill. ",
+      "new_Actor": "Walk toward the oven.  Go through the archway on your right that is past the painting of the girl in a blue bonnet.\nGo through the doorway on your left.  Stop in front of the small sink, before you reach the grill. ",
+      "first_G0_Subtasks": [
+        "Walk toward the oven. Go through the archway on your right that is past the painting of the girl in a blue bonnet.",
+        "Go through the doorway on your left. Stop in front of the small sink, before you reach the grill."
+      ],
+      "Reviewer_verdict": "pass",
+      "old_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.22611854625938205,
+        "ne": 10.118270874023438,
+        "oracle_sr": 0.0
+      },
+      "new_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.22611854625938205,
+        "ne": 10.118270874023438,
+        "oracle_sr": 0.0
+      },
+      "delta": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0,
+        "oracle_sr": 0.0
+      },
+      "old_steps": 64,
+      "new_steps": 64,
+      "step_delta": 0,
+      "outcome": "Both Failure",
+      "old_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EO11-gpu47-shared/v664-p2-C2EO11-candidate-20261206-r0/navigation-batch006/runs/D-r2r-006/trace/episodes/eaa610a4f19c6d9d71496bba1a90032582fed6205af60e7ff6b18218d4990dc1/trace.jsonl",
+      "old_trace_sha256": "63d8ae52d8df89641e193df790731e0e9ad518b5efc0dd63258c1f541e6fa4a2",
+      "new_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EO11-gpu47-shared/v664-p2-C2EO11-candidate-20261206-r0/navigation-batch006/runs/D-r2r-006/trace/episodes/eaa610a4f19c6d9d71496bba1a90032582fed6205af60e7ff6b18218d4990dc1/trace.jsonl",
+      "new_trace_sha256": "63d8ae52d8df89641e193df790731e0e9ad518b5efc0dd63258c1f541e6fa4a2",
+      "evidence_origin": {
+        "kind": "reverified_exact_input_original_Actor_reuse",
+        "origin_packs": [
+          "C2EO11_NAVIGATION_EVIDENCE.json.gz"
+        ]
+      },
+      "initial_text_changed": false,
+      "technical_corrections": 0,
+      "semantic_repairs": 0,
+      "reference_kind": "frozen_measurement_receipt",
+      "parent_v1_Actor": "Walk toward the oven.  Go through the archway on your right that is past the painting of the girl in a blue bonnet.\nGo through the doorway on your left.  Stop in front of the small sink, before you reach the grill. ",
+      "parent_v1_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.22611854625938205,
+        "ne": 10.118270874023438,
+        "oracle_sr": 0.0
+      },
+      "parent_v1_steps": 64,
+      "delta_vs_parent_v1": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0
+      }
+    },
+    {
+      "id": "1058",
+      "group": "unresolved_current_type_failure",
+      "source": "Walk straight down the hallway and enter the doorway. Wait inside the doorway. ",
+      "old_Actor": "Walk straight down the hallway and enter the doorway. Wait inside the doorway. ",
+      "new_Actor": "Walk straight down the hallway and enter the doorway. Wait inside the doorway. ",
+      "first_G0_Subtasks": [
+        "Walk straight down the hallway and enter the doorway. Wait inside the doorway."
+      ],
+      "Reviewer_verdict": "pass",
+      "old_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.04349067017455536,
+        "ne": 20.537097930908203,
+        "oracle_sr": 0.0
+      },
+      "new_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.04349067017455536,
+        "ne": 20.537097930908203,
+        "oracle_sr": 0.0
+      },
+      "delta": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0,
+        "oracle_sr": 0.0
+      },
+      "old_steps": 38,
+      "new_steps": 38,
+      "step_delta": 0,
+      "outcome": "Both Failure",
+      "old_trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch251/runs/D-r2r-251/trace/episodes/cbe11367a73e0420142ffad5daa940d4d723d19071afa254a426612d6cd04af6/trace.jsonl",
+      "old_trace_sha256": "7ca289d48c042837a15a73df9fe6ef73fc1a310b77bf975493c4da2229f8c6ea",
+      "new_trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch251/runs/D-r2r-251/trace/episodes/cbe11367a73e0420142ffad5daa940d4d723d19071afa254a426612d6cd04af6/trace.jsonl",
+      "new_trace_sha256": "7ca289d48c042837a15a73df9fe6ef73fc1a310b77bf975493c4da2229f8c6ea",
+      "evidence_origin": {
+        "kind": "reverified_exact_input_original_Actor_reuse",
+        "origin_packs": [
+          "C2EL10_NAVIGATION_EVIDENCE.json.gz"
+        ]
+      },
+      "initial_text_changed": false,
+      "technical_corrections": 0,
+      "semantic_repairs": 0,
+      "reference_kind": "frozen_measurement_receipt",
+      "parent_v1_Actor": "Walk straight down the hallway and enter the doorway. Wait inside the doorway. ",
+      "parent_v1_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.04349067017455536,
+        "ne": 20.537097930908203,
+        "oracle_sr": 0.0
+      },
+      "parent_v1_steps": 38,
+      "delta_vs_parent_v1": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0
+      }
+    },
+    {
+      "id": "890",
+      "group": "unresolved_current_type_failure",
+      "source": "Walk toward the end table with the mirror on the wall.  Continue walking straight past the sitting area towards the pots on display.  Walk past the pots and the staircase and go through the archway on your left.  Stop in front of  the doorway that leads to another room. ",
+      "old_Actor": "Walk toward the end table with the mirror on the wall.  Continue walking straight past the sitting area towards the pots on display.  Walk past the pots and the staircase and go through the archway on your left.\nAfter going through the archway on your left, stop in front of the doorway that leads to another room. ",
+      "new_Actor": "Walk toward the end table with the mirror on the wall.  Continue walking straight past the sitting area towards the pots on display.  Walk past the pots and the staircase and go through the archway on your left.\nAfter going through the archway on your left, stop in front of the doorway that leads to another room. ",
+      "first_G0_Subtasks": [
+        "Walk toward the end table with the mirror on the wall. Continue walking straight past the sitting area towards the pots on display. Walk past the pots and the staircase and go through the archway on your left.",
+        "After going through the archway on your left, stop in front of the doorway that leads to another room."
+      ],
+      "Reviewer_verdict": "pass",
+      "old_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.7004779486575665,
+        "ne": 5.208828449249268,
+        "oracle_sr": 0.0
+      },
+      "new_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.7004779486575665,
+        "ne": 5.208828449249268,
+        "oracle_sr": 0.0
+      },
+      "delta": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0,
+        "oracle_sr": 0.0
+      },
+      "old_steps": 104,
+      "new_steps": 104,
+      "step_delta": 0,
+      "outcome": "Both Failure",
+      "old_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EL10-gpu67/v664-p2-C2EL10-candidate-20261206-r0/navigation-batch004/runs/D-r2r-004/trace/episodes/b2bf0ab6c2c69e7516b21792ace393a397ccf0fb681d83d22720e180754baf74/trace.jsonl",
+      "old_trace_sha256": "15e3d0c0888dcf185cf86258d5dff4b85781940e1b86156578e1e26d047a52b4",
+      "new_trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EL10-gpu67/v664-p2-C2EL10-candidate-20261206-r0/navigation-batch004/runs/D-r2r-004/trace/episodes/b2bf0ab6c2c69e7516b21792ace393a397ccf0fb681d83d22720e180754baf74/trace.jsonl",
+      "new_trace_sha256": "15e3d0c0888dcf185cf86258d5dff4b85781940e1b86156578e1e26d047a52b4",
+      "evidence_origin": {
+        "kind": "reverified_exact_input_original_Actor_reuse",
+        "origin_packs": [
+          "C2EL10_NAVIGATION_EVIDENCE.json.gz"
+        ]
+      },
+      "initial_text_changed": false,
+      "technical_corrections": 0,
+      "semantic_repairs": 0,
+      "reference_kind": "frozen_measurement_receipt",
+      "parent_v1_Actor": "Walk toward the end table with the mirror on the wall.  Continue walking straight past the sitting area towards the pots on display.  Walk past the pots and the staircase and go through the archway on your left.\nAfter going through the archway on your left, stop in front of the doorway that leads to another room. ",
+      "parent_v1_metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.7004779486575665,
+        "ne": 5.208828449249268,
+        "oracle_sr": 0.0
+      },
+      "parent_v1_steps": 104,
+      "delta_vs_parent_v1": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.0,
+        "ne": 0.0
+      }
+    }
+  ],
+  "input_sha256": {
+    "C2CL20_PREREGISTRATION.json": "87c246c1ef1eb23a6d1030d0732fa990ed10414f32fe40f344cad7bdd8b2c0ab",
+    "C2CL20_ANALYSIS.json": "204bc018285b2aa8bbc4b15d945b660c0a584a1c0969fd17ee0f7336607b736a",
+    "C2CL20_NATIVE_CLOSEOUT.json": "528aec93d4efedcd650d83c149e9572e6a06305ab226a4734c2566b321a865ab",
+    "C2CL20_ACTUAL_CPU_BINDINGS.json": "8021ac91be049e17a637b65c60a011ba838c56b723dfadd7c5ee8a5fe55e6c0e",
+    "C2CL20_FIXED_REFERENCE.json": "a179cc241d07c75caf4f48c9307782049bd154d30245192745a2c3d1c08a6a71"
+  }
+}

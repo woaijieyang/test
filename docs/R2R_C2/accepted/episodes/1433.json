@@ -1,0 +1,388 @@
+{
+  "id": "1433",
+  "scope": "portal_event",
+  "source": "Go through the closest doorway to the couch. Go through the nearest doorway to the microwave. ",
+  "final_Actor": "Go through the closest doorway to the couch.\nGo through the nearest doorway to the microwave. ",
+  "metrics": {
+    "sr": 0.0,
+    "spl": 0.0,
+    "ndtw": 0.5083322722134623,
+    "ne": 5.706768035888672,
+    "oracle_sr": 0.0
+  },
+  "steps": 78,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2EB18-candidate-20261206-r0/records/e73a2a5a4bf34d05387eeb79/result.json",
+  "original_record_sha256": "3cd5bfbf7cf7fe186ea4dbe4e00f2660367ec2c46b3b0d8e88e5a9b37d08d030",
+  "trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch191/runs/D-r2r-191/trace/episodes/e73a2a5a4bf34d05387eeb7979a28055ecfca7e71e20de447d5abb48ad083833/trace.jsonl",
+  "trace_sha256": "4a6549ddad469347e657f710fe9711cc375570c73727a7fff87510769887aede",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a249b1-a63e-7c71-8d66-3a471f390573",
+      "actual_system_sha256": "7a5a6a6055d7c9d798d45ada3545eeb07b400d4f34833caa38985e3594aa110b",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a249b2-31c9-76d3-9c0e-e2791fab4dd2",
+      "actual_system_sha256": "8d7ec8a26d1bc10444aca32f30df695431d3922915ab4c3aa7615e0940182073",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Go through the closest doorway to the couch.",
+          "Go through the nearest doorway to the microwave."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional location or pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The doorway identified as closest to the couch, crossed as instructed.",
+              "candidate_quotes": [
+                "Go through the closest doorway to the couch."
+              ]
+            },
+            "process": {
+              "text": "Go through the closest doorway to the couch.",
+              "candidate_quotes": [
+                "Go through the closest doorway to the couch."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Crossing the doorway closest to the couch completes the first stage; no stop is added.",
+              "candidate_quotes": [
+                "Go through the closest doorway to the couch."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Select the doorway by its closest-to-the-couch relation.",
+              "candidate_quotes": [
+                "closest doorway to the couch"
+              ]
+            },
+            "source_quotes": [
+              "Go through the closest doorway to the couch."
+            ],
+            "carryover": [
+              "Continue from the pose established after crossing the doorway closest to the couch."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the preceding doorway crossing; the next doorway crossing is the first unperformed action.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The doorway identified as nearest to the microwave, crossed as instructed.",
+              "candidate_quotes": [
+                "Go through the nearest doorway to the microwave."
+              ]
+            },
+            "process": {
+              "text": "Go through the nearest doorway to the microwave.",
+              "candidate_quotes": [
+                "Go through the nearest doorway to the microwave."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Crossing the doorway nearest to the microwave completes the final stage; no stop is specified.",
+              "candidate_quotes": [
+                "Go through the nearest doorway to the microwave."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Select the doorway by its nearest-to-the-microwave relation.",
+              "candidate_quotes": [
+                "nearest doorway to the microwave"
+              ]
+            },
+            "source_quotes": [
+              "Go through the nearest doorway to the microwave."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first commanded doorway crossing is completed.",
+              "candidate_quote": "Go through the closest doorway to the couch."
+            },
+            "next_entry": {
+              "text": "From the resulting pose, perform the next commanded doorway crossing.",
+              "candidate_quote": "Go through the nearest doorway to the microwave."
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The couch-relative doorway crossing precedes the microwave-relative doorway crossing."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first stage explicitly crosses the doorway closest to the couch, establishing a continuation pose from which the second distinct doorway crossing is performed. No claim is made about whether the two portal identities are the same or different."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-013",
+        "R2R-GEN-022",
+        "R2R-GEN-009",
+        "R2R-GEN-025"
+      ],
+      "system_sha256": "7a5a6a6055d7c9d798d45ada3545eeb07b400d4f34833caa38985e3594aa110b",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a249b1-a63e-7c71-8d66-3a471f390573"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Go through the closest doorway to the couch.",
+            "requirement": "Cross the doorway identified by its closest relation to the couch.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Go through the closest doorway to the couch."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Go through the nearest doorway to the microwave.",
+            "requirement": "After the first doorway crossing, cross the doorway identified by its nearest relation to the microwave.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Go through the nearest doorway to the microwave."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction preserves the candidate text exactly apart from semantically irrelevant whitespace."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both doorway crossings and their target-selecting landmark relations are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The two crossings remain in source order, and each proximity relation stays attached to its doorway selection."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Each stage contains an executable doorway-crossing objective with a supported target and explicit completion event."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The completed first doorway crossing establishes the current pose from which the second doorway is selected and crossed."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Each stage ends with a completed crossing and exposes a distinct subsequent doorway objective without fragmenting a coupled maneuver."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The complete candidate preserves both source-directed doorway crossings without additions, omissions, or strengthened completion requirements."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start; no additional location or orientation is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The doorway selected by its closest relation to the couch.",
+              "candidate_quotes": [
+                "the closest doorway to the couch"
+              ]
+            },
+            "process": {
+              "text": "Cross the doorway identified as closest to the couch.",
+              "candidate_quotes": [
+                "Go through the closest doorway to the couch."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the crossing through the closest doorway to the couch; no physical stop is added.",
+              "candidate_quotes": [
+                "Go through the closest doorway to the couch."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The couch-relative closest relation selects the doorway for this crossing.",
+              "candidate_quotes": [
+                "closest doorway to the couch"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01"
+            ],
+            "source_quotes": [
+              "Go through the closest doorway to the couch."
+            ],
+            "carryover": [
+              "The first doorway has been crossed, establishing the current pose for the next doorway selection."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the pose established by completing the first doorway crossing.",
+              "candidate_quotes": [
+                "Go through the nearest doorway to the microwave."
+              ]
+            },
+            "target": {
+              "text": "The doorway selected by its nearest relation to the microwave.",
+              "candidate_quotes": [
+                "the nearest doorway to the microwave"
+              ]
+            },
+            "process": {
+              "text": "Cross the doorway identified as nearest to the microwave.",
+              "candidate_quotes": [
+                "Go through the nearest doorway to the microwave."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the crossing through the nearest doorway to the microwave; no physical stop is specified.",
+              "candidate_quotes": [
+                "Go through the nearest doorway to the microwave."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The microwave-relative nearest relation selects the second doorway.",
+              "candidate_quotes": [
+                "nearest doorway to the microwave"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Go through the nearest doorway to the microwave."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first doorway, selected by its closest relation to the couch, has been crossed.",
+              "candidate_quote": "Go through the closest doorway to the couch."
+            },
+            "next_entry": {
+              "text": "From the resulting current pose, select and cross the doorway nearest to the microwave.",
+              "candidate_quote": "Go through the nearest doorway to the microwave."
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The second doorway selection occurs after completion of the first doorway crossing."
+              },
+              {
+                "kind": "count_origin",
+                "text": "The nearest-doorway relation is evaluated from the current state established after the first crossing."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first stage completes an explicit doorway crossing, and the second begins with the next source-ordered doorway selection and crossing. No unsupported intermediate pose, heading, or stop is introduced."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-013",
+        "R2R-REV-022",
+        "R2R-REV-009",
+        "R2R-REV-025",
+        "R2R-DIAG-28",
+        "R2R-DIAG-13"
+      ],
+      "system_sha256": "8d7ec8a26d1bc10444aca32f30df695431d3922915ab4c3aa7615e0940182073",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a249b2-31c9-76d3-9c0e-e2791fab4dd2"
+    }
+  ]
+}

@@ -1,0 +1,539 @@
+{
+  "id": "622",
+  "scope": "portal_event",
+  "source": "Walk down the stairs, and through the archway directly to the left of the wooden chair, Continue past the potted plant and through the wooden archway on the left onto the hardwood floor. Walk towards the dining table and stop. ",
+  "final_Actor": "Walk down the stairs and through the archway directly to the left of the wooden chair.\nContinue past the potted plant and through the wooden archway on the left onto the hardwood floor.\nWalk towards the dining table and stop. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 1.0,
+    "ndtw": 0.9447951720003512,
+    "ne": 1.3646628856658936,
+    "oracle_sr": 1.0
+  },
+  "steps": 46,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2EB18-candidate-20261206-r0/records/d25a2b200e6aa66afdf8721d/result.json",
+  "original_record_sha256": "d87f0b4a67ec1f69ea1dae279c4d5b54bc5882444843214ca24f99022f9158b8",
+  "trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch003/runs/D-r2r-003/trace/episodes/d25a2b200e6aa66afdf8721df454ed681543a2f86da458e41cdd220ced39d577/trace.jsonl",
+  "trace_sha256": "a9416de963084d853472897d33360f943efd1622ed40f0be6bc59744cf111989",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a249b1-2a8b-73f0-8d06-e8c6168b175c",
+      "actual_system_sha256": "6e5b2239c7f3b97de54de6c6a83cc756411bf12bdbb5dec06b3b4918211afe42",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a249b1-f224-7c61-89c5-03fcbc45577d",
+      "actual_system_sha256": "ea8c28629d9aac6ca1e2ae95f43fe0e9ba5b11463c22bb63ad975c8ce51ec11a",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Walk down the stairs and through the archway directly to the left of the wooden chair.",
+          "Continue past the potted plant and through the wooden archway on the left onto the hardwood floor.",
+          "Walk towards the dining table and stop."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional location or pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The archway directly to the left of the wooden chair, crossed after descending the stairs.",
+              "candidate_quotes": [
+                "through the archway directly to the left of the wooden chair"
+              ]
+            },
+            "process": {
+              "text": "Descend the stairs and cross the archway identified by its position relative to the wooden chair.",
+              "candidate_quotes": [
+                "Walk down the stairs and through the archway directly to the left of the wooden chair."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Crossing the archway directly to the left of the wooden chair completes this stage; no physical stop is added.",
+              "candidate_quotes": [
+                "through the archway directly to the left of the wooden chair"
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The archway is directly to the left of the wooden chair.",
+              "candidate_quotes": [
+                "directly to the left of the wooden chair"
+              ]
+            },
+            "source_quotes": [
+              "Walk down the stairs",
+              "through the archway directly to the left of the wooden chair"
+            ],
+            "carryover": [
+              "The first commanded archway crossing is complete; continue from that resulting pose toward the potted plant."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the pose established by the preceding stair descent and archway crossing.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The hardwood floor reached through the wooden archway on the left.",
+              "candidate_quotes": [
+                "through the wooden archway on the left onto the hardwood floor"
+              ]
+            },
+            "process": {
+              "text": "Continue past the potted plant, cross the wooden archway on the left, and move onto the hardwood floor.",
+              "candidate_quotes": [
+                "Continue past the potted plant and through the wooden archway on the left onto the hardwood floor."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Crossing the wooden archway on the left onto the hardwood floor completes this stage; no physical stop is added.",
+              "candidate_quotes": [
+                "through the wooden archway on the left onto the hardwood floor"
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Pass the potted plant and use the wooden archway on the left to move onto the hardwood floor.",
+              "candidate_quotes": [
+                "past the potted plant",
+                "wooden archway on the left",
+                "onto the hardwood floor"
+              ]
+            },
+            "source_quotes": [
+              "Continue past the potted plant",
+              "through the wooden archway on the left onto the hardwood floor"
+            ],
+            "carryover": [
+              "The agent is on the hardwood floor after the commanded wooden-archway crossing."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the hardwood-floor position established by the preceding crossing.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The stopping position reached by walking towards the dining table.",
+              "candidate_quotes": [
+                "Walk towards the dining table and stop."
+              ]
+            },
+            "process": {
+              "text": "Walk towards the dining table and execute the prescribed stop.",
+              "candidate_quotes": [
+                "Walk towards the dining table and stop."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The source-prescribed stop while approaching the dining table is the terminal event.",
+              "candidate_quotes": [
+                "stop."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Movement is directed towards the dining table without strengthening the instruction to arrival at the table.",
+              "candidate_quotes": [
+                "towards the dining table"
+              ]
+            },
+            "source_quotes": [
+              "Walk towards the dining table and stop."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first archway crossing is complete.",
+              "candidate_quote": "through the archway directly to the left of the wooden chair"
+            },
+            "next_entry": {
+              "text": "The next stage first continues past the potted plant.",
+              "candidate_quote": "Continue past the potted plant"
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The completed stair descent and first commanded archway crossing establish the continuation pose for passing the potted plant."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first archway has been crossed before the route continues past the potted plant toward the next commanded crossing."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The wooden archway has been crossed onto the hardwood floor.",
+              "candidate_quote": "through the wooden archway on the left onto the hardwood floor"
+            },
+            "next_entry": {
+              "text": "The final stage begins with movement towards the dining table.",
+              "candidate_quote": "Walk towards the dining table and stop."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The hardwood-floor position established by the wooden-archway crossing is retained for the dining-table approach."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "Moving onto the hardwood floor completes the preceding transition and provides a supported pose for the final approach and stop."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-022",
+        "R2R-GEN-030",
+        "R2R-GEN-035",
+        "R2R-GEN-032",
+        "R2R-GEN-009"
+      ],
+      "system_sha256": "6e5b2239c7f3b97de54de6c6a83cc756411bf12bdbb5dec06b3b4918211afe42",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a249b1-2a8b-73f0-8d06-e8c6168b175c"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Walk down the stairs, and through the archway directly to the left of the wooden chair",
+            "requirement": "Descend the stairs and cross the archway identified as directly left of the wooden chair.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Walk down the stairs and through the archway directly to the left of the wooden chair."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Continue past the potted plant and through the wooden archway on the left onto the hardwood floor.",
+            "requirement": "Continue past the potted plant, cross the left-hand wooden archway, and move onto the hardwood floor.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Continue past the potted plant and through the wooden archway on the left onto the hardwood floor."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Walk towards the dining table and stop.",
+            "requirement": "Walk toward the dining table and perform the required final stop without implying arrival at the table.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "Walk towards the dining table and stop."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction matches the candidate stages lexically; line breaks and punctuation normalization do not change meaning."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All source actions, landmark-selection cues, transitions, and the final stop are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The two archway crossings, intervening plant pass, hardwood-floor transition, and final table-directed movement remain in source order with their correct reference frames."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Each stage has a supported entry, process, target, and ending; the final stage preserves the explicit stop without asserting table arrival."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both adjacent transitions continue from explicitly established preceding outcomes without requiring redundant context."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The boundaries follow completed archway and floor-transition events and provide useful focus for the successive route legs."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate fully and exclusively represents the source route, with supported stages and continuous handoffs."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start; no additional pose or location is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The archway directly to the left of the wooden chair.",
+              "candidate_quotes": [
+                "the archway directly to the left of the wooden chair"
+              ]
+            },
+            "process": {
+              "text": "Descend the stairs and cross the chair-relative archway.",
+              "candidate_quotes": [
+                "Walk down the stairs and through the archway directly to the left of the wooden chair."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the crossing through the archway directly left of the wooden chair; no physical stop is added.",
+              "candidate_quotes": [
+                "through the archway directly to the left of the wooden chair"
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Preserve the archway's position directly to the left of the wooden chair as its identifying relation.",
+              "candidate_quotes": [
+                "directly to the left of the wooden chair"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01"
+            ],
+            "source_quotes": [
+              "Walk down the stairs, and through the archway directly to the left of the wooden chair"
+            ],
+            "carryover": [
+              "The first archway has been crossed, establishing the pose from which the route continues past the potted plant."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the pose established by crossing the first archway.",
+              "candidate_quotes": [
+                "Continue past the potted plant"
+              ]
+            },
+            "target": {
+              "text": "The hardwood floor reached through the wooden archway on the left.",
+              "candidate_quotes": [
+                "through the wooden archway on the left onto the hardwood floor"
+              ]
+            },
+            "process": {
+              "text": "Pass the potted plant, cross the left-hand wooden archway, and move onto the hardwood floor.",
+              "candidate_quotes": [
+                "Continue past the potted plant and through the wooden archway on the left onto the hardwood floor."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the transition through the wooden archway onto the hardwood floor; no stop is required.",
+              "candidate_quotes": [
+                "through the wooden archway on the left onto the hardwood floor"
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Preserve the potted-plant pass, the archway's left-side identity, and the hardwood-floor destination.",
+              "candidate_quotes": [
+                "past the potted plant",
+                "wooden archway on the left",
+                "onto the hardwood floor"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Continue past the potted plant and through the wooden archway on the left onto the hardwood floor."
+            ],
+            "carryover": [
+              "The wooden archway has been crossed and the agent is on the hardwood floor for the final table-directed movement."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the hardwood-floor pose established by the preceding stage.",
+              "candidate_quotes": [
+                "Walk towards the dining table"
+              ]
+            },
+            "target": {
+              "text": "A stopping state while moving toward the dining table; arrival at the table is not asserted.",
+              "candidate_quotes": [
+                "towards the dining table and stop"
+              ]
+            },
+            "process": {
+              "text": "Walk toward the dining table and stop as directed.",
+              "candidate_quotes": [
+                "Walk towards the dining table and stop."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Perform the source-required final stop during the table-directed approach; the source supplies no table-arrival threshold.",
+              "candidate_quotes": [
+                "stop."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Maintain the dining table as an approach target rather than strengthening the instruction into arrival at the table.",
+              "candidate_quotes": [
+                "towards the dining table"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03"
+            ],
+            "source_quotes": [
+              "Walk towards the dining table and stop."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first archway directly left of the wooden chair has been crossed.",
+              "candidate_quote": "through the archway directly to the left of the wooden chair"
+            },
+            "next_entry": {
+              "text": "The next stage continues from that established pose by passing the potted plant.",
+              "candidate_quote": "Continue past the potted plant"
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The stair descent and first archway crossing are complete before the plant pass begins."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first stage completes an explicit doorway crossing, and the next stage begins with the next unperformed action in the source sequence."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The wooden archway has been crossed onto the hardwood floor.",
+              "candidate_quote": "through the wooden archway on the left onto the hardwood floor"
+            },
+            "next_entry": {
+              "text": "The final table-directed movement begins from the inherited hardwood-floor pose.",
+              "candidate_quote": "Walk towards the dining table and stop."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The hardwood floor is the explicitly established region from which the dining-table approach continues."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The second stage establishes the hardwood-floor pose needed for the final approach, so no redundant entry anchor is required."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-022",
+        "R2R-REV-030",
+        "R2R-REV-035",
+        "R2R-REV-032",
+        "R2R-REV-009",
+        "R2R-DIAG-15",
+        "R2R-DIAG-14"
+      ],
+      "system_sha256": "ea8c28629d9aac6ca1e2ae95f43fe0e9ba5b11463c22bb63ad975c8ce51ec11a",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a249b1-f224-7c61-89c5-03fcbc45577d"
+    }
+  ]
+}

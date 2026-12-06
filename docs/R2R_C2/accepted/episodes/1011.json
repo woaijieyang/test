@@ -1,0 +1,587 @@
+{
+  "id": "1011",
+  "scope": "micro",
+  "source": "Stand so the foot of the bed is to your right and walk out of the room, going past a big mirror on the way.  Once outside walk straight until you see an open door to a bedroom on your left.  Walk into the room and stand at the foot of the bed with the bed behind you.  Walk through the doorway on the left into the closet.  Stop in this doorway. ",
+  "final_Actor": "Stand so the foot of the bed is to your right and walk out of the room, going past a big mirror on the way. Once outside, walk straight until you see an open door to a bedroom on your left.\nWalk into the room and stand at the foot of the bed with the bed behind you.\nWalk through the doorway on the left into the closet.  Stop in this doorway. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 0.8909247725672631,
+    "ndtw": 0.955279034947152,
+    "ne": 0.8867810964584351,
+    "oracle_sr": 1.0
+  },
+  "steps": 77,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2M15-candidate-20261206-r0/records/8d2c26d0e0a1215d05486233/result.json",
+  "original_record_sha256": "3f4e1ba5bf7d338290dbd6f5485c3c3eae6c4e7b099f0ac5509f342b01eff9a6",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2M15-gpu67/v664-p2-C2M15-candidate-20261206-r0/navigation-batch002/runs/D-r2r-002/trace/episodes/8d2c26d0e0a1215d05486233f463c2f1fd033607e6262654d7e39c5d4e1bab16/trace.jsonl",
+  "trace_sha256": "4d08967b8596ce1fd3bdb498e205ded1d98506606e214bc0836a1707d4c7afdd",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a24962-033f-7851-a88f-7905c205cfca",
+      "actual_system_sha256": "a04f5895cb6a933fe74a3a7cb4cdfca2144dbaa893c6407881954ace24628363",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a24963-03af-7be0-9201-a61def2611e2",
+      "actual_system_sha256": "96df53be5c65dad1d9f4b26ff8dcc62101f2f871b893903713b933f06a92a012",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Stand so the foot of the bed is to your right and walk out of the room, going past a big mirror on the way. Once outside, walk straight until you see an open door to a bedroom on your left.",
+          "Walk into the room and stand at the foot of the bed with the bed behind you.",
+          "Walk through the doorway on the left into the closet. Stop in this doorway."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start; the initial foot-of-bed relation supplies the required orientation before leaving the room.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The visual identification of an open bedroom door on the left after leaving the room.",
+              "candidate_quotes": [
+                "until you see an open door to a bedroom on your left."
+              ]
+            },
+            "process": {
+              "text": "Orient with the foot of the bed on the right, leave the room while passing the large mirror, and then continue straight outside until the open bedroom door is seen on the left.",
+              "candidate_quotes": [
+                "Stand so the foot of the bed is to your right and walk out of the room, going past a big mirror on the way.",
+                "Once outside, walk straight until you see an open door to a bedroom on your left."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The stage ends when the open bedroom door is seen on the left; seeing it does not imply reaching or entering it.",
+              "candidate_quotes": [
+                "until you see an open door to a bedroom on your left."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The foot of the bed must initially be on the right; the route passes a big mirror, continues straight only once outside, and ends upon seeing the open bedroom door on the left.",
+              "candidate_quotes": [
+                "the foot of the bed is to your right",
+                "going past a big mirror on the way",
+                "Once outside, walk straight",
+                "until you see an open door to a bedroom on your left"
+              ]
+            },
+            "source_quotes": [
+              "Stand so the foot of the bed is to your right and walk out of the room, going past a big mirror on the way.",
+              "Once outside walk straight until you see an open door to a bedroom on your left."
+            ],
+            "carryover": [
+              "The open door to a bedroom on the left has been uniquely identified but has not yet been reached or entered."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_entity",
+              "text": "The room is the bedroom associated with the open door just identified on the left.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The standing position at the foot of the bed with the bed behind the agent.",
+              "candidate_quotes": [
+                "stand at the foot of the bed with the bed behind you."
+              ]
+            },
+            "process": {
+              "text": "Enter the identified bedroom and take the prescribed standing position at the foot of its bed.",
+              "candidate_quotes": [
+                "Walk into the room and stand at the foot of the bed with the bed behind you."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The stage ends in the explicitly required standing position at the foot of the bed, with the bed behind the agent.",
+              "candidate_quotes": [
+                "stand at the foot of the bed with the bed behind you."
+              ],
+              "stop_scope": "intermediate"
+            },
+            "conditions": {
+              "text": "The standing position is at the foot of the bed and oriented with the bed behind the agent.",
+              "candidate_quotes": [
+                "at the foot of the bed",
+                "with the bed behind you"
+              ]
+            },
+            "source_quotes": [
+              "Walk into the room and stand at the foot of the bed with the bed behind you."
+            ],
+            "carryover": [
+              "The position at the foot of the bed with the bed behind the agent supplies the frame for selecting the doorway on the left."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the established position at the foot of the bed with the bed behind the agent.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The doorway on the left leading into the closet, with the final stop located in that doorway.",
+              "candidate_quotes": [
+                "Walk through the doorway on the left into the closet.",
+                "Stop in this doorway."
+              ]
+            },
+            "process": {
+              "text": "Walk through the left-hand doorway into the closet and stop within that same doorway.",
+              "candidate_quotes": [
+                "Walk through the doorway on the left into the closet.",
+                "Stop in this doorway."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The source explicitly requires the final stop in the closet doorway, refining the position reached during the doorway traversal.",
+              "candidate_quotes": [
+                "Stop in this doorway."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Select the doorway on the left, traverse it toward the closet, and place the final stop in that same doorway.",
+              "candidate_quotes": [
+                "the doorway on the left",
+                "into the closet",
+                "in this doorway"
+              ]
+            },
+            "source_quotes": [
+              "Walk through the doorway on the left into the closet.",
+              "Stop in this doorway."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The open bedroom door on the left has been seen but not yet reached or entered.",
+              "candidate_quote": "until you see an open door to a bedroom on your left."
+            },
+            "next_entry": {
+              "text": "The next stage begins by entering the room associated with that uniquely identified open bedroom door.",
+              "candidate_quote": "Walk into the room"
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The open door and its bedroom uniquely identify the room entered next."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "Seeing the open bedroom door completes the first stage without implying arrival. The next stage retains that door and bedroom identity and begins with the still-unperformed room entry."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The agent is standing at the foot of the bed with the bed behind them.",
+              "candidate_quote": "stand at the foot of the bed with the bed behind you."
+            },
+            "next_entry": {
+              "text": "From that established pose, the next action selects and traverses the doorway on the left.",
+              "candidate_quote": "Walk through the doorway on the left into the closet."
+            },
+            "shared_context": [
+              {
+                "kind": "orientation",
+                "text": "The bed-behind orientation at the foot of the bed supplies the viewpoint for the left-hand doorway."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04"
+            ],
+            "handoff_rationale": "The intermediate standing placement establishes the pose used to interpret the doorway on the left. Traversing that doorway and stopping within it remain entirely in the final stage."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-010",
+        "R2R-GEN-025",
+        "R2R-GEN-033",
+        "R2R-GEN-035"
+      ],
+      "system_sha256": "a04f5895cb6a933fe74a3a7cb4cdfca2144dbaa893c6407881954ace24628363",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a24962-033f-7851-a88f-7905c205cfca"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Stand so the foot of the bed is to your right and walk out of the room, going past a big mirror on the way.",
+            "requirement": "Adopt the specified bed-relative position, leave the room, and pass the big mirror during the exit.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Stand so the foot of the bed is to your right and walk out of the room, going past a big mirror on the way."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Once outside walk straight until you see an open door to a bedroom on your left.",
+            "requirement": "After exiting, continue straight until seeing the open bedroom door on the left; seeing identifies the target but does not itself assert reaching it.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Once outside, walk straight until you see an open door to a bedroom on your left."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Walk into the room and stand at the foot of the bed with the bed behind you.",
+            "requirement": "Enter the identified bedroom and take the specified stationary position at the foot of its bed with the bed behind you.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Walk into the room and stand at the foot of the bed with the bed behind you."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "Walk through the doorway on the left into the closet.",
+            "requirement": "From the bed-relative position, cross the doorway on the left into the closet.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "Walk through the doorway on the left into the closet."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-05",
+            "source_quote": "Stop in this doorway.",
+            "requirement": "Stop in the same doorway used to enter the closet.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "Stop in this doorway."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction reproduces the three candidate stages in order; differences from the source are limited to harmless spacing and punctuation normalization."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All commanded actions, landmarks, trigger conditions, spatial relations, transitions, and stationary placements are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The exit precedes the until-see trigger, the identified bedroom is then entered, and the bed-relative pose supplies the frame for selecting the left closet doorway."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Each stage has a supported entry, process, target, ending, and applicable conditions."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The identified bedroom door carries into the bedroom-entry stage, and the established bed-relative pose supports the subsequent left-doorway selection."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The observation trigger, bedroom placement, and closet-doorway stop form supported focused stages with continuous handoffs."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The complete candidate preserves the source route in order without adding or strengthening a navigation requirement."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring any additional location or heading.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The open door to a bedroom on the left, identified by seeing it after the room exit and straight movement.",
+              "candidate_quotes": [
+                "an open door to a bedroom on your left"
+              ]
+            },
+            "process": {
+              "text": "Take the specified bed-relative stance, exit past the big mirror, and continue straight outside until the bedroom door is seen on the left.",
+              "candidate_quotes": [
+                "Stand so the foot of the bed is to your right and walk out of the room, going past a big mirror on the way.",
+                "Once outside, walk straight until you see an open door to a bedroom on your left."
+              ]
+            },
+            "ending": {
+              "kind": "linked_trigger_or_refinement",
+              "text": "The straight movement ends when the open bedroom door is seen on the left; this identifies the next target without asserting that the doorway has already been reached.",
+              "candidate_quotes": [
+                "walk straight until you see an open door to a bedroom on your left"
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Keep the foot of the initial bed on the right when beginning the exit, pass the big mirror, and bind until to seeing the open bedroom door on the left after leaving the room.",
+              "candidate_quotes": [
+                "the foot of the bed is to your right",
+                "going past a big mirror on the way",
+                "Once outside",
+                "until you see an open door to a bedroom on your left"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Stand so the foot of the bed is to your right and walk out of the room, going past a big mirror on the way.",
+              "Once outside walk straight until you see an open door to a bedroom on your left."
+            ],
+            "carryover": [
+              "The open bedroom door on the left has been uniquely identified as the target for the next movement."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_entity",
+              "text": "Continue toward and into the bedroom whose open door was just identified on the left.",
+              "candidate_quotes": [
+                "Walk into the room"
+              ]
+            },
+            "target": {
+              "text": "The stationary position at the foot of the bedroom's bed with the bed behind the agent.",
+              "candidate_quotes": [
+                "stand at the foot of the bed with the bed behind you"
+              ]
+            },
+            "process": {
+              "text": "Enter the identified bedroom and stand at the foot of its bed.",
+              "candidate_quotes": [
+                "Walk into the room and stand at the foot of the bed with the bed behind you."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Assume the specified stationary position at the foot of the bed with the bed behind you.",
+              "candidate_quotes": [
+                "stand at the foot of the bed with the bed behind you"
+              ],
+              "stop_scope": "intermediate"
+            },
+            "conditions": {
+              "text": "The final orientation of this stage places the bed behind the agent and establishes the reference frame for the next left-side doorway selection.",
+              "candidate_quotes": [
+                "at the foot of the bed with the bed behind you"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03"
+            ],
+            "source_quotes": [
+              "Walk into the room and stand at the foot of the bed with the bed behind you."
+            ],
+            "carryover": [
+              "The agent is standing at the foot of the bed with the bed behind them, establishing the frame for the doorway on the left."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the established position at the foot of the bed with the bed behind you, which supports selecting the doorway on the left.",
+              "candidate_quotes": [
+                "Walk through the doorway on the left"
+              ]
+            },
+            "target": {
+              "text": "The left-side doorway into the closet, with the final stop located in that doorway.",
+              "candidate_quotes": [
+                "the doorway on the left into the closet",
+                "Stop in this doorway."
+              ]
+            },
+            "process": {
+              "text": "Cross the doorway on the left into the closet and stop in that same doorway.",
+              "candidate_quotes": [
+                "Walk through the doorway on the left into the closet.",
+                "Stop in this doorway."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Stop in the closet doorway just referenced by the crossing command.",
+              "candidate_quotes": [
+                "Stop in this doorway."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Use the inherited bed-relative pose to identify the doorway on the left, and keep 'this doorway' bound to the doorway crossed into the closet.",
+              "candidate_quotes": [
+                "the doorway on the left",
+                "this doorway"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-04",
+              "SRC-05"
+            ],
+            "source_quotes": [
+              "Walk through the doorway on the left into the closet.",
+              "Stop in this doorway."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The straight movement has continued until the open bedroom door is seen on the left; the doorway is identified but arrival is not asserted.",
+              "candidate_quote": "walk straight until you see an open door to a bedroom on your left"
+            },
+            "next_entry": {
+              "text": "The next stage begins the remaining action of entering that identified bedroom.",
+              "candidate_quote": "Walk into the room"
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The open bedroom door on the left uniquely identifies the room entered next."
+              },
+              {
+                "kind": "temporal_state",
+                "text": "The until-see observation has occurred; bedroom entry remains unperformed at the boundary."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "Seeing the open bedroom door supplies the target identity for the next action without falsely claiming it has already been reached; 'Walk into the room' performs the remaining approach and entry."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The agent has entered the bedroom and assumed the specified position at the foot of the bed with the bed behind them.",
+              "candidate_quote": "stand at the foot of the bed with the bed behind you"
+            },
+            "next_entry": {
+              "text": "From that established pose, the next stage selects and crosses the doorway on the left into the closet.",
+              "candidate_quote": "Walk through the doorway on the left into the closet."
+            },
+            "shared_context": [
+              {
+                "kind": "orientation",
+                "text": "The bed is behind the agent, supplying the viewpoint for the left-side doorway."
+              },
+              {
+                "kind": "entity_or_region",
+                "text": "The agent is inside the bedroom at the foot of its bed."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04",
+              "SRC-05"
+            ],
+            "handoff_rationale": "The explicit bed-relative standing position provides the operative frame for selecting the doorway on the left, after which the same doorway remains the referent of the final stop."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-010",
+        "R2R-REV-025",
+        "R2R-REV-033",
+        "R2R-REV-035",
+        "R2R-DIAG-15",
+        "R2R-DIAG-19",
+        "R2R-DIAG-28"
+      ],
+      "system_sha256": "96df53be5c65dad1d9f4b26ff8dcc62101f2f871b893903713b933f06a92a012",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a24963-03af-7be0-9201-a61def2611e2"
+    }
+  ]
+}

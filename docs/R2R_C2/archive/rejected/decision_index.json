@@ -1,0 +1,96 @@
+{
+  "records": [
+    {
+      "file": "C2_ENCOUNTER_V1_FINAL_DECISION.json",
+      "status": "REJECTED_GAIN_AND_RETENTION_CANCEL_OUT",
+      "sha256": "41cc79de8a870cce8ea95d4d4d1d47add9108faf8ddc87e4e2a949629fd86fe1",
+      "original_case1_path": "outputs/subtaskAdapter/v664-p2-targeted-20261127/C2_ENCOUNTER_V1_FINAL_DECISION.json"
+    },
+    {
+      "file": "C2CL20_DECISION.json",
+      "status": "PILOT_PROTECTION_GATE_FAILED",
+      "sha256": "16faff5b3122a62328b1212c8c7005fde85d7f18c1cdedc5cf81987514b7c72a",
+      "original_case1_path": "outputs/subtaskAdapter/v664-p2-targeted-20261127/C2CL20_DECISION.json"
+    },
+    {
+      "file": "C2E10_DECISION.json",
+      "status": "REJECT_RETENTION_GATE_NO_EXPANSION_NO_PUBLICATION",
+      "sha256": "ab496b29a0ae961205e2daa5f82ada7ae8a40266d6af881f4ab01e6c3190360b",
+      "original_case1_path": "outputs/subtaskAdapter/v664-p2-targeted-20261127/C2E10_DECISION.json"
+    },
+    {
+      "file": "C2EL10_DECISION.json",
+      "status": "CLOSED_PILOT_GATE_NOT_MET",
+      "sha256": "8cf3678b7c7f189c2f9d5f703b910e6b3e4ff4c725fba9b70a8cf3fd6d749995",
+      "original_case1_path": "outputs/subtaskAdapter/v664-p2-targeted-20261127/C2EL10_DECISION.json"
+    },
+    {
+      "file": "C2HG10_DECISION.json",
+      "status": "PILOT_NAVIGATION_GATE_FAILED_NO25_EXPANSION_NO_ADOPTION",
+      "sha256": "44cb18e115a8fa2028bf4dbc65a385d492ff5546f5ddec206a90faaddc9c9e49",
+      "original_case1_path": "outputs/subtaskAdapter/v664-p2-targeted-20261127/C2HG10_DECISION.json"
+    },
+    {
+      "file": "C2L10_DECISION.json",
+      "status": "REJECT_NO_EXPANSION_NO_PUBLICATION",
+      "sha256": "7d4b44bf2252fad56fa1975fe0c73d15c95799cb72ec7d41bd7b84980fc633fc",
+      "original_case1_path": "outputs/subtaskAdapter/v664-p2-targeted-20261127/C2L10_DECISION.json"
+    },
+    {
+      "file": "C2N10_DECISION.json",
+      "status": "REJECT_CURRENT_CANDIDATE_NO_EXPANSION",
+      "sha256": "ed6f41c07675ffd1a0101ac2dc7703473bfb48e7cc5901865805879991c6a9ae",
+      "original_case1_path": "outputs/subtaskAdapter/v664-p2-targeted-20261127/C2N10_DECISION.json"
+    },
+    {
+      "file": "C2NR10_DECISION.json",
+      "status": "REJECTED_CURRENT_SUCCESS_PROTECTION_FAILED",
+      "sha256": "207006e861703330280423073d30e713ed88d2dad3e43d3a2741d38c8c6f3adc",
+      "original_case1_path": "outputs/subtaskAdapter/v664-p2-targeted-20261127/C2NR10_DECISION.json"
+    },
+    {
+      "file": "C2P15_DECISION.json",
+      "status": "CLOSED_COMPLETE_SUBTYPE_PROTECTION_FAILED_NO_FURTHER_DISPATCH",
+      "sha256": "72bef0883f254bba121a88571bb415efc86d43b1e835d9f073c15bc03fea4657",
+      "original_case1_path": "outputs/subtaskAdapter/v664-p2-targeted-20261127/C2P15_DECISION.json"
+    },
+    {
+      "file": "C2PE10_DECISION.json",
+      "status": "REJECTED_CPU_SOURCE_ATTACHMENT_GATE_NO_GPU_NO_EXPANSION",
+      "sha256": "6383453b6be76a4c74aa2d07a824480d6b3213c5d1dfa7c96518b5f73f864acf",
+      "original_case1_path": "outputs/subtaskAdapter/v664-p2-targeted-20261127/C2PE10_DECISION.json"
+    },
+    {
+      "file": "C2PG15_DECISION.json",
+      "status": "CLOSED_CPU_SOURCE_GATE_FAILED_EXISTING667_UNRESOLVED",
+      "sha256": "8db95207ffb1c8f4d34a85defb7e6af3b7adb74109c241ec02f726fb286ef297",
+      "original_case1_path": "outputs/subtaskAdapter/v664-p2-targeted-20261127/C2PG15_DECISION.json"
+    },
+    {
+      "file": "C2PH10_FINAL_NAV_DECISION.json",
+      "status": "DIAGNOSTIC_NAV_CLOSED_G0_AND_PRIOR_SUCCESS_GATES_FAILED_NO_ADOPTION",
+      "sha256": "c06a1a2927647d9f3ee40dae09ddecb5eef1b569c23227fd48f0f45ad848d4c6",
+      "original_case1_path": "outputs/subtaskAdapter/v664-p2-targeted-20261127/C2PH10_FINAL_NAV_DECISION.json"
+    },
+    {
+      "file": "C2PH10_G0_DECISION.json",
+      "status": "FIRST_G0_GATE_FAILED_NO_ADOPTION_NO_EXPANSION",
+      "sha256": "ab4309a53166987ddcc7b00176b0f181f85a5d1c0ff3952242714866ff2e6c16",
+      "original_case1_path": "outputs/subtaskAdapter/v664-p2-targeted-20261127/C2PH10_G0_DECISION.json"
+    },
+    {
+      "file": "C2PI10_DECISION.json",
+      "status": "CLOSED_CPU_FIRST_G0_AND_FINAL_SOURCE_GATES_FAILED_NO_NAV",
+      "sha256": "baf7acd6f462cbf6ddf7695db0b79821f5bda5a782f4f4e47d9d7a15a0797e70",
+      "original_case1_path": "outputs/subtaskAdapter/v664-p2-targeted-20261127/C2PI10_DECISION.json"
+    },
+    {
+      "file": "C2SG10_DECISION.json",
+      "status": "REJECTED_CURRENT_SUCCESS_PROTECTION_FAILED",
+      "sha256": "ad2cd490ba62400234e6bd54cb095cfe834138f30bd6e3f47e5887ae0c9f862a",
+      "original_case1_path": "outputs/subtaskAdapter/v664-p2-targeted-20261127/C2SG10_DECISION.json"
+    }
+  ],
+  "raw_receipts_not_moved": true,
+  "not_every_unadopted_trial_is_a_failure": true
+}

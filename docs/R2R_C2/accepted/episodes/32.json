@@ -1,0 +1,541 @@
+{
+  "id": "32",
+  "scope": "portal_event",
+  "source": "Go through the single door on the right.Turn left and go through the door on the left.  Stand by the bottom right side of the massage table. ",
+  "final_Actor": "Go through the single door on the right.\nTurn left and go through the door on the left.\nStand by the bottom right side of the massage table. ",
+  "metrics": {
+    "sr": 0.0,
+    "spl": 0.0,
+    "ndtw": 0.08141002311719725,
+    "ne": 9.472062110900879,
+    "oracle_sr": 1.0
+  },
+  "steps": 162,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2CF6-candidate-20261206-r0/records/8bd15895fb90ac37981055ed/result.json",
+  "original_record_sha256": "1b412209e5961e661e2898d21dcff6456514982e0f483b21718b6fad3af3ef9e",
+  "trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch140/runs/D-r2r-140/trace/episodes/8bd15895fb90ac37981055ed4a016d59f888e249b53e669a3aa127f2801e9c01/trace.jsonl",
+  "trace_sha256": "6329f54b9e05b109d846a0c2ed61d65d03f143019c83ae425a24a196781956c7",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a24a22-3dd4-7cc1-a092-e7c1abeb56b4",
+      "actual_system_sha256": "8c4bb3ffb9e2e729ede4b0eb9fb941a57a2e3541d93508938157f02133f1d92c",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a24a22-c6fe-7f01-b90a-ff2b17e4d6b0",
+      "actual_system_sha256": "4dab5558bff03065bc58436abd37b66791324eca9b07868f3206cefa9c88303b",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Go through the single door on the right.",
+          "Turn left and go through the door on the left.",
+          "Stand by the bottom right side of the massage table."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "Cross the single door on the right.",
+              "candidate_quotes": [
+                "Go through the single door on the right."
+              ]
+            },
+            "process": {
+              "text": "Go through the single door on the right.",
+              "candidate_quotes": [
+                "Go through the single door on the right."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The stage ends when the source-commanded crossing through the single door on the right is complete; no physical stop is added.",
+              "candidate_quotes": [
+                "Go through the single door on the right."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Select the single door on the right and go through it.",
+              "candidate_quotes": [
+                "single door on the right"
+              ]
+            },
+            "source_quotes": [
+              "Go through the single door on the right."
+            ],
+            "carryover": [
+              "The completed crossing establishes the current pose from which the next left turn begins."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the pose established by the preceding door crossing.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "Cross the door on the left after turning left.",
+              "candidate_quotes": [
+                "Turn left and go through the door on the left."
+              ]
+            },
+            "process": {
+              "text": "Turn left, then go through the door on the left.",
+              "candidate_quotes": [
+                "Turn left",
+                "go through the door on the left"
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The stage ends when the source-commanded crossing through the door on the left is complete; no physical stop is added.",
+              "candidate_quotes": [
+                "go through the door on the left."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Turn left before crossing the door on the left.",
+              "candidate_quotes": [
+                "Turn left and go through the door on the left."
+              ]
+            },
+            "source_quotes": [
+              "Turn left and go through the door on the left."
+            ],
+            "carryover": [
+              "The completed left-hand door crossing establishes the current pose for the massage-table placement."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the pose established by the preceding left-hand door crossing.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The standing position by the bottom right side of the massage table.",
+              "candidate_quotes": [
+                "Stand by the bottom right side of the massage table."
+              ]
+            },
+            "process": {
+              "text": "Stand by the bottom right side of the massage table.",
+              "candidate_quotes": [
+                "Stand by the bottom right side of the massage table."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The required terminal standing placement is by the bottom right side of the massage table.",
+              "candidate_quotes": [
+                "Stand by the bottom right side of the massage table."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "The standing position must be by the bottom right side of the massage table.",
+              "candidate_quotes": [
+                "by the bottom right side of the massage table"
+              ]
+            },
+            "source_quotes": [
+              "Stand by the bottom right side of the massage table."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The single door on the right has been crossed.",
+              "candidate_quote": "Go through the single door on the right."
+            },
+            "next_entry": {
+              "text": "The next unperformed action is to turn left and cross the door on the left.",
+              "candidate_quote": "Turn left and go through the door on the left."
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The current pose after the first commanded crossing is retained for the following left turn."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first stage completes an explicit door crossing, and the second stage begins with the next commanded turn without repeating that crossing."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The door on the left has been crossed after the left turn.",
+              "candidate_quote": "Turn left and go through the door on the left."
+            },
+            "next_entry": {
+              "text": "The next unperformed action is the required standing placement by the massage table.",
+              "candidate_quote": "Stand by the bottom right side of the massage table."
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The current pose after the second commanded crossing is retained for the terminal massage-table placement."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The second stage completes the commanded left-hand door crossing, providing a supported continuation to the distinct terminal standing objective."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-027",
+        "R2R-GEN-014",
+        "R2R-GEN-024",
+        "R2R-GEN-012"
+      ],
+      "system_sha256": "8c4bb3ffb9e2e729ede4b0eb9fb941a57a2e3541d93508938157f02133f1d92c",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a24a22-3dd4-7cc1-a092-e7c1abeb56b4"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Go through the single door on the right.",
+            "requirement": "Cross the single door identified on the right.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Go through the single door on the right."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Turn left and go through the door on the left.",
+            "requirement": "After the first doorway crossing, turn left and cross the door on the left.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Turn left and go through the door on the left."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Stand by the bottom right side of the massage table.",
+            "requirement": "Finish standing by the bottom-right side of the massage table.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "Stand by the bottom right side of the massage table."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction matches the candidate stages lexically; newline separation and trailing whitespace do not change meaning."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All doorway crossings, turns, target-identifying relations, and the final standing placement are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the required order: cross the right-hand door, turn left and cross the left-hand door, then stand at the specified side of the massage table."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Each stage has a supported entry, process, target, and ending; the final stage preserves the stationary placement."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both doorway crossings establish sufficient current pose for the immediately following action without requiring redundant context wording."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The cuts follow completed doorway transitions and retain the coupled left turn and second doorway crossing together; the final placement remains a distinct objective."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Source-to-plan coverage and plan-to-source support are complete, with no added navigation requirements or altered completion event."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The single door on the right.",
+              "candidate_quotes": [
+                "the single door on the right"
+              ]
+            },
+            "process": {
+              "text": "Cross the single door on the right.",
+              "candidate_quotes": [
+                "Go through the single door on the right."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Completion of the crossing through the single right-hand door; no physical stop is added.",
+              "candidate_quotes": [
+                "Go through the single door on the right."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Select the single door using its right-side relation.",
+              "candidate_quotes": [
+                "single door on the right"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01"
+            ],
+            "source_quotes": [
+              "Go through the single door on the right."
+            ],
+            "carryover": [
+              "The single right-hand door has been crossed, establishing the current pose for the subsequent left turn."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the pose established by crossing the first door; the left turn is the first unperformed action.",
+              "candidate_quotes": [
+                "Turn left"
+              ]
+            },
+            "target": {
+              "text": "The door on the left after making the required left turn.",
+              "candidate_quotes": [
+                "the door on the left"
+              ]
+            },
+            "process": {
+              "text": "Turn left and cross the door on the left.",
+              "candidate_quotes": [
+                "Turn left and go through the door on the left."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Completion of the crossing through the left-hand door; no physical stop is added.",
+              "candidate_quotes": [
+                "go through the door on the left."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Preserve the left turn and the left-side identity of the selected door.",
+              "candidate_quotes": [
+                "Turn left",
+                "door on the left"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Turn left and go through the door on the left."
+            ],
+            "carryover": [
+              "The left-hand door has been crossed, establishing the current pose for locating the massage table."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed second doorway crossing and locate the massage table from the current pose.",
+              "candidate_quotes": [
+                "Stand by"
+              ]
+            },
+            "target": {
+              "text": "The bottom-right side of the massage table.",
+              "candidate_quotes": [
+                "the bottom right side of the massage table"
+              ]
+            },
+            "process": {
+              "text": "Move into and maintain the specified standing placement by the massage table.",
+              "candidate_quotes": [
+                "Stand by the bottom right side of the massage table."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Finish standing by the bottom-right side of the massage table.",
+              "candidate_quotes": [
+                "Stand by the bottom right side of the massage table."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Preserve the bottom-right-side relation to the massage table.",
+              "candidate_quotes": [
+                "bottom right side of the massage table"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03"
+            ],
+            "source_quotes": [
+              "Stand by the bottom right side of the massage table."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes the crossing through the single door on the right.",
+              "candidate_quote": "Go through the single door on the right."
+            },
+            "next_entry": {
+              "text": "From the resulting pose, the next unperformed action is the left turn followed by the second doorway crossing.",
+              "candidate_quote": "Turn left and go through the door on the left."
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The single right-hand door has already been crossed."
+              },
+              {
+                "kind": "inherited_context",
+                "text": "The route continues immediately with the left turn from the resulting pose."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first doorway crossing is an explicit completed transition, and the second stage begins with the next ordered action without assuming any unsupported heading or location."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The second stage completes the crossing through the door on the left.",
+              "candidate_quote": "Turn left and go through the door on the left."
+            },
+            "next_entry": {
+              "text": "From the resulting pose, locate the massage table and take the required standing position beside its bottom-right side.",
+              "candidate_quote": "Stand by the bottom right side of the massage table."
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The left-hand door has already been crossed."
+              },
+              {
+                "kind": "inherited_context",
+                "text": "The current pose after that crossing is retained for the final placement instruction."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The completed second doorway crossing supplies an ordinary current pose for the final placement; the source does not require an additional textual anchor, heading, or intermediate action."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-027",
+        "R2R-REV-014",
+        "R2R-REV-024",
+        "R2R-REV-012",
+        "R2R-DIAG-12",
+        "R2R-DIAG-19"
+      ],
+      "system_sha256": "4dab5558bff03065bc58436abd37b66791324eca9b07868f3206cefa9c88303b",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a24a22-c6fe-7f01-b90a-ff2b17e4d6b0"
+    }
+  ]
+}

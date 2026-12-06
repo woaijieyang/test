@@ -1,0 +1,427 @@
+{
+  "id": "851",
+  "scope": "portal_event",
+  "source": "Exit through the door to the right. Walk by the bathroom and through another door into the landing. Go all the way up the stairs. Wait there. ",
+  "final_Actor": "Exit through the door to the right. Walk by the bathroom and through another door into the landing.\nFrom the landing, go all the way up the stairs. Wait there. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 0.8365687666165736,
+    "ndtw": 0.7247342806724391,
+    "ne": 1.8525718450546265,
+    "oracle_sr": 1.0
+  },
+  "steps": 312,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2EB18-candidate-20261206-r0/records/52c03297c184e0dfab140196/result.json",
+  "original_record_sha256": "025ad8854aaf6979e235617dfa13a9724f1e62653c98389291254b14cae589da",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EV10-gpu67/v664-p2-C2EV10-candidate-20261206-r0/navigation-batch003/runs/D-r2r-003/trace/episodes/52c03297c184e0dfab140196a024727d2a70584a6ca964e391b083722f756f3e/trace.jsonl",
+  "trace_sha256": "eb38729fc1efbde88670bce3f64445b62dc4f682f4641de79600844d5837edaa",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a249b0-b6d6-78f3-8b87-d145ccddac28",
+      "actual_system_sha256": "827e103f698f391648989ca4387b53ade25fe68b66d528c8dd7e4e00dcb3ab76",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a249b1-1a78-7c30-873a-42a3b9d76d57",
+      "actual_system_sha256": "8057b511383a4d567e17ae0d3e4d39d584fc46d624ff420a518d5dca61d27fa3",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Exit through the door to the right. Walk by the bathroom and through another door into the landing.",
+          "From the landing, go all the way up the stairs. Wait there."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The landing entered through the second commanded doorway after exiting through the right-hand door and passing the bathroom.",
+              "candidate_quotes": [
+                "through another door into the landing."
+              ]
+            },
+            "process": {
+              "text": "Exit through the right-hand door, walk by the bathroom, and cross another doorway into the landing.",
+              "candidate_quotes": [
+                "Exit through the door to the right.",
+                "Walk by the bathroom and through another door into the landing."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Entry into the landing through the second commanded doorway completes this stage; the boundary adds no stop.",
+              "candidate_quotes": [
+                "through another door into the landing."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The first exit is through the door to the right; the route then passes the bathroom before crossing another door into the landing.",
+              "candidate_quotes": [
+                "door to the right",
+                "by the bathroom",
+                "through another door into the landing"
+              ]
+            },
+            "source_quotes": [
+              "Exit through the door to the right.",
+              "Walk by the bathroom and through another door into the landing."
+            ],
+            "carryover": [
+              "The agent has entered the landing, which establishes the region from which to ascend the stairs."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly begins from the landing established by the preceding doorway crossing.",
+              "candidate_quotes": [
+                "From the landing"
+              ]
+            },
+            "target": {
+              "text": "The position reached after going all the way up the stairs and waiting there.",
+              "candidate_quotes": [
+                "go all the way up the stairs. Wait there."
+              ]
+            },
+            "process": {
+              "text": "Ascend the stairs completely, then wait at the resulting position.",
+              "candidate_quotes": [
+                "go all the way up the stairs.",
+                "Wait there."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The source-required wait at the position reached after the complete stair ascent.",
+              "candidate_quotes": [
+                "Wait there."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Complete the full stair ascent before waiting at the reached position.",
+              "candidate_quotes": [
+                "all the way up the stairs",
+                "Wait there."
+              ]
+            },
+            "source_quotes": [
+              "Go all the way up the stairs.",
+              "Wait there."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes entry into the landing.",
+              "candidate_quote": "through another door into the landing."
+            },
+            "next_entry": {
+              "text": "The next stage starts from that landing and begins the stair ascent.",
+              "candidate_quote": "From the landing, go all the way up the stairs."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The landing entered at the end of the first stage is the region from which the stairs are ascended."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "Entering the landing is a completed source-prescribed transition that supports the distinct next objective of ascending the stairs completely and waiting there."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-022",
+        "R2R-GEN-032",
+        "R2R-GEN-009",
+        "R2R-GEN-003"
+      ],
+      "system_sha256": "827e103f698f391648989ca4387b53ade25fe68b66d528c8dd7e4e00dcb3ab76",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a249b0-b6d6-78f3-8b87-d145ccddac28"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Exit through the door to the right.",
+            "requirement": "Exit through the right-hand door.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Exit through the door to the right."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Walk by the bathroom and through another door into the landing.",
+            "requirement": "Pass the bathroom, cross the subsequent door, and enter the landing.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Walk by the bathroom and through another door into the landing."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Go all the way up the stairs.",
+            "requirement": "Ascend the stairs completely from the landing.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "From the landing, go all the way up the stairs."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "Wait there.",
+            "requirement": "Wait at the position reached after completing the stair ascent.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Wait there."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction matches the candidate stages; the newline is only the intended stage separator."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Every source action, transition, landmark cue, direction, ascent extent, and final wait is preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the ordered door exit, bathroom pass, landing entry, complete stair ascent, and subsequent wait."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both stages have supported entries, processes, targets, and endings; the final wait remains attached to the completed ascent."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The first stage enters the landing, and the second stage explicitly begins from that established landing."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Landing entry is a completed transition supporting a distinct stair-ascent objective, with a clear and useful handoff."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The complete candidate is source-faithful in both directions, continuous across its boundary, and adequately grouped."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring any additional pose or location.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The landing reached by passing the bathroom and crossing the subsequent door.",
+              "candidate_quotes": [
+                "through another door into the landing"
+              ]
+            },
+            "process": {
+              "text": "Exit through the right-hand door, pass the bathroom, and cross another door into the landing.",
+              "candidate_quotes": [
+                "Exit through the door to the right.",
+                "Walk by the bathroom and through another door into the landing."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Entry into the landing through the subsequent door completes this stage; no physical stop is added.",
+              "candidate_quotes": [
+                "through another door into the landing."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Preserve the right-hand selection for the first door and the bathroom as a pass-by landmark before the next doorway crossing.",
+              "candidate_quotes": [
+                "door to the right",
+                "Walk by the bathroom",
+                "through another door"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Exit through the door to the right.",
+              "Walk by the bathroom and through another door into the landing."
+            ],
+            "carryover": [
+              "The subsequent doorway has been crossed and the landing has been entered."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly begins from the landing established by the preceding doorway crossing.",
+              "candidate_quotes": [
+                "From the landing"
+              ]
+            },
+            "target": {
+              "text": "The waiting position reached after going all the way up the stairs.",
+              "candidate_quotes": [
+                "go all the way up the stairs",
+                "Wait there."
+              ]
+            },
+            "process": {
+              "text": "From the landing, ascend the stairs completely and then wait at the resulting position.",
+              "candidate_quotes": [
+                "From the landing, go all the way up the stairs.",
+                "Wait there."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Wait at the position reached after completing the full stair ascent.",
+              "candidate_quotes": [
+                "Wait there."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "The ascent must continue all the way up before the final wait; “there” refers to the resulting upstairs position.",
+              "candidate_quotes": [
+                "all the way up the stairs",
+                "Wait there."
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "Go all the way up the stairs.",
+              "Wait there."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes entry into the landing through the subsequent door.",
+              "candidate_quote": "through another door into the landing."
+            },
+            "next_entry": {
+              "text": "The next stage explicitly uses that landing as the origin of the stair ascent.",
+              "candidate_quote": "From the landing, go all the way up the stairs."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The landing entered at the end of stage 0 is the origin for the complete stair ascent in stage 1."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The landing entry is actually completed before the second stage begins, and the explicit landing anchor preserves a continuous transition to the stair ascent."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-022",
+        "R2R-REV-032",
+        "R2R-REV-009",
+        "R2R-REV-003",
+        "R2R-DIAG-28",
+        "R2R-DIAG-20"
+      ],
+      "system_sha256": "8057b511383a4d567e17ae0d3e4d39d584fc46d624ff420a518d5dca61d27fa3",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a249b1-1a78-7c30-873a-42a3b9d76d57"
+    }
+  ]
+}

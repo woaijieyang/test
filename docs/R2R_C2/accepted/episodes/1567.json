@@ -1,0 +1,430 @@
+{
+  "id": "1567",
+  "scope": "micro",
+  "source": "With the foot of the bed behind you, exit the bedroom through the door on the left and walk to the top of the stairs.  Go through the open door at the top of the stairs and enter the bedroom.  Stop after entering this bedroom. ",
+  "final_Actor": "With the foot of the bed behind you, exit the bedroom through the door on the left and walk to the top of the stairs.\nAt the top of the stairs, go through the open door and enter the bedroom. Stop after entering this bedroom. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 1.0,
+    "ndtw": 0.9140339015951018,
+    "ne": 0.9482603669166565,
+    "oracle_sr": 1.0
+  },
+  "steps": 30,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2M15-candidate-20261206-r0/records/645f2f4acc50db96dab51bb1/result.json",
+  "original_record_sha256": "3acd8322b0b359e98cb529cfed94c2223a9fc33e8071f6b2951f0fa982ea16f2",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2M15-gpu67/v664-p2-C2M15-candidate-20261206-r0/navigation-batch003/runs/D-r2r-003/trace/episodes/645f2f4acc50db96dab51bb14d2c6c3a284faa110f929298c5ec2ce07d74b148/trace.jsonl",
+  "trace_sha256": "ae382bc0417879cf7ac143e3b85cdc8c4a6bb4b98c4fcb66ba88af195604a031",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a24961-9f1e-77f0-bdd1-f217a852058f",
+      "actual_system_sha256": "2913a073bdfbb17dc32cddaac932157d10d7f64974c5a0cf1908d029b740dd61",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a24962-0ad5-7c52-9da1-766d348a867d",
+      "actual_system_sha256": "0b3f5aedcaa2b6bbc1e02d20b57b1fbc3b738bbbd668d8257042882f47607d02",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "With the foot of the bed behind you, exit the bedroom through the door on the left and walk to the top of the stairs.",
+          "At the top of the stairs, go through the open door and enter the bedroom. Stop after entering this bedroom."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The initial orientation is defined with the foot of the bed behind the agent.",
+              "candidate_quotes": [
+                "With the foot of the bed behind you"
+              ]
+            },
+            "target": {
+              "text": "The top of the stairs, reached after exiting through the left-hand bedroom door.",
+              "candidate_quotes": [
+                "exit the bedroom through the door on the left and walk to the top of the stairs."
+              ]
+            },
+            "process": {
+              "text": "Maintain the stated initial frame, exit the bedroom through the door on the left, and walk to the top of the stairs.",
+              "candidate_quotes": [
+                "With the foot of the bed behind you, exit the bedroom through the door on the left and walk to the top of the stairs."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Reaching the top of the stairs completes this stage; no stop is added.",
+              "candidate_quotes": [
+                "walk to the top of the stairs."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The foot of the bed is initially behind the agent, and the bedroom exit is through the door on the left.",
+              "candidate_quotes": [
+                "With the foot of the bed behind you",
+                "through the door on the left"
+              ]
+            },
+            "source_quotes": [
+              "With the foot of the bed behind you, exit the bedroom through the door on the left and walk to the top of the stairs."
+            ],
+            "carryover": [
+              "The agent is at the top of the stairs, where the open door for the next transition is located."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly retains the top-of-stairs location established by the preceding stage.",
+              "candidate_quotes": [
+                "At the top of the stairs"
+              ]
+            },
+            "target": {
+              "text": "The bedroom entered through the open door at the top of the stairs, with a stop required after entry.",
+              "candidate_quotes": [
+                "go through the open door and enter the bedroom. Stop after entering this bedroom."
+              ]
+            },
+            "process": {
+              "text": "Go through the open door, enter the bedroom, and stop after entering it.",
+              "candidate_quotes": [
+                "go through the open door and enter the bedroom.",
+                "Stop after entering this bedroom."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The stage ends with the required stop after entering the bedroom.",
+              "candidate_quotes": [
+                "Stop after entering this bedroom."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Use the open door at the top of the stairs, and stop only after entering the bedroom.",
+              "candidate_quotes": [
+                "At the top of the stairs, go through the open door",
+                "after entering this bedroom"
+              ]
+            },
+            "source_quotes": [
+              "Go through the open door at the top of the stairs and enter the bedroom.",
+              "Stop after entering this bedroom."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage reaches the top of the stairs.",
+              "candidate_quote": "walk to the top of the stairs."
+            },
+            "next_entry": {
+              "text": "The next stage begins at that top-of-stairs position and proceeds through the open door.",
+              "candidate_quote": "At the top of the stairs, go through the open door"
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The top of the stairs establishes the location of the open door used for the next bedroom entry."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "Reaching the top of the stairs is an explicit completed destination that supports the distinct next objective of passing through the open door, entering the bedroom, and stopping after entry."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-013",
+        "R2R-GEN-025",
+        "R2R-GEN-022",
+        "R2R-GEN-032"
+      ],
+      "system_sha256": "2913a073bdfbb17dc32cddaac932157d10d7f64974c5a0cf1908d029b740dd61",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a24961-9f1e-77f0-bdd1-f217a852058f"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "With the foot of the bed behind you, exit the bedroom through the door on the left",
+            "requirement": "Preserve the initial bed-relative frame and exit the bedroom through the left-hand door.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "With the foot of the bed behind you, exit the bedroom through the door on the left"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "walk to the top of the stairs.",
+            "requirement": "Reach the top of the stairs after exiting the bedroom.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "walk to the top of the stairs."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Go through the open door at the top of the stairs and enter the bedroom.",
+            "requirement": "From the top of the stairs, cross the open doorway and enter the bedroom without asserting unsupported cross-visit identity.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "At the top of the stairs, go through the open door and enter the bedroom."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "Stop after entering this bedroom.",
+            "requirement": "Stop after completing entry into the referenced bedroom.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Stop after entering this bedroom."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction matches the candidate stages lexically; the newline and trailing whitespace are non-semantic."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The initial frame, left-door exit, stair-top destination, open-door crossing, bedroom entry, and final stop are all preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the source order and correctly binds the final stop to completion of the bedroom entry."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both stages have supported entry contexts, complete processes, identifiable targets, and source-backed endings."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Reaching the top of the stairs establishes the explicit context required for the open-door crossing in the next stage."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The cut follows the completed stair-top objective and exposes the distinct doorway-crossing, bedroom-entry, and stopping objective without breaking a dependency."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The complete candidate is source-faithful in both directions, continuous across its boundary, and adequately segmented."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly preserves the source-specified starting frame with the foot of the bed behind the navigator.",
+              "candidate_quotes": [
+                "With the foot of the bed behind you"
+              ]
+            },
+            "target": {
+              "text": "The top of the stairs, reached after exiting through the left-hand bedroom door.",
+              "candidate_quotes": [
+                "walk to the top of the stairs."
+              ]
+            },
+            "process": {
+              "text": "Exit the bedroom through the door on the left and walk to the top of the stairs while preserving the initial bed-relative frame.",
+              "candidate_quotes": [
+                "With the foot of the bed behind you, exit the bedroom through the door on the left and walk to the top of the stairs."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Reach the top of the stairs; the boundary introduces no physical stop.",
+              "candidate_quotes": [
+                "walk to the top of the stairs."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The foot of the bed is behind the navigator at the start, and the bedroom exit is through the door on the left.",
+              "candidate_quotes": [
+                "With the foot of the bed behind you",
+                "through the door on the left"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "With the foot of the bed behind you, exit the bedroom through the door on the left",
+              "walk to the top of the stairs."
+            ],
+            "carryover": [
+              "The navigator has reached the top of the stairs, which supplies the region needed to select the open door in the next stage."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly begins at the top of the stairs established by the preceding stage.",
+              "candidate_quotes": [
+                "At the top of the stairs"
+              ]
+            },
+            "target": {
+              "text": "The bedroom interior beyond the open door at the top of the stairs, followed by the required stop after entry.",
+              "candidate_quotes": [
+                "go through the open door and enter the bedroom",
+                "Stop after entering this bedroom."
+              ]
+            },
+            "process": {
+              "text": "Cross the open doorway at the top of the stairs, enter the bedroom, and then stop.",
+              "candidate_quotes": [
+                "At the top of the stairs, go through the open door and enter the bedroom. Stop after entering this bedroom."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Stop after completing entry into this bedroom.",
+              "candidate_quotes": [
+                "Stop after entering this bedroom."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Select the open door at the top of the stairs and perform the stop only after entering the referenced bedroom.",
+              "candidate_quotes": [
+                "At the top of the stairs, go through the open door",
+                "after entering this bedroom"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "Go through the open door at the top of the stairs and enter the bedroom.",
+              "Stop after entering this bedroom."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes arrival at the top of the stairs.",
+              "candidate_quote": "walk to the top of the stairs."
+            },
+            "next_entry": {
+              "text": "The second stage explicitly uses the attained stair-top region to begin the open-door crossing.",
+              "candidate_quote": "At the top of the stairs, go through the open door and enter the bedroom."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The top of the stairs is the completed destination of stage 0 and the location of the open door used in stage 1."
+              },
+              {
+                "kind": "temporal_state",
+                "text": "The bedroom exit and movement to the stair top are complete before the open-door crossing begins."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "Stage 0 actually reaches the top of the stairs, and stage 1 explicitly begins there with the next unperformed action. No unsupported heading, stop, return, or re-entry identity is asserted."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-013",
+        "R2R-REV-025",
+        "R2R-REV-022",
+        "R2R-REV-032",
+        "R2R-DIAG-15",
+        "R2R-DIAG-14",
+        "R2R-DIAG-19"
+      ],
+      "system_sha256": "0b3f5aedcaa2b6bbc1e02d20b57b1fbc3b738bbbd668d8257042882f47607d02",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a24962-0ad5-7c52-9da1-766d348a867d"
+    }
+  ]
+}

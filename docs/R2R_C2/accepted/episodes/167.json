@@ -1,0 +1,266 @@
+{
+  "id": "167",
+  "scope": "portal_event",
+  "source": "Go through the doorway, past the dining table, and through the doorway into the large lobby area, waiting here. ",
+  "final_Actor": "Go through the doorway, past the dining table, and through the doorway into the large lobby area, waiting here. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 1.0,
+    "ndtw": 0.9368459318909849,
+    "ne": 0.8478789329528809,
+    "oracle_sr": 1.0
+  },
+  "steps": 27,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2EB18-candidate-20261206-r0/records/33820bfaaf6f849493e6f807/result.json",
+  "original_record_sha256": "2c86395c66851256c2fbea76fec36f0abde023795e94aabaf24569db52eb04da",
+  "trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch193/runs/D-r2r-193/trace/episodes/33820bfaaf6f849493e6f807e31e89a686fdf569aeb0be1ca0d9c727c8b252d3/trace.jsonl",
+  "trace_sha256": "980b1ee453cff116aa52080592e5fb62fb95b67b9f02e3c0ff9a4da849468114",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a249b1-3584-7561-873a-b35c74fb63b1",
+      "actual_system_sha256": "956db111eea127467b491718c3dde2999766dc3f8aa3af152cc6dda9f29a0791",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a249b1-a24e-7003-9bd3-f76ad2f09a33",
+      "actual_system_sha256": "c0dc72eaa3bed8c7d072de4f4b9b178007f2a133e9f36771a69c05417714b4fa",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Go through the doorway, past the dining table, and through the doorway into the large lobby area, waiting here."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start; no additional pose or location is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The waiting position in the large lobby area reached through the second commanded doorway crossing.",
+              "candidate_quotes": [
+                "through the doorway into the large lobby area, waiting here."
+              ]
+            },
+            "process": {
+              "text": "Go through the first doorway, pass the dining table, and continue through the next commanded doorway into the large lobby area.",
+              "candidate_quotes": [
+                "Go through the doorway, past the dining table, and through the doorway into the large lobby area"
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Wait in the large lobby area after completing the ordered doorway crossings and dining-table pass.",
+              "candidate_quotes": [
+                "into the large lobby area, waiting here."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Preserve the ordered path through a doorway, past the dining table, and through the next commanded doorway into the lobby before waiting there.",
+              "candidate_quotes": [
+                "through the doorway, past the dining table, and through the doorway into the large lobby area, waiting here."
+              ]
+            },
+            "source_quotes": [
+              "Go through the doorway",
+              "past the dining table",
+              "through the doorway into the large lobby area, waiting here."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-035",
+        "R2R-GEN-022",
+        "R2R-GEN-013",
+        "R2R-GEN-017"
+      ],
+      "system_sha256": "956db111eea127467b491718c3dde2999766dc3f8aa3af152cc6dda9f29a0791",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a249b1-3584-7561-873a-b35c74fb63b1"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Go through the doorway, past the dining table",
+            "requirement": "Cross the first doorway and continue past the dining table in the stated order.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Go through the doorway, past the dining table"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "and through the doorway into the large lobby area",
+            "requirement": "Cross the subsequent doorway and enter the large lobby area.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "and through the doorway into the large lobby area"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "waiting here.",
+            "requirement": "Wait in the large lobby area after entering it.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "into the large lobby area, waiting here."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction lexically matches the sole candidate stage; the trailing whitespace has no semantic effect."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves both doorway crossings, the dining-table pass, lobby entry, and terminal wait."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The prescribed event order is retained, and “here” correctly binds the wait to the entered large lobby area."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The single stage has a supported episode entry, complete ordered process, identifiable lobby target, and explicit terminal wait."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "not_applicable",
+            "finding_indices": [],
+            "conclusion": "The candidate contains one stage, so there is no adjacent-stage handoff."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The doorway crossings, table pass, lobby entry, and wait form one coherent route ending; no material grouping defect is established."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Every candidate command is source-supported and every material source requirement survives without alteration or addition."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring any additional location or pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The large lobby area reached through the second doorway, where the final wait occurs.",
+              "candidate_quotes": [
+                "through the doorway into the large lobby area, waiting here."
+              ]
+            },
+            "process": {
+              "text": "Cross the first doorway, pass the dining table, cross the next doorway into the large lobby area, and wait there.",
+              "candidate_quotes": [
+                "Go through the doorway, past the dining table, and through the doorway into the large lobby area, waiting here."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Wait in the large lobby area after entering it.",
+              "candidate_quotes": [
+                "into the large lobby area, waiting here."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Preserve the stated order and bind “here” to the large lobby area just entered.",
+              "candidate_quotes": [
+                "past the dining table",
+                "into the large lobby area, waiting here."
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02",
+              "SRC-03"
+            ],
+            "source_quotes": [
+              "Go through the doorway, past the dining table",
+              "and through the doorway into the large lobby area",
+              "waiting here."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-035",
+        "R2R-REV-022",
+        "R2R-REV-013",
+        "R2R-REV-017",
+        "R2R-DIAG-28",
+        "R2R-DIAG-15"
+      ],
+      "system_sha256": "c0dc72eaa3bed8c7d072de4f4b9b178007f2a133e9f36771a69c05417714b4fa",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a249b1-a24e-7003-9bd3-f76ad2f09a33"
+    }
+  ]
+}

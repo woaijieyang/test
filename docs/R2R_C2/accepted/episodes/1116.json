@@ -1,0 +1,430 @@
+{
+  "id": "1116",
+  "scope": "portal_event",
+  "source": "Go straight through the wine room and pass through the open gated glass door. Turn sharply left and go through the open door on your left. Wait just outside the door on the rug. ",
+  "final_Actor": "Go straight through the wine room and pass through the open gated glass door.\nAfter passing through the open gated glass door, turn sharply left and go through the open door on your left. Wait just outside that door on the rug. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 1.0,
+    "ndtw": 0.939722923194784,
+    "ne": 1.7089176177978516,
+    "oracle_sr": 1.0
+  },
+  "steps": 54,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2CS6-candidate-20261206-r0/records/cf9fb9e53950b076d73b1d0a/result.json",
+  "original_record_sha256": "45315218600e8d5456f9a9ce91ed79e0dbd77fc8a095070302ae293ca0bf2036",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2CS6-gpu67/v664-p2-C2CS6-candidate-20261206-r0/navigation-batch003/runs/D-r2r-003/trace/episodes/cf9fb9e53950b076d73b1d0a4542f83b11f35b39fa5d755a2a8f3eb5f8bb86cb/trace.jsonl",
+  "trace_sha256": "8dfbe7b24dd4dc22fb04a1dd6685c37b2174f78b6d3dc463d79e82019c94011c",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a24a2b-e69a-71e1-b33f-cd35454aff9c",
+      "actual_system_sha256": "0be37b7c492162a6073583ee59a82f82720573fcc548e32050503f900f9874fc",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a24a2c-450f-71f2-abf1-13d8ceb4a7ad",
+      "actual_system_sha256": "60be8edf9b1537787553de993c7b25d2948895d2101922076eaebbe137f6a473",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Go straight through the wine room and pass through the open gated glass door.",
+          "After passing through the open gated glass door, turn sharply left and go through the open door on your left. Wait just outside that door on the rug."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The crossing through the open gated glass door beyond the wine room.",
+              "candidate_quotes": [
+                "pass through the open gated glass door."
+              ]
+            },
+            "process": {
+              "text": "Proceed straight through the wine room and cross the open gated glass door.",
+              "candidate_quotes": [
+                "Go straight through the wine room and pass through the open gated glass door."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The open gated glass door has been crossed; the stage boundary adds no physical stop.",
+              "candidate_quotes": [
+                "pass through the open gated glass door."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Travel straight through the wine room and through the open gated glass door.",
+              "candidate_quotes": [
+                "straight through the wine room",
+                "through the open gated glass door"
+              ]
+            },
+            "source_quotes": [
+              "Go straight through the wine room and pass through the open gated glass door."
+            ],
+            "carryover": [
+              "The crossing through the open gated glass door establishes the context for the sharp left turn."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "explicit_context",
+              "text": "Continue after crossing the open gated glass door.",
+              "candidate_quotes": [
+                "After passing through the open gated glass door"
+              ]
+            },
+            "target": {
+              "text": "The rug just outside the left-hand open door, after crossing that door.",
+              "candidate_quotes": [
+                "Wait just outside that door on the rug."
+              ]
+            },
+            "process": {
+              "text": "Turn sharply left, cross the open door on the left, and wait on the rug just outside it.",
+              "candidate_quotes": [
+                "turn sharply left and go through the open door on your left.",
+                "Wait just outside that door on the rug."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Wait on the rug just outside the crossed door.",
+              "candidate_quotes": [
+                "Wait just outside that door on the rug."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Turn sharply left; select and cross the open door on the left; remain just outside that door on the rug.",
+              "candidate_quotes": [
+                "turn sharply left",
+                "the open door on your left",
+                "just outside that door on the rug"
+              ]
+            },
+            "source_quotes": [
+              "Turn sharply left and go through the open door on your left.",
+              "Wait just outside the door on the rug."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The open gated glass door is crossed.",
+              "candidate_quote": "pass through the open gated glass door."
+            },
+            "next_entry": {
+              "text": "The sharp left turn begins after that crossing.",
+              "candidate_quote": "After passing through the open gated glass door, turn sharply left"
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The gated glass door crossing is complete before the sharp left turn and second doorway crossing."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "Crossing the open gated glass door completes the first transition and establishes the supported context for the sharp left turn toward the next open door."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-013",
+        "R2R-GEN-022",
+        "R2R-GEN-008",
+        "R2R-GEN-027"
+      ],
+      "system_sha256": "0be37b7c492162a6073583ee59a82f82720573fcc548e32050503f900f9874fc",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a24a2b-e69a-71e1-b33f-cd35454aff9c"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Go straight through the wine room",
+            "requirement": "Proceed straight through the wine room.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Go straight through the wine room"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "pass through the open gated glass door.",
+            "requirement": "Pass through the open gated glass door.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "pass through the open gated glass door."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Turn sharply left and go through the open door on your left.",
+            "requirement": "After the gated glass doorway crossing, turn sharply left and pass through the open door on the left.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "After passing through the open gated glass door, turn sharply left and go through the open door on your left."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "Wait just outside the door on the rug.",
+            "requirement": "After passing through that door, wait just outside it on the rug.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Wait just outside that door on the rug."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction lexically matches the two candidate stages, with only the expected newline separator."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All route actions, doorway identities, directional constraints, and the final waiting placement are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The gated-door crossing precedes the sharp left turn, second doorway crossing, and rug-side wait in the required order."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both stages have supported entries, processes, targets, and endings; the final wait remains terminal."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The first stage completes the gated glass doorway crossing, and the second explicitly uses that completed event as context for the sharp left turn."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The boundary follows an explicit doorway crossing and leaves a distinct turn, second-door traversal, and waiting objective without breaking a dependency."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the complete source route without unsupported navigation requirements or strengthened completion claims."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring any additional pose or location.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The crossing through the open gated glass door after proceeding straight through the wine room.",
+              "candidate_quotes": [
+                "Go straight through the wine room and pass through the open gated glass door."
+              ]
+            },
+            "process": {
+              "text": "Proceed straight through the wine room and pass through the open gated glass door.",
+              "candidate_quotes": [
+                "Go straight through the wine room",
+                "pass through the open gated glass door."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the crossing through the open gated glass door; no physical stop is added at the boundary.",
+              "candidate_quotes": [
+                "pass through the open gated glass door."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Maintain the source-specified straight traversal through the wine room and use the open gated glass door as the required passage.",
+              "candidate_quotes": [
+                "Go straight through the wine room",
+                "open gated glass door"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Go straight through the wine room",
+              "pass through the open gated glass door."
+            ],
+            "carryover": [
+              "The open gated glass doorway has been crossed, establishing the context for the sharp left turn."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly begins after the completed crossing through the open gated glass door.",
+              "candidate_quotes": [
+                "After passing through the open gated glass door"
+              ]
+            },
+            "target": {
+              "text": "The waiting position on the rug just outside the open door on the left.",
+              "candidate_quotes": [
+                "go through the open door on your left",
+                "Wait just outside that door on the rug."
+              ]
+            },
+            "process": {
+              "text": "After the gated glass doorway crossing, turn sharply left, pass through the open door on the left, and wait just outside that door on the rug.",
+              "candidate_quotes": [
+                "After passing through the open gated glass door, turn sharply left and go through the open door on your left.",
+                "Wait just outside that door on the rug."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Wait on the rug just outside the door after passing through it.",
+              "candidate_quotes": [
+                "Wait just outside that door on the rug."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Preserve the sharp left turn, select the open door on the left, and bind the final outside-the-door rug placement to that same door.",
+              "candidate_quotes": [
+                "turn sharply left",
+                "open door on your left",
+                "just outside that door on the rug"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "Turn sharply left and go through the open door on your left.",
+              "Wait just outside the door on the rug."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes passage through the open gated glass door.",
+              "candidate_quote": "pass through the open gated glass door."
+            },
+            "next_entry": {
+              "text": "The second stage explicitly takes that completed doorway crossing as the context for the sharp left turn.",
+              "candidate_quote": "After passing through the open gated glass door, turn sharply left"
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The gated glass doorway crossing is complete before the sharp left turn."
+              },
+              {
+                "kind": "entity_or_region",
+                "text": "The open gated glass doorway identifies the transition immediately preceding the turn."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The source completes the gated glass doorway crossing before commanding the sharp left turn. The candidate preserves that event boundary and begins the next stage with the first remaining action."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-013",
+        "R2R-REV-022",
+        "R2R-REV-008",
+        "R2R-REV-027",
+        "R2R-DIAG-15",
+        "R2R-DIAG-12",
+        "R2R-DIAG-04"
+      ],
+      "system_sha256": "60be8edf9b1537787553de993c7b25d2948895d2101922076eaebbe137f6a473",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a24a2c-450f-71f2-abf1-13d8ceb4a7ad"
+    }
+  ]
+}

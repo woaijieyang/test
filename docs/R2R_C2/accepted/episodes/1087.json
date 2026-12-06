@@ -1,0 +1,424 @@
+{
+  "id": "1087",
+  "scope": "portal_event",
+  "source": "Face the indoor grill and turn right. Walk straight through the door way.  Walk passed the microwave on the left. Walk through the doorway and stop beside the door. ",
+  "final_Actor": "Face the indoor grill and turn right. Walk straight through the doorway.\nWalk past the microwave on the left. Walk through the doorway and stop beside the door. ",
+  "metrics": {
+    "sr": 0.0,
+    "spl": 0.0,
+    "ndtw": 0.6180139984668469,
+    "ne": 3.4097676277160645,
+    "oracle_sr": 1.0
+  },
+  "steps": 43,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2EB18-candidate-20261206-r0/records/047d57d370b09ff9bebab9af/result.json",
+  "original_record_sha256": "8dbaa88ab4e0ad7b3653e5a9cf835231dfb548dc32ba60ff8435f4d0f6922afa",
+  "trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch001/runs/D-r2r-001/trace/episodes/047d57d370b09ff9bebab9af42c869e32af53a8a4fcec38a03a893ac916441ec/trace.jsonl",
+  "trace_sha256": "6e3193feae4245a81a2b2ac5af87085ac1f264acd3a614e24b1cdcfa6b95de9c",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a249b0-b62e-75f2-8df6-8393a33b6625",
+      "actual_system_sha256": "d97782db79d8021475bb274b0bb398e8cd11f06e96233899ba87fe62823f21d4",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a249b1-21d5-7e21-8d54-b254f783fd84",
+      "actual_system_sha256": "e1b535d7cc5f2f4af85e3db8d4fe634262e3b1609eb2245e44fc9acb73e44492",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Face the indoor grill and turn right. Walk straight through the doorway.",
+          "Walk past the microwave on the left. Walk through the doorway and stop beside the door."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start and use the indoor grill to establish the instructed orientation.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The doorway crossed after facing the indoor grill and turning right.",
+              "candidate_quotes": [
+                "Walk straight through the doorway."
+              ]
+            },
+            "process": {
+              "text": "Face the indoor grill, turn right, and walk straight through the doorway.",
+              "candidate_quotes": [
+                "Face the indoor grill and turn right.",
+                "Walk straight through the doorway."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The commanded doorway crossing is completed without adding a physical stop.",
+              "candidate_quotes": [
+                "Walk straight through the doorway."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Face the indoor grill before turning right, then walk straight through the doorway.",
+              "candidate_quotes": [
+                "Face the indoor grill and turn right.",
+                "Walk straight through the doorway."
+              ]
+            },
+            "source_quotes": [
+              "Face the indoor grill and turn right.",
+              "Walk straight through the door way."
+            ],
+            "carryover": [
+              "The commanded doorway crossing establishes the pose from which the microwave pass begins."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the preceding doorway crossing; the microwave pass is the first unperformed action.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The position beside the door after crossing the next commanded doorway.",
+              "candidate_quotes": [
+                "Walk through the doorway and stop beside the door."
+              ]
+            },
+            "process": {
+              "text": "Pass the microwave on the left, cross the doorway, and stop beside the door.",
+              "candidate_quotes": [
+                "Walk past the microwave on the left.",
+                "Walk through the doorway and stop beside the door."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The source-required terminal stop beside the door after the doorway crossing.",
+              "candidate_quotes": [
+                "stop beside the door."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Pass the microwave with it on the left and stop beside the door after crossing the doorway.",
+              "candidate_quotes": [
+                "microwave on the left",
+                "through the doorway",
+                "beside the door"
+              ]
+            },
+            "source_quotes": [
+              "Walk passed the microwave on the left.",
+              "Walk through the doorway and stop beside the door."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "Complete the first commanded doorway crossing.",
+              "candidate_quote": "Walk straight through the doorway."
+            },
+            "next_entry": {
+              "text": "Begin the next route segment by passing the microwave on the left.",
+              "candidate_quote": "Walk past the microwave on the left."
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The first commanded crossing precedes the microwave pass and the later commanded crossing; no portal identity is assumed."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first stage ends with an explicitly commanded doorway crossing. The next stage begins with the first remaining action, passing the microwave on the left, before the later doorway crossing and terminal stop."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-027",
+        "R2R-GEN-009",
+        "R2R-GEN-011",
+        "R2R-GEN-034"
+      ],
+      "system_sha256": "d97782db79d8021475bb274b0bb398e8cd11f06e96233899ba87fe62823f21d4",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a249b0-b62e-75f2-8df6-8393a33b6625"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Face the indoor grill and turn right.",
+            "requirement": "Face the indoor grill, then execute the right turn in that orientation frame.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Face the indoor grill and turn right."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Walk straight through the door way.",
+            "requirement": "Walk straight and complete the first doorway crossing.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Walk straight through the doorway."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Walk passed the microwave on the left.",
+            "requirement": "Pass the microwave while preserving its left-side relation.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Walk past the microwave on the left."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "Walk through the doorway and stop beside the door.",
+            "requirement": "Complete the second doorway crossing and stop beside that door.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Walk through the doorway and stop beside the door."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction lexically matches the two candidate stages; newline and trailing whitespace differences are nonsemantic."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All commanded actions, doorway crossings, the microwave-side relation, and the final stop placement are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the action order, the microwave's left-side relation, and the final stop beside the second door."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both stages have supported entries, processes, targets, and completion events."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The first stage completes the initial doorway crossing, establishing a supported pose for the microwave pass in the next stage."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The boundary follows a completed doorway transition and leaves a coherent subsequent objective ending in the required stop."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Source-to-plan coverage and plan-to-source support are complete, with continuous execution and no unsupported navigation requirement."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start; no additional location or heading is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The region beyond the first doorway, reached after facing the grill and turning right.",
+              "candidate_quotes": [
+                "Walk straight through the doorway."
+              ]
+            },
+            "process": {
+              "text": "Face the indoor grill, turn right, and walk straight through the doorway.",
+              "candidate_quotes": [
+                "Face the indoor grill and turn right.",
+                "Walk straight through the doorway."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the first doorway crossing; no physical stop is added at the stage boundary.",
+              "candidate_quotes": [
+                "Walk straight through the doorway."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Preserve the indoor-grill orientation reference and straight movement through the doorway.",
+              "candidate_quotes": [
+                "Face the indoor grill",
+                "Walk straight through the doorway."
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Face the indoor grill and turn right.",
+              "Walk straight through the door way."
+            ],
+            "carryover": [
+              "The first doorway has been crossed, establishing the current pose for the following microwave pass."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the pose established by crossing the first doorway; the microwave pass is the first unperformed action.",
+              "candidate_quotes": [
+                "Walk past the microwave on the left."
+              ]
+            },
+            "target": {
+              "text": "The position beside the door after crossing the next doorway.",
+              "candidate_quotes": [
+                "Walk through the doorway and stop beside the door."
+              ]
+            },
+            "process": {
+              "text": "Pass the microwave on the left, cross the next doorway, and stop beside its door.",
+              "candidate_quotes": [
+                "Walk past the microwave on the left.",
+                "Walk through the doorway and stop beside the door."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Stop beside the door after completing the second doorway crossing.",
+              "candidate_quotes": [
+                "Walk through the doorway and stop beside the door."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Keep the microwave on the left during the pass and preserve the final beside-the-door placement.",
+              "candidate_quotes": [
+                "microwave on the left",
+                "stop beside the door"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "Walk passed the microwave on the left.",
+              "Walk through the doorway and stop beside the door."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes the initial doorway crossing.",
+              "candidate_quote": "Walk straight through the doorway."
+            },
+            "next_entry": {
+              "text": "From the resulting pose, the next unperformed action is to pass the microwave on the left.",
+              "candidate_quote": "Walk past the microwave on the left."
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The completed first doorway crossing establishes the current pose for the subsequent microwave pass."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The left stage actually crosses the first doorway, and the right stage then continues with the microwave pass without assuming an unperformed transition."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-027",
+        "R2R-REV-009",
+        "R2R-REV-011",
+        "R2R-REV-034",
+        "R2R-DIAG-12",
+        "R2R-DIAG-07",
+        "R2R-DIAG-04"
+      ],
+      "system_sha256": "e1b535d7cc5f2f4af85e3db8d4fe634262e3b1609eb2245e44fc9acb73e44492",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a249b1-21d5-7e21-8d54-b254f783fd84"
+    }
+  ]
+}

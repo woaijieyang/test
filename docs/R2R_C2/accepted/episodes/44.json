@@ -1,0 +1,554 @@
+{
+  "id": "44",
+  "scope": "portal_event",
+  "source": "Walk down the hallway through the arched doorway. Walk into the kitchen area. Walk through the doorway into teh dining room area passing by the stove. Walk into the living room are towards the fireplace stopping near the couches. ",
+  "final_Actor": "Walk down the hallway through the arched doorway, and walk into the kitchen area.\nWalk through the doorway into the dining room area, passing by the stove.\nWalk into the living room area towards the fireplace, stopping near the couches. ",
+  "metrics": {
+    "sr": 0.0,
+    "spl": 0.0,
+    "ndtw": 0.056125011432452514,
+    "ne": 16.65044593811035,
+    "oracle_sr": 0.0
+  },
+  "steps": 121,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2EB18-candidate-20261206-r0/records/5f50d45eaf68aa077a1c4512/result.json",
+  "original_record_sha256": "5f21c4bb5df90b7fa3a99ef9f0fb5d80c0c435ae54930b74a77a904a3a8c440c",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EB18-gpu67/v664-p2-C2EB18-candidate-20261206-r0/navigation-batch001/runs/D-r2r-001/trace/episodes/5f50d45eaf68aa077a1c4512ae2876cb45903b8338bea37836f99c71640aab16/trace.jsonl",
+  "trace_sha256": "812ad3fdaa3b1a0fbe58bafdf817b2d70fd802cba2b57486ea0a42e3a1861050",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a249b1-4861-7ed3-904b-be4ca630ce83",
+      "actual_system_sha256": "420436d2523d474c90dc294f8f90006f15f25140803350ddbe56ecd7ee8e9fcb",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a249b2-036b-7593-9423-40807c356bb8",
+      "actual_system_sha256": "988b4bc5e93270c6817f63795981e8c59a553e9fea26ef26b2299c80fa7d1887",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Walk down the hallway through the arched doorway, and walk into the kitchen area.",
+          "Walk through the doorway into the dining room area, passing by the stove.",
+          "Walk into the living room area towards the fireplace, stopping near the couches."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "Entry into the kitchen area after walking down the hallway and crossing the arched doorway.",
+              "candidate_quotes": [
+                "walk into the kitchen area."
+              ]
+            },
+            "process": {
+              "text": "Walk down the hallway, cross the arched doorway, and enter the kitchen area.",
+              "candidate_quotes": [
+                "Walk down the hallway through the arched doorway, and walk into the kitchen area."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The stage ends upon entering the kitchen area; no physical stop is added.",
+              "candidate_quotes": [
+                "walk into the kitchen area."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The hallway route passes through the arched doorway before entering the kitchen area.",
+              "candidate_quotes": [
+                "through the arched doorway"
+              ]
+            },
+            "source_quotes": [
+              "Walk down the hallway through the arched doorway.",
+              "Walk into the kitchen area."
+            ],
+            "carryover": [
+              "The kitchen-area entry establishes the pose from which the dining-room doorway is crossed."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the preceding kitchen-area entry.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "Entry into the dining room area through the doorway.",
+              "candidate_quotes": [
+                "Walk through the doorway into the dining room area"
+              ]
+            },
+            "process": {
+              "text": "Cross the doorway into the dining room area while passing by the stove.",
+              "candidate_quotes": [
+                "Walk through the doorway into the dining room area, passing by the stove."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The stage ends upon entering the dining room area; no physical stop is added.",
+              "candidate_quotes": [
+                "Walk through the doorway into the dining room area"
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Pass by the stove during the doorway traversal into the dining room area.",
+              "candidate_quotes": [
+                "passing by the stove"
+              ]
+            },
+            "source_quotes": [
+              "Walk through the doorway into teh dining room area passing by the stove."
+            ],
+            "carryover": [
+              "The dining-room entry establishes the pose for continuing into the living room."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the preceding dining-room entry.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The stopping position near the couches in the living room area.",
+              "candidate_quotes": [
+                "stopping near the couches."
+              ]
+            },
+            "process": {
+              "text": "Enter the living room area, move towards the fireplace, and stop near the couches.",
+              "candidate_quotes": [
+                "Walk into the living room area towards the fireplace, stopping near the couches."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The stage ends at the required stopping position near the couches.",
+              "candidate_quotes": [
+                "stopping near the couches."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Move towards the fireplace and stop near the couches.",
+              "candidate_quotes": [
+                "towards the fireplace",
+                "near the couches"
+              ]
+            },
+            "source_quotes": [
+              "Walk into the living room are towards the fireplace stopping near the couches."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The kitchen area has been entered.",
+              "candidate_quote": "walk into the kitchen area."
+            },
+            "next_entry": {
+              "text": "The next unperformed action is crossing the doorway into the dining room area.",
+              "candidate_quote": "Walk through the doorway into the dining room area"
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The completed kitchen-area entry supplies the current pose for the dining-room doorway crossing."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first stage explicitly completes kitchen-area entry, and the second begins with the next commanded doorway crossing into the dining room."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The dining room area has been entered through the doorway while passing the stove.",
+              "candidate_quote": "Walk through the doorway into the dining room area"
+            },
+            "next_entry": {
+              "text": "The next unperformed action is entering the living room area.",
+              "candidate_quote": "Walk into the living room area towards the fireplace"
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The completed dining-room entry supplies the current pose for continuing into the living room."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The dining-room transition is complete before the distinct living-room entry and final placement near the couches begin."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-009",
+        "R2R-GEN-035",
+        "R2R-GEN-022",
+        "R2R-GEN-017"
+      ],
+      "system_sha256": "420436d2523d474c90dc294f8f90006f15f25140803350ddbe56ecd7ee8e9fcb",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a249b1-4861-7ed3-904b-be4ca630ce83"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Walk down the hallway through the arched doorway.",
+            "requirement": "Traverse the hallway and pass through the arched doorway.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Walk down the hallway through the arched doorway"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Walk into the kitchen area.",
+            "requirement": "Enter the kitchen area after passing through the arched doorway.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "walk into the kitchen area."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Walk through the doorway into teh dining room area passing by the stove.",
+            "requirement": "Pass through the doorway into the dining room area while passing by the stove.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Walk through the doorway into the dining room area, passing by the stove."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "Walk into the living room are towards the fireplace stopping near the couches.",
+            "requirement": "Enter the living room toward the fireplace and stop near the couches.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "Walk into the living room area towards the fireplace, stopping near the couches."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction matches the three candidate stages; newline and trailing-whitespace differences are nonsemantic."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All required traversals, entries, landmark relations, and the final stopping position are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the source order and keeps the stove pass-by, fireplace-directed movement, and couch-side stop attached to their proper events."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Each stage has a supported entry, process, target, and ending; the final stage retains the explicit stop near the couches."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Kitchen entry supports the dining-room transition, and dining-room traversal past the stove supports the subsequent living-room entry."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The boundaries follow completed room-entry or traversal events and expose distinct subsequent room objectives without fragmenting coupled maneuvers."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The complete candidate follows the hallway, kitchen, dining-room, and living-room route in order and adds no unsupported navigation requirement."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start; no additional location or heading is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The kitchen area reached after traversing the hallway and arched doorway.",
+              "candidate_quotes": [
+                "walk into the kitchen area."
+              ]
+            },
+            "process": {
+              "text": "Traverse the hallway through the arched doorway and enter the kitchen area.",
+              "candidate_quotes": [
+                "Walk down the hallway through the arched doorway, and walk into the kitchen area."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete entry into the kitchen area; the stage boundary adds no stop.",
+              "candidate_quotes": [
+                "walk into the kitchen area."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The hallway traversal must pass through the arched doorway before kitchen entry.",
+              "candidate_quotes": [
+                "through the arched doorway"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Walk down the hallway through the arched doorway.",
+              "Walk into the kitchen area."
+            ],
+            "carryover": [
+              "The kitchen area has been entered, providing the region from which the next doorway transition continues."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the kitchen area established by the preceding stage; no additional critical anchor is required.",
+              "candidate_quotes": [
+                "Walk through the doorway into the dining room area"
+              ]
+            },
+            "target": {
+              "text": "The dining room area reached through the doorway while passing the stove.",
+              "candidate_quotes": [
+                "the dining room area",
+                "passing by the stove"
+              ]
+            },
+            "process": {
+              "text": "Pass through the doorway into the dining room area and pass by the stove.",
+              "candidate_quotes": [
+                "Walk through the doorway into the dining room area, passing by the stove."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the doorway transition into the dining room area while passing the stove; no stop is added.",
+              "candidate_quotes": [
+                "Walk through the doorway into the dining room area, passing by the stove."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Preserve the stove as a pass-by landmark on the dining-room entry route.",
+              "candidate_quotes": [
+                "passing by the stove"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03"
+            ],
+            "source_quotes": [
+              "Walk through the doorway into teh dining room area passing by the stove."
+            ],
+            "carryover": [
+              "The dining room has been entered and the stove has been passed before continuing toward the living room."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed dining-room traversal established by the preceding stage.",
+              "candidate_quotes": [
+                "Walk into the living room area"
+              ]
+            },
+            "target": {
+              "text": "The final position near the couches in the living room, approached toward the fireplace.",
+              "candidate_quotes": [
+                "towards the fireplace",
+                "stopping near the couches"
+              ]
+            },
+            "process": {
+              "text": "Enter the living room toward the fireplace and stop near the couches.",
+              "candidate_quotes": [
+                "Walk into the living room area towards the fireplace, stopping near the couches."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Stop near the couches as explicitly required by the source.",
+              "candidate_quotes": [
+                "stopping near the couches."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "The movement is directed toward the fireplace, while the required terminal placement is near the couches.",
+              "candidate_quotes": [
+                "towards the fireplace",
+                "near the couches"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "Walk into the living room are towards the fireplace stopping near the couches."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes entry into the kitchen area.",
+              "candidate_quote": "walk into the kitchen area."
+            },
+            "next_entry": {
+              "text": "The next stage begins with the source-required doorway crossing into the dining room.",
+              "candidate_quote": "Walk through the doorway into the dining room area"
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The kitchen area established by the first stage provides the current region for the next doorway transition."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The kitchen entry is an explicit completed transition, and the dining-room doorway crossing is the next unperformed source action."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The second stage completes entry into the dining room while passing the stove.",
+              "candidate_quote": "Walk through the doorway into the dining room area, passing by the stove."
+            },
+            "next_entry": {
+              "text": "The next stage begins with entry into the living room area.",
+              "candidate_quote": "Walk into the living room area towards the fireplace"
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The completed dining-room traversal supplies the current region for the subsequent living-room entry."
+              },
+              {
+                "kind": "temporal_state",
+                "text": "The stove pass-by occurs before the living-room movement."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04"
+            ],
+            "handoff_rationale": "The dining-room transition and stove pass-by are complete before the distinct living-room objective begins, preserving the source event order."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-009",
+        "R2R-REV-035",
+        "R2R-REV-022",
+        "R2R-REV-017",
+        "R2R-DIAG-03",
+        "R2R-DIAG-07"
+      ],
+      "system_sha256": "988b4bc5e93270c6817f63795981e8c59a553e9fea26ef26b2299c80fa7d1887",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a249b2-036b-7593-9423-40807c356bb8"
+    }
+  ]
+}

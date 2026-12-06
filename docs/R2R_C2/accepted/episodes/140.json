@@ -1,0 +1,410 @@
+{
+  "id": "140",
+  "scope": "portal_event",
+  "source": "Walk through the doorway to the right of the dining room table then go through the doorway by the flower pot.  Take the doorway directly left of the staircase and wait there. ",
+  "final_Actor": "Walk through the doorway to the right of the dining room table, then go through the doorway by the flower pot.\nTake the doorway directly left of the staircase and wait there. ",
+  "metrics": {
+    "sr": 0.0,
+    "spl": 0.0,
+    "ndtw": 0.027088198568394166,
+    "ne": 22.95465850830078,
+    "oracle_sr": 0.0
+  },
+  "steps": 127,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2EB18-candidate-20261206-r0/records/f59fc148a5677a9405496085/result.json",
+  "original_record_sha256": "85da0cc6803c9b15d3dafd162d42dd58609d0b8e4a86036ee50c2444594f3c2f",
+  "trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch190/runs/D-r2r-190/trace/episodes/f59fc148a5677a940549608525bb1657c872130e8e24328769290c6e78d1d4dc/trace.jsonl",
+  "trace_sha256": "54face91ea4ce983ea4db769a4e2de3869449bc08efc1aa7e3aea817e67254de",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a249b1-43f2-72d1-ba91-f63574e5bd4c",
+      "actual_system_sha256": "f7bbebba45dfb7ad44cc81977149b8ac198dd16c1ef395af3efae28f0866ee74",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a249b1-e5e7-74e2-b0a9-831571aef617",
+      "actual_system_sha256": "249c4670410756626c245353e6b4f64c631a99310750d724fa652108ed2c1344",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Walk through the doorway to the right of the dining room table, then go through the doorway by the flower pot.",
+          "Take the doorway directly left of the staircase and wait there."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The doorway by the flower pot, crossed after the doorway to the right of the dining room table.",
+              "candidate_quotes": [
+                "then go through the doorway by the flower pot."
+              ]
+            },
+            "process": {
+              "text": "Cross the doorway to the right of the dining room table, then cross the doorway by the flower pot.",
+              "candidate_quotes": [
+                "Walk through the doorway to the right of the dining room table",
+                "then go through the doorway by the flower pot."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The source-commanded crossing through the doorway by the flower pot.",
+              "candidate_quotes": [
+                "go through the doorway by the flower pot."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The first doorway is to the right of the dining room table; the flower-pot doorway is crossed afterward.",
+              "candidate_quotes": [
+                "doorway to the right of the dining room table",
+                "then go through the doorway by the flower pot"
+              ]
+            },
+            "source_quotes": [
+              "Walk through the doorway to the right of the dining room table",
+              "then go through the doorway by the flower pot."
+            ],
+            "carryover": [
+              "Both ordered doorway crossings are complete; the doorway directly left of the staircase remains to be taken."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the pose established after crossing the doorway by the flower pot.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The doorway directly left of the staircase, where the agent must wait.",
+              "candidate_quotes": [
+                "doorway directly left of the staircase and wait there."
+              ]
+            },
+            "process": {
+              "text": "Take the doorway directly left of the staircase and wait at that doorway location.",
+              "candidate_quotes": [
+                "Take the doorway directly left of the staircase and wait there."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The required waiting state at the doorway directly left of the staircase.",
+              "candidate_quotes": [
+                "wait there."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Select the doorway by its position directly left of the staircase, and wait at the location denoted by there.",
+              "candidate_quotes": [
+                "directly left of the staircase",
+                "wait there"
+              ]
+            },
+            "source_quotes": [
+              "Take the doorway directly left of the staircase and wait there."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The doorway by the flower pot has been crossed.",
+              "candidate_quote": "then go through the doorway by the flower pot."
+            },
+            "next_entry": {
+              "text": "The next unperformed action is to take the doorway directly left of the staircase.",
+              "candidate_quote": "Take the doorway directly left of the staircase and wait there."
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The two ordered doorway crossings precede selection of the doorway directly left of the staircase."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "Crossing the doorway by the flower pot completes the preceding ordered transition and supports continuation to the distinct staircase-relative doorway and its required wait."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-022",
+        "R2R-GEN-030",
+        "R2R-GEN-017",
+        "R2R-GEN-011"
+      ],
+      "system_sha256": "f7bbebba45dfb7ad44cc81977149b8ac198dd16c1ef395af3efae28f0866ee74",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a249b1-43f2-72d1-ba91-f63574e5bd4c"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Walk through the doorway to the right of the dining room table",
+            "requirement": "Cross the doorway located to the right of the dining room table.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Walk through the doorway to the right of the dining room table"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "then go through the doorway by the flower pot.",
+            "requirement": "After the first doorway crossing, cross the doorway identified by the flower pot.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "then go through the doorway by the flower pot."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Take the doorway directly left of the staircase and wait there.",
+            "requirement": "Take the doorway directly left of the staircase and wait at that location.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Take the doorway directly left of the staircase and wait there."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction and candidate contain the same lexical route content; the newline is only the intended stage separator."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both ordered doorway crossings, the staircase-relative doorway selection, and the final wait are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the source order and keeps each doorway-identifying relation attached to its corresponding crossing or selection."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both stages have supported entries, processes, targets, and endings; the final wait remains terminal."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Crossing the flower-pot doorway establishes a continuous current pose from which the staircase-relative doorway is the next unperformed objective."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The boundary follows a completed doorway crossing and exposes the distinct final doorway-and-wait objective without fragmenting a coupled maneuver."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Every candidate command is source-supported, and every material source requirement survives in executable order."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start; no additional location or heading is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The doorway by the flower pot, reached after first crossing the doorway to the right of the dining room table.",
+              "candidate_quotes": [
+                "the doorway to the right of the dining room table",
+                "the doorway by the flower pot"
+              ]
+            },
+            "process": {
+              "text": "Cross the dining-table-relative doorway and then cross the doorway identified by the flower pot.",
+              "candidate_quotes": [
+                "Walk through the doorway to the right of the dining room table, then go through the doorway by the flower pot."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the crossing through the doorway by the flower pot; the boundary adds no stop.",
+              "candidate_quotes": [
+                "go through the doorway by the flower pot."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Preserve the first doorway's position to the right of the dining room table, the second doorway's flower-pot identity, and their stated order.",
+              "candidate_quotes": [
+                "to the right of the dining room table",
+                "then",
+                "by the flower pot"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Walk through the doorway to the right of the dining room table",
+              "then go through the doorway by the flower pot."
+            ],
+            "carryover": [
+              "The doorway by the flower pot has been crossed; the staircase-relative doorway remains the next objective."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the pose established by crossing the flower-pot doorway; no additional critical anchor is required.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The doorway directly left of the staircase, with the required waiting position there.",
+              "candidate_quotes": [
+                "the doorway directly left of the staircase",
+                "wait there"
+              ]
+            },
+            "process": {
+              "text": "Take the doorway directly left of the staircase and wait there.",
+              "candidate_quotes": [
+                "Take the doorway directly left of the staircase and wait there."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Wait at the doorway directly left of the staircase.",
+              "candidate_quotes": [
+                "wait there."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Select the doorway using its direct left-of-staircase relation and bind “there” to that selected doorway.",
+              "candidate_quotes": [
+                "directly left of the staircase",
+                "there"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03"
+            ],
+            "source_quotes": [
+              "Take the doorway directly left of the staircase and wait there."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The doorway by the flower pot has been crossed.",
+              "candidate_quote": "go through the doorway by the flower pot."
+            },
+            "next_entry": {
+              "text": "From the resulting current pose, the next unperformed action is to take the doorway directly left of the staircase.",
+              "candidate_quote": "Take the doorway directly left of the staircase and wait there."
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The two preceding doorway crossings are complete before the staircase-relative doorway is taken."
+              },
+              {
+                "kind": "inherited_context",
+                "text": "The navigator continues from the ordinary current pose established after crossing the flower-pot doorway."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The preceding stage explicitly completes the flower-pot doorway crossing, and the next stage begins with the following source-ordered doorway objective; no unsupported endpoint, heading, or stop is inserted."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-022",
+        "R2R-REV-030",
+        "R2R-REV-017",
+        "R2R-REV-011",
+        "R2R-DIAG-12",
+        "R2R-DIAG-13"
+      ],
+      "system_sha256": "249c4670410756626c245353e6b4f64c631a99310750d724fa652108ed2c1344",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a249b1-e5e7-74e2-b0a9-831571aef617"
+    }
+  ]
+}

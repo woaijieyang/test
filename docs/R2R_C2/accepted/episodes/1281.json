@@ -1,0 +1,424 @@
+{
+  "id": "1281",
+  "scope": "micro",
+  "source": "Go out of the bedroom towards some stairs.  Pass the stairs and go into a bedroom with some posters of girls on the wall and wait at the doorway to the bathroom. ",
+  "final_Actor": "Go out of the bedroom towards some stairs.\nPass the stairs and go into a bedroom with some posters of girls on the wall and wait at the doorway to the bathroom. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 0.9203002665936202,
+    "ndtw": 0.9158228747679152,
+    "ne": 0.2269575148820877,
+    "oracle_sr": 1.0
+  },
+  "steps": 74,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2M15-candidate-20261206-r0/records/3b67bdfa68248145754fcced/result.json",
+  "original_record_sha256": "b15ae7b142abe968b577a5b9aacc499fd9a8ca389144a346af58e9c5f790baf3",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2M15-gpu67/v664-p2-C2M15-candidate-20261206-r0/navigation-batch001/runs/D-r2r-001/trace/episodes/3b67bdfa68248145754fcced32ff63c695da3646879d68bc039f1eed577e1f36/trace.jsonl",
+  "trace_sha256": "01383247f1ec648406b96c94dc5ae36e4a615fef4a0b617886ccdc017fffd7fc",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a24961-9b3f-79a1-a3af-8dc19cea56ce",
+      "actual_system_sha256": "0635659d0df6d00287453d5220c74ecc4173f1dc7f2215e4c280638d9daafc31",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a24962-0340-78f1-8fee-0a2cd6b8656f",
+      "actual_system_sha256": "a38544851e1a3e302db3a0529d2334c7754b98eb6afb04ee8bd57685d9de75d3",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Go out of the bedroom towards some stairs.",
+          "Pass the stairs and go into a bedroom with some posters of girls on the wall and wait at the doorway to the bathroom."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start; no additional pose is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The transition out of the bedroom in the direction of the stairs.",
+              "candidate_quotes": [
+                "Go out of the bedroom towards some stairs."
+              ]
+            },
+            "process": {
+              "text": "Exit the bedroom while heading towards the stairs.",
+              "candidate_quotes": [
+                "Go out of the bedroom towards some stairs."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The bedroom exit is completed while continuing towards the stairs; no physical stop is added.",
+              "candidate_quotes": [
+                "Go out of the bedroom towards some stairs."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The bedroom exit is directed towards some stairs.",
+              "candidate_quotes": [
+                "towards some stairs"
+              ]
+            },
+            "source_quotes": [
+              "Go out of the bedroom towards some stairs."
+            ],
+            "carryover": [
+              "The agent has exited the bedroom heading towards the stairs, which must next be passed."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed bedroom exit and approach toward the stairs.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The bathroom doorway inside the bedroom identified by posters of girls, where the agent must wait.",
+              "candidate_quotes": [
+                "go into a bedroom with some posters of girls on the wall",
+                "wait at the doorway to the bathroom"
+              ]
+            },
+            "process": {
+              "text": "Pass the stairs, enter the bedroom identified by posters of girls on the wall, and wait at its bathroom doorway.",
+              "candidate_quotes": [
+                "Pass the stairs and go into a bedroom with some posters of girls on the wall and wait at the doorway to the bathroom."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The route ends with the required wait at the bathroom doorway.",
+              "candidate_quotes": [
+                "wait at the doorway to the bathroom."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Pass the stairs before entering the bedroom; select the bedroom by the posters of girls on its wall, and wait at the bathroom doorway.",
+              "candidate_quotes": [
+                "Pass the stairs",
+                "a bedroom with some posters of girls on the wall",
+                "at the doorway to the bathroom"
+              ]
+            },
+            "source_quotes": [
+              "Pass the stairs",
+              "go into a bedroom with some posters of girls on the wall",
+              "wait at the doorway to the bathroom."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes the exit from the bedroom while heading towards the stairs.",
+              "candidate_quote": "Go out of the bedroom towards some stairs."
+            },
+            "next_entry": {
+              "text": "The next stage first passes those stairs.",
+              "candidate_quote": "Pass the stairs"
+            },
+            "shared_context": [
+              {
+                "kind": "orientation",
+                "text": "The exit trajectory towards the stairs establishes the stairs that the next stage passes."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "Exiting the bedroom is an explicit completed transition, and the resulting approach towards the stairs supports passing them as the next action."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-016",
+        "R2R-GEN-032",
+        "R2R-GEN-008",
+        "R2R-GEN-010"
+      ],
+      "system_sha256": "0635659d0df6d00287453d5220c74ecc4173f1dc7f2215e4c280638d9daafc31",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a24961-9b3f-79a1-a3af-8dc19cea56ce"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Go out of the bedroom towards some stairs.",
+            "requirement": "Exit the starting bedroom while proceeding toward the stairs, without strengthening the movement into arrival at the stairs.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Go out of the bedroom towards some stairs."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Pass the stairs",
+            "requirement": "Continue past the same stairs approached in the preceding movement.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Pass the stairs"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "go into a bedroom with some posters of girls on the wall",
+            "requirement": "Enter the bedroom identified by posters of girls on its wall.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "go into a bedroom with some posters of girls on the wall"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "wait at the doorway to the bathroom.",
+            "requirement": "Wait at the bathroom doorway after entering the identified bedroom.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "wait at the doorway to the bathroom."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction lexically matches the two candidate stages; the newline is only formatting."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The bedroom exit, stair-directed movement, stair pass, described-bedroom entry, and bathroom-doorway wait are all preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the required order and carries the same stairs from the approach into the pass-by event."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both stages have supported entries, processes, targets, and endings; the final wait retains its specified placement."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "After exiting the bedroom toward the uniquely established stairs, the route can continue by passing those stairs without an invented arrival or stop."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The bedroom exit provides a supported prior outcome, and the subsequent stair pass, described-bedroom entry, and bathroom-doorway wait form a distinct usable objective."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Every candidate command is source-supported, and every material source requirement remains executable in the original order."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start in the starting bedroom; no additional pose is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The route out of the starting bedroom toward the stairs, without asserting arrival at them.",
+              "candidate_quotes": [
+                "out of the bedroom towards some stairs"
+              ]
+            },
+            "process": {
+              "text": "Exit the bedroom while proceeding toward the stairs.",
+              "candidate_quotes": [
+                "Go out of the bedroom towards some stairs."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the bedroom exit while maintaining the source-directed movement toward the stairs; no stair arrival or physical stop is asserted.",
+              "candidate_quotes": [
+                "Go out of the bedroom towards some stairs."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The onward movement remains directed toward the stairs.",
+              "candidate_quotes": [
+                "towards some stairs"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01"
+            ],
+            "source_quotes": [
+              "Go out of the bedroom towards some stairs."
+            ],
+            "carryover": [
+              "The starting bedroom has been exited, and the same stairs remain the reference for the continuing pass-by movement."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed bedroom exit and stair-directed movement; the first unperformed action is to pass the same stairs.",
+              "candidate_quotes": [
+                "Pass the stairs"
+              ]
+            },
+            "target": {
+              "text": "The bathroom doorway inside the bedroom identified by posters of girls, where the source requires waiting.",
+              "candidate_quotes": [
+                "a bedroom with some posters of girls on the wall",
+                "wait at the doorway to the bathroom."
+              ]
+            },
+            "process": {
+              "text": "Pass the stairs, enter the poster-identified bedroom, and wait at its bathroom doorway.",
+              "candidate_quotes": [
+                "Pass the stairs and go into a bedroom with some posters of girls on the wall and wait at the doorway to the bathroom."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Wait at the doorway to the bathroom after entering the identified bedroom.",
+              "candidate_quotes": [
+                "wait at the doorway to the bathroom."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Select the bedroom using the posters-of-girls wall description and place the wait at the bathroom doorway.",
+              "candidate_quotes": [
+                "bedroom with some posters of girls on the wall",
+                "at the doorway to the bathroom"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03",
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "Pass the stairs",
+              "go into a bedroom with some posters of girls on the wall",
+              "wait at the doorway to the bathroom."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The agent has exited the starting bedroom while proceeding toward the stairs; reaching or stopping at the stairs is not asserted.",
+              "candidate_quote": "Go out of the bedroom towards some stairs."
+            },
+            "next_entry": {
+              "text": "The next stage continues the same stair-directed route by passing the established stairs.",
+              "candidate_quote": "Pass the stairs"
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The stairs introduced as the direction of travel are the same stairs passed in the next stage."
+              },
+              {
+                "kind": "temporal_state",
+                "text": "The starting bedroom exit is complete, while passing the stairs remains unperformed."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The explicit bedroom exit supplies a supported prior outcome, and the next stage continues past the uniquely established stairs without treating the earlier approach as arrival or adding a stop."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-016",
+        "R2R-REV-032",
+        "R2R-REV-008",
+        "R2R-REV-010",
+        "R2R-DIAG-19",
+        "R2R-DIAG-13",
+        "R2R-DIAG-04"
+      ],
+      "system_sha256": "a38544851e1a3e302db3a0529d2334c7754b98eb6afb04ee8bd57685d9de75d3",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a24962-0340-78f1-8fee-0a2cd6b8656f"
+    }
+  ]
+}

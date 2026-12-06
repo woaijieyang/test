@@ -1,0 +1,567 @@
+{
+  "id": "1349",
+  "scope": "portal_event",
+  "source": "Exit the stairway area through the single door. Turn left, go down the steps and through the double doors ahead. Continue forward down another set of steps. Wait by the reception desk. ",
+  "final_Actor": "Exit the stairway area through the single door.\nTurn left, go down the steps and through the double doors ahead.\nContinue forward down another set of steps. Wait by the reception desk. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 1.0,
+    "ndtw": 0.9093368179507298,
+    "ne": 1.5091288089752197,
+    "oracle_sr": 1.0
+  },
+  "steps": 61,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2CS6-candidate-20261206-r0/records/eb09914def6c9c843e1be65d/result.json",
+  "original_record_sha256": "24e23a62f6d1e729870aa908b0778d827aff90a9c2ade6bb76482d21d388bc2e",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2CS6-gpu67/v664-p2-C2CS6-candidate-20261206-r0/navigation-batch004/runs/D-r2r-004/trace/episodes/eb09914def6c9c843e1be65d1c61d6a58aa75138f79c8dbf3c6b756989eb4c0c/trace.jsonl",
+  "trace_sha256": "99e78c7189e8c3f9c1ba58bb5f687f39d393f1ad444238266224b1c88ae9f2bf",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a24a2b-e84b-75c1-ade6-904df6773d43",
+      "actual_system_sha256": "e49641a075be453554040e1a228e41980b8430e9b5f43ae811767397f175fc2f",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a24a2c-6fdf-7ec2-bf98-024f89e041fa",
+      "actual_system_sha256": "d5280afe49459c42cf238803f9da2e62d2adc4ae29caad7c45e6c79ada44a097",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Exit the stairway area through the single door.",
+          "Turn left, go down the steps and through the double doors ahead.",
+          "Continue forward down another set of steps. Wait by the reception desk."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start in the stairway area; no additional pose is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The transition out of the stairway area through the single door.",
+              "candidate_quotes": [
+                "Exit the stairway area through the single door."
+              ]
+            },
+            "process": {
+              "text": "Exit the stairway area through the specified single door.",
+              "candidate_quotes": [
+                "Exit the stairway area through the single door."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The single-door exit from the stairway area is completed; the stage boundary adds no physical stop.",
+              "candidate_quotes": [
+                "Exit the stairway area through the single door."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The exit is through the single door from the stairway area.",
+              "candidate_quotes": [
+                "stairway area",
+                "through the single door"
+              ]
+            },
+            "source_quotes": [
+              "Exit the stairway area through the single door."
+            ],
+            "carryover": [
+              "The exit through the single door establishes the pose from which the left turn begins."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed exit through the single door; the left turn is the first unperformed action.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The transition through the double doors ahead after turning left and descending the steps.",
+              "candidate_quotes": [
+                "through the double doors ahead."
+              ]
+            },
+            "process": {
+              "text": "Turn left, descend the steps, and pass through the double doors ahead in that order.",
+              "candidate_quotes": [
+                "Turn left, go down the steps and through the double doors ahead."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The commanded crossing through the double doors is completed; the stage boundary adds no physical stop.",
+              "candidate_quotes": [
+                "through the double doors ahead."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Turn left, descend the steps, and use the double doors ahead.",
+              "candidate_quotes": [
+                "Turn left",
+                "go down the steps",
+                "double doors ahead"
+              ]
+            },
+            "source_quotes": [
+              "Turn left, go down the steps and through the double doors ahead."
+            ],
+            "carryover": [
+              "The first set of steps has been descended, preserving the count origin for the subsequent 'another set of steps'.",
+              "The double-door crossing establishes the pose for continuing forward."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed double-door crossing, retaining the earlier set of steps as the count origin for 'another set'.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The waiting position by the reception desk after descending the additional set of steps.",
+              "candidate_quotes": [
+                "Wait by the reception desk."
+              ]
+            },
+            "process": {
+              "text": "Continue forward down the additional set of steps, then wait by the reception desk.",
+              "candidate_quotes": [
+                "Continue forward down another set of steps.",
+                "Wait by the reception desk."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The route ends with the explicitly required wait by the reception desk.",
+              "candidate_quotes": [
+                "Wait by the reception desk."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Continue forward, descend another set of steps relative to the earlier set, and wait by the reception desk.",
+              "candidate_quotes": [
+                "Continue forward",
+                "another set of steps",
+                "by the reception desk"
+              ]
+            },
+            "source_quotes": [
+              "Continue forward down another set of steps.",
+              "Wait by the reception desk."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The stairway-area exit through the single door is completed.",
+              "candidate_quote": "Exit the stairway area through the single door."
+            },
+            "next_entry": {
+              "text": "From that completed exit, the next unperformed action is the left turn.",
+              "candidate_quote": "Turn left"
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The pose established by exiting through the single door is retained for the left turn and descent."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first stage completes the commanded single-door exit, providing a supported pose for the following left turn without repeating the crossing."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The descent of the first steps and crossing through the double doors are completed.",
+              "candidate_quote": "Turn left, go down the steps and through the double doors ahead."
+            },
+            "next_entry": {
+              "text": "Continue forward from the double-door crossing toward the additional set of steps.",
+              "candidate_quote": "Continue forward down another set of steps."
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The completed double-door crossing supplies the current pose for continuing forward."
+              },
+              {
+                "kind": "count_origin",
+                "text": "The steps descended before the double doors establish the earlier set referenced by 'another set of steps'."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The double-door crossing is complete before the forward continuation, and the first descent remains available as the count origin for the additional set of steps."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-027",
+        "R2R-GEN-022",
+        "R2R-GEN-014",
+        "R2R-GEN-012"
+      ],
+      "system_sha256": "e49641a075be453554040e1a228e41980b8430e9b5f43ae811767397f175fc2f",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a24a2b-e84b-75c1-ade6-904df6773d43"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Exit the stairway area through the single door.",
+            "requirement": "Exit the stairway area by crossing through the single door.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Exit the stairway area through the single door."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Turn left, go down the steps and through the double doors ahead.",
+            "requirement": "After the stairway-area exit, turn left, descend the steps, and cross through the double doors ahead.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Turn left, go down the steps and through the double doors ahead."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Continue forward down another set of steps.",
+            "requirement": "Continue forward and descend another set of steps, preserving its relation to the previously descended steps.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "Continue forward down another set of steps."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "Wait by the reception desk.",
+            "requirement": "Finish by waiting beside the reception desk.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "Wait by the reception desk."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction matches the three candidate stages; only renderer whitespace separates them."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All source actions, transitions, direction cues, step-set relation, and final waiting placement are preserved verbatim."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the complete event order, and “another set of steps” remains linked to the earlier descent."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Each stage has a supported entry, process, target, and ending; the final stage retains the reception-desk wait."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both boundaries follow completed doorway crossings and support the next unperformed action without inventing a stop or pose."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The stages expose supported doorway-transition objectives while keeping each coupled turn, descent, and crossing together."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Source-to-plan coverage and plan-to-source support are complete, with continuous handoffs and faithful final placement."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start in the stairway area; no additional pose is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The completed exit from the stairway area through the single door.",
+              "candidate_quotes": [
+                "Exit the stairway area through the single door."
+              ]
+            },
+            "process": {
+              "text": "Exit the stairway area through the single door.",
+              "candidate_quotes": [
+                "Exit the stairway area through the single door."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the source-required crossing through the single door and exit the stairway area; no physical stop is added.",
+              "candidate_quotes": [
+                "Exit the stairway area through the single door."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Use the single door as the specified exit from the stairway area.",
+              "candidate_quotes": [
+                "the single door"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01"
+            ],
+            "source_quotes": [
+              "Exit the stairway area through the single door."
+            ],
+            "carryover": [
+              "The single-door crossing has exited the stairway area, establishing the pose from which the left turn begins."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed single-door exit; the left turn is the first unperformed action.",
+              "candidate_quotes": [
+                "Turn left"
+              ]
+            },
+            "target": {
+              "text": "The completed crossing through the double doors ahead after the left turn and step descent.",
+              "candidate_quotes": [
+                "through the double doors ahead"
+              ]
+            },
+            "process": {
+              "text": "Turn left, descend the steps, and cross through the double doors ahead.",
+              "candidate_quotes": [
+                "Turn left, go down the steps and through the double doors ahead."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the source-required crossing through the double doors ahead; the boundary adds no stop.",
+              "candidate_quotes": [
+                "through the double doors ahead."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Preserve the left turn, the descent before the crossing, and the ahead relation of the double doors.",
+              "candidate_quotes": [
+                "Turn left",
+                "go down the steps",
+                "double doors ahead"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Turn left, go down the steps and through the double doors ahead."
+            ],
+            "carryover": [
+              "The double-door crossing and first step descent are complete, supporting the continuing movement down another set of steps."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed double-door crossing; “another set of steps” retains the earlier descent as its reference.",
+              "candidate_quotes": [
+                "Continue forward down another set of steps."
+              ]
+            },
+            "target": {
+              "text": "The waiting position by the reception desk after descending the additional steps.",
+              "candidate_quotes": [
+                "Wait by the reception desk."
+              ]
+            },
+            "process": {
+              "text": "Continue forward down another set of steps, then wait by the reception desk.",
+              "candidate_quotes": [
+                "Continue forward down another set of steps.",
+                "Wait by the reception desk."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Wait by the reception desk as the source-required terminal stationary action.",
+              "candidate_quotes": [
+                "Wait by the reception desk."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Preserve forward continuation, the additional step set relative to the earlier descent, and the reception-desk placement.",
+              "candidate_quotes": [
+                "Continue forward",
+                "another set of steps",
+                "by the reception desk"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "Continue forward down another set of steps.",
+              "Wait by the reception desk."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The agent has exited the stairway area through the single door.",
+              "candidate_quote": "Exit the stairway area through the single door."
+            },
+            "next_entry": {
+              "text": "From that completed exit pose, the next unperformed action is the left turn followed by the step descent.",
+              "candidate_quote": "Turn left, go down the steps and through the double doors ahead."
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The single-door exit is complete, and ordinary current pose is sufficient for the following left turn."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first stage completes the specified stairway-area exit, so the following left turn can inherit that established pose without a redundant entry anchor."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The left turn, first step descent, and double-door crossing are complete.",
+              "candidate_quote": "Turn left, go down the steps and through the double doors ahead."
+            },
+            "next_entry": {
+              "text": "The next stage continues forward from that crossing and descends the additional set of steps.",
+              "candidate_quote": "Continue forward down another set of steps."
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The double-door crossing has occurred before the continuing forward movement."
+              },
+              {
+                "kind": "count_origin",
+                "text": "The earlier step descent establishes the reference for “another set of steps.”"
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03",
+              "SRC-04"
+            ],
+            "handoff_rationale": "The double-door crossing supplies a supported endpoint for continued movement, while the word “another” explicitly preserves the relation between the two step descents."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-027",
+        "R2R-REV-022",
+        "R2R-REV-014",
+        "R2R-REV-012",
+        "R2R-DIAG-17",
+        "R2R-DIAG-12"
+      ],
+      "system_sha256": "d5280afe49459c42cf238803f9da2e62d2adc4ae29caad7c45e6c79ada44a097",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a24a2c-6fdf-7ec2-bf98-024f89e041fa"
+    }
+  ]
+}

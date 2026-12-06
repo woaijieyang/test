@@ -1,0 +1,407 @@
+{
+  "id": "403",
+  "scope": "portal_event",
+  "source": "Turn right to walk through the right doorway. Walk through the left doorway. Stop at the entrance to the dining room. ",
+  "final_Actor": "Turn right to walk through the right doorway.\nWalk through the left doorway. Stop at the entrance to the dining room. ",
+  "metrics": {
+    "sr": 0.0,
+    "spl": 0.0,
+    "ndtw": 0.8259671892979121,
+    "ne": 3.1145849227905273,
+    "oracle_sr": 0.0
+  },
+  "steps": 32,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2CF6-candidate-20261206-r0/records/4b6a8fbf9ba9a3e712406627/result.json",
+  "original_record_sha256": "57ee3ed745389bf916e21a44cb5cbd14a2ca4f866337b21524efc7a21b614962",
+  "trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch002/runs/D-r2r-002/trace/episodes/4b6a8fbf9ba9a3e712406627dbd50f320fec4db8bbc6b3187a276ea88f0da4a0/trace.jsonl",
+  "trace_sha256": "f2152239ec25282fd42a4c3162138ce9b52c4b2b248df57da5477d56ec2bc017",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a24a22-3e01-72f3-be13-564b22408745",
+      "actual_system_sha256": "d8f2a645d82c9c41b9d6b92ea11d83bd99b346311258d9dcb550ad3649b11ab5",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a24a22-ac0b-73b2-84bc-02e3ad65b5b2",
+      "actual_system_sha256": "f2d9c914b5706286a88bc7b56bf32046f91d645ed74edea55def276ef85cb19b",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Turn right to walk through the right doorway.",
+          "Walk through the left doorway. Stop at the entrance to the dining room."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring any additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The commanded crossing through the right doorway after turning right.",
+              "candidate_quotes": [
+                "Turn right to walk through the right doorway."
+              ]
+            },
+            "process": {
+              "text": "Turn right and cross the right doorway.",
+              "candidate_quotes": [
+                "Turn right to walk through the right doorway."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The right-doorway crossing is completed; the stage boundary adds no physical stop.",
+              "candidate_quotes": [
+                "walk through the right doorway."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The turn and doorway selection are both to the right.",
+              "candidate_quotes": [
+                "Turn right",
+                "right doorway"
+              ]
+            },
+            "source_quotes": [
+              "Turn right to walk through the right doorway."
+            ],
+            "carryover": [
+              "The completed right-doorway crossing establishes the continuation point for the next doorway crossing."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the supported endpoint of the right-doorway crossing; no additional location or heading is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The entrance to the dining room, where the agent must stop after crossing the left doorway.",
+              "candidate_quotes": [
+                "Stop at the entrance to the dining room."
+              ]
+            },
+            "process": {
+              "text": "Cross the left doorway, then stop at the dining-room entrance.",
+              "candidate_quotes": [
+                "Walk through the left doorway.",
+                "Stop at the entrance to the dining room."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The source-required terminal stop at the dining-room entrance.",
+              "candidate_quotes": [
+                "Stop at the entrance to the dining room."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Select the left doorway and stop at, rather than beyond, the dining-room entrance.",
+              "candidate_quotes": [
+                "left doorway",
+                "at the entrance to the dining room"
+              ]
+            },
+            "source_quotes": [
+              "Walk through the left doorway.",
+              "Stop at the entrance to the dining room."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The commanded right-doorway crossing is completed.",
+              "candidate_quote": "Turn right to walk through the right doorway."
+            },
+            "next_entry": {
+              "text": "The next unperformed action is crossing the left doorway.",
+              "candidate_quote": "Walk through the left doorway."
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The left-doorway crossing follows the completed right-doorway crossing in the source-prescribed order."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first stage completes the explicitly commanded right-doorway crossing. The second stage continues from that endpoint with the distinct left-doorway crossing and terminal stop at the dining-room entrance."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-027",
+        "R2R-GEN-024",
+        "R2R-GEN-011",
+        "R2R-GEN-008"
+      ],
+      "system_sha256": "d8f2a645d82c9c41b9d6b92ea11d83bd99b346311258d9dcb550ad3649b11ab5",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a24a22-3e01-72f3-be13-564b22408745"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Turn right to walk through the right doorway.",
+            "requirement": "Turn right and pass through the right doorway.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Turn right to walk through the right doorway."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Walk through the left doorway.",
+            "requirement": "After the right-doorway transition, pass through the left doorway.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Walk through the left doorway."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Stop at the entrance to the dining room.",
+            "requirement": "Stop at the entrance to the dining room after passing through the left doorway.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Stop at the entrance to the dining room."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction and candidate contain the same route text; the newline is only stage formatting."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both doorway transitions and the final stop at the dining-room entrance are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The right-doorway crossing precedes the left-doorway crossing, which precedes the final stop."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both stages have supported processes, targets, and completion events."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Crossing the right doorway establishes a continuous pose from which the left-doorway movement begins."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The boundary follows a completed doorway crossing and leaves a distinct second doorway-and-stop objective."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The complete candidate matches the source route in action, order, doorway identity, and final stopping position."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The right doorway reached by turning right and then crossed.",
+              "candidate_quotes": [
+                "right doorway"
+              ]
+            },
+            "process": {
+              "text": "Turn right and walk through the right doorway.",
+              "candidate_quotes": [
+                "Turn right to walk through the right doorway."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the crossing through the right doorway; no physical stop is added at the boundary.",
+              "candidate_quotes": [
+                "walk through the right doorway"
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Preserve the rightward turn and select the right doorway.",
+              "candidate_quotes": [
+                "Turn right",
+                "right doorway"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01"
+            ],
+            "source_quotes": [
+              "Turn right to walk through the right doorway."
+            ],
+            "carryover": [
+              "The right doorway has been crossed, establishing the current pose for the next doorway movement."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the pose established by crossing the right doorway; the left-doorway crossing is the first unperformed action.",
+              "candidate_quotes": [
+                "Walk through the left doorway."
+              ]
+            },
+            "target": {
+              "text": "The entrance to the dining room reached via the left doorway, where the navigator must stop.",
+              "candidate_quotes": [
+                "left doorway",
+                "entrance to the dining room"
+              ]
+            },
+            "process": {
+              "text": "Walk through the left doorway and then stop at the dining-room entrance.",
+              "candidate_quotes": [
+                "Walk through the left doorway.",
+                "Stop at the entrance to the dining room."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Stop at the entrance to the dining room.",
+              "candidate_quotes": [
+                "Stop at the entrance to the dining room."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Preserve the left-doorway selection and the terminal placement at the dining-room entrance.",
+              "candidate_quotes": [
+                "left doorway",
+                "at the entrance to the dining room"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "source_quotes": [
+              "Walk through the left doorway.",
+              "Stop at the entrance to the dining room."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes the source-required crossing through the right doorway.",
+              "candidate_quote": "Turn right to walk through the right doorway."
+            },
+            "next_entry": {
+              "text": "From that established pose, the next stage begins with the still-unperformed crossing through the left doorway.",
+              "candidate_quote": "Walk through the left doorway."
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The right doorway has been crossed before movement through the left doorway begins."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first stage ends with an actual doorway crossing, providing a supported current pose for the ordered movement through the left doorway without requiring a redundant From clause."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-027",
+        "R2R-REV-024",
+        "R2R-REV-011",
+        "R2R-REV-008",
+        "R2R-DIAG-07",
+        "R2R-DIAG-12",
+        "R2R-DIAG-04"
+      ],
+      "system_sha256": "f2d9c914b5706286a88bc7b56bf32046f91d645ed74edea55def276ef85cb19b",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a24a22-ac0b-73b2-84bc-02e3ad65b5b2"
+    }
+  ]
+}

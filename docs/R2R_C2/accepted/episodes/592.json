@@ -1,0 +1,286 @@
+{
+  "id": "592",
+  "scope": "portal_event",
+  "source": "Go through the doorway with the desk on the right, make a left, go straight passed the stairs on the right and go to the doorway and wait. ",
+  "final_Actor": "Go through the doorway with the desk on the right, make a left, go straight past the stairs on the right, and go to the doorway and wait. ",
+  "metrics": {
+    "sr": 0.0,
+    "spl": 0.0,
+    "ndtw": 0.14094090158551953,
+    "ne": 9.607109069824219,
+    "oracle_sr": 1.0
+  },
+  "steps": 123,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2CF6-candidate-20261206-r0/records/58e87b66bb1b0c0358884958/result.json",
+  "original_record_sha256": "a8417e5e7e1478fd0de0480ac649e5b5bf09dd69bfd695ef66a73a5c43dad925",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2CF6-gpu67/v664-p2-C2CF6-candidate-20261206-r0/navigation-batch003/runs/D-r2r-003/trace/episodes/58e87b66bb1b0c0358884958fb490a592b7711862e99c5137902cfe80df8c39e/trace.jsonl",
+  "trace_sha256": "91692fb2b161b338627c1de6b522886ca62a32b02b4650d66755ca4e126e6296",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a24a22-3dfe-7da3-8900-f4bfff027422",
+      "actual_system_sha256": "d2984c9f8433a23b9f8c704c14459a5c45ffdae4032b93d3018a07d95909aab3",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a24a22-9a46-72c2-a1cf-8fba7a45199c",
+      "actual_system_sha256": "39339fc746632e72027fd4852f9ea38bace69480ab2806b4302ada38993bdf03",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Go through the doorway with the desk on the right, make a left, go straight past the stairs on the right, and go to the doorway and wait."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start; no additional pose or location is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The doorway reached after passing the stairs, where the agent must wait.",
+              "candidate_quotes": [
+                "go to the doorway and wait."
+              ]
+            },
+            "process": {
+              "text": "Cross the doorway identified by the desk on its right, turn left, continue straight past the stairs on the right, and proceed to the final doorway to wait.",
+              "candidate_quotes": [
+                "Go through the doorway with the desk on the right",
+                "make a left",
+                "go straight past the stairs on the right",
+                "go to the doorway and wait."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Waiting at the final doorway is the source-prescribed terminal event.",
+              "candidate_quotes": [
+                "go to the doorway and wait."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Use the desk-on-the-right relation to select the first doorway; then turn left and travel straight past the stairs on the right.",
+              "candidate_quotes": [
+                "doorway with the desk on the right",
+                "make a left",
+                "go straight past the stairs on the right"
+              ]
+            },
+            "source_quotes": [
+              "Go through the doorway with the desk on the right",
+              "make a left",
+              "go straight passed the stairs on the right",
+              "go to the doorway and wait."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-032",
+        "R2R-GEN-003",
+        "R2R-GEN-017",
+        "R2R-GEN-027"
+      ],
+      "system_sha256": "d2984c9f8433a23b9f8c704c14459a5c45ffdae4032b93d3018a07d95909aab3",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a24a22-3dfe-7da3-8900-f4bfff027422"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Go through the doorway with the desk on the right",
+            "requirement": "Cross the doorway identified by the desk on its right.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Go through the doorway with the desk on the right"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "make a left",
+            "requirement": "Turn left after crossing the doorway.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "make a left"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "go straight passed the stairs on the right",
+            "requirement": "Continue straight past the stairs, preserving their right-side relation.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "go straight past the stairs on the right"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "go to the doorway and wait",
+            "requirement": "Go to the final doorway and wait there.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "go to the doorway and wait"
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate and rendered instruction are lexically consistent apart from immaterial trailing whitespace."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All source actions, landmark relations, transitions, and the final wait are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The doorway crossing, left turn, straight stair pass, and final doorway wait remain in source order with their reference relations intact."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The single stage has a supported episode entry, complete process, identifiable final target, and explicit terminal wait."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "not_applicable",
+            "finding_indices": [],
+            "conclusion": "The candidate contains one stage, so there is no adjacent-stage handoff."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The single stage preserves the coupled route without a harmful cut or a concretely buried independent objective."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate fully represents the source route and adds no unsupported navigation requirement."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start; no additional location, heading, or completed event is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The final doorway where the source requires waiting.",
+              "candidate_quotes": [
+                "go to the doorway and wait"
+              ]
+            },
+            "process": {
+              "text": "Cross the desk-identified doorway, turn left, continue straight past the right-side stairs, then go to the next doorway and wait.",
+              "candidate_quotes": [
+                "Go through the doorway with the desk on the right, make a left, go straight past the stairs on the right, and go to the doorway and wait."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Reach the final doorway and perform the source-required wait.",
+              "candidate_quotes": [
+                "go to the doorway and wait"
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Preserve the desk on the right as the first doorway cue and the stairs on the right during the straight movement.",
+              "candidate_quotes": [
+                "doorway with the desk on the right",
+                "go straight past the stairs on the right"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02",
+              "SRC-03",
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "Go through the doorway with the desk on the right",
+              "make a left",
+              "go straight passed the stairs on the right",
+              "go to the doorway and wait"
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-032",
+        "R2R-REV-003",
+        "R2R-REV-017",
+        "R2R-REV-027",
+        "R2R-DIAG-19",
+        "R2R-DIAG-02"
+      ],
+      "system_sha256": "39339fc746632e72027fd4852f9ea38bace69480ab2806b4302ada38993bdf03",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a24a22-9a46-72c2-a1cf-8fba7a45199c"
+    }
+  ]
+}

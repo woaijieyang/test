@@ -1,0 +1,413 @@
+{
+  "id": "1409",
+  "scope": "portal_event",
+  "source": "Go through the doorway to the left of the window and enter the bedroom.  Turn left in the bedroom and leave the bedroom.  Stop after passing through the doorway leaving the bedroom. ",
+  "final_Actor": "Go through the doorway to the left of the window and enter the bedroom.\nIn the bedroom, turn left and leave the bedroom. Stop after passing through the doorway leaving the bedroom. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 1.0,
+    "ndtw": 0.9171770882336819,
+    "ne": 1.3793553113937378,
+    "oracle_sr": 1.0
+  },
+  "steps": 33,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2EB18-candidate-20261206-r0/records/11dccf7c67e2f8b1f062f6bd/result.json",
+  "original_record_sha256": "a66f35a9e4642e87497a8fde05bea4305dd8880e178120cdc400e1fd78ec3e62",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EV7-gpu67/v664-p2-C2EV7-candidate-20261206-r0/navigation-batch006/runs/D-r2r-006/trace/episodes/11dccf7c67e2f8b1f062f6bd539caa5defece8802343662fc605be7cbfee910b/trace.jsonl",
+  "trace_sha256": "6cdafc6736c5e75a87480164e609473e3b7d48cd3fbbefa7fb9172064945d0ff",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a249b1-1cdc-77d1-b342-c130c57de6cc",
+      "actual_system_sha256": "f6ff2c3d0acaec25c6e3f6df2837182851ce853c0d79f2427b24b4df2d1158dc",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a249b1-ad03-7fa2-aeaa-ab311e303e59",
+      "actual_system_sha256": "1d6d235dcbeba55cf7deb6abe24d0d62f2651945360541f84d7a51419df107da",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Go through the doorway to the left of the window and enter the bedroom.",
+          "In the bedroom, turn left and leave the bedroom. Stop after passing through the doorway leaving the bedroom."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start; no additional pose is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The bedroom entered through the doorway to the left of the window.",
+              "candidate_quotes": [
+                "Go through the doorway to the left of the window and enter the bedroom."
+              ]
+            },
+            "process": {
+              "text": "Go through the doorway identified by its position to the left of the window and enter the bedroom.",
+              "candidate_quotes": [
+                "Go through the doorway to the left of the window and enter the bedroom."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Entry into the bedroom completes this stage; the boundary adds no physical stop.",
+              "candidate_quotes": [
+                "enter the bedroom."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Select the doorway to the left of the window and pass through it.",
+              "candidate_quotes": [
+                "through the doorway to the left of the window"
+              ]
+            },
+            "source_quotes": [
+              "Go through the doorway to the left of the window and enter the bedroom."
+            ],
+            "carryover": [
+              "Bedroom entry establishes the region in which the next left turn occurs."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly places the left turn in the bedroom entered by the preceding stage.",
+              "candidate_quotes": [
+                "In the bedroom"
+              ]
+            },
+            "target": {
+              "text": "The stopping position after leaving the bedroom and passing through the doorway.",
+              "candidate_quotes": [
+                "Stop after passing through the doorway leaving the bedroom."
+              ]
+            },
+            "process": {
+              "text": "Turn left in the bedroom, leave it through the doorway, and then stop after passing through that doorway.",
+              "candidate_quotes": [
+                "In the bedroom, turn left and leave the bedroom.",
+                "Stop after passing through the doorway leaving the bedroom."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The source-required terminal stop after passing through the doorway while leaving the bedroom.",
+              "candidate_quotes": [
+                "Stop after passing through the doorway leaving the bedroom."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Turn left while in the bedroom; stop only after passing through the doorway when leaving it.",
+              "candidate_quotes": [
+                "In the bedroom, turn left",
+                "after passing through the doorway leaving the bedroom"
+              ]
+            },
+            "source_quotes": [
+              "Turn left in the bedroom and leave the bedroom.",
+              "Stop after passing through the doorway leaving the bedroom."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes entry into the bedroom.",
+              "candidate_quote": "Go through the doorway to the left of the window and enter the bedroom."
+            },
+            "next_entry": {
+              "text": "The next stage begins with the left turn prescribed in that bedroom.",
+              "candidate_quote": "In the bedroom, turn left and leave the bedroom."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The entered bedroom supplies the region and pose context for the subsequent left turn and departure."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "Bedroom entry is explicitly completed before the left turn, departure, doorway crossing, and terminal stop."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-035",
+        "R2R-GEN-030",
+        "R2R-GEN-017",
+        "R2R-GEN-011"
+      ],
+      "system_sha256": "f6ff2c3d0acaec25c6e3f6df2837182851ce853c0d79f2427b24b4df2d1158dc",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a249b1-1cdc-77d1-b342-c130c57de6cc"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Go through the doorway to the left of the window and enter the bedroom.",
+            "requirement": "Cross the doorway identified as left of the window and enter the bedroom.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Go through the doorway to the left of the window and enter the bedroom."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Turn left in the bedroom and leave the bedroom.",
+            "requirement": "After entering the bedroom, turn left there and leave it.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "In the bedroom, turn left and leave the bedroom."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Stop after passing through the doorway leaving the bedroom.",
+            "requirement": "Pass through the doorway while leaving the bedroom, then stop after the crossing.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Stop after passing through the doorway leaving the bedroom."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction preserves the candidate wording; its newline and trailing whitespace are nonsemantic."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The identified doorway crossing and bedroom entry, the in-bedroom left turn and exit, and the final post-crossing stop are all preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the required order: enter the bedroom, turn left within it, leave through the doorway, and stop after that crossing."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both stages have supported entries, processes, targets, and endings; the final stop remains attached to the completed bedroom-exit crossing."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Stage 0 explicitly completes bedroom entry, which supports stage 1's in-bedroom left turn and departure."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The boundary follows an explicit bedroom-entry event and gives the subsequent turn, exit, and stopping objective coherent local focus."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Every candidate command is source-supported, and every material source requirement survives in executable order."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The bedroom reached through the doorway to the left of the window.",
+              "candidate_quotes": [
+                "the doorway to the left of the window",
+                "enter the bedroom"
+              ]
+            },
+            "process": {
+              "text": "Cross the window-relative doorway and enter the bedroom.",
+              "candidate_quotes": [
+                "Go through the doorway to the left of the window and enter the bedroom."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete entry into the bedroom; the boundary adds no stop.",
+              "candidate_quotes": [
+                "enter the bedroom."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Select the doorway by its position to the left of the window.",
+              "candidate_quotes": [
+                "the doorway to the left of the window"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01"
+            ],
+            "source_quotes": [
+              "Go through the doorway to the left of the window and enter the bedroom."
+            ],
+            "carryover": [
+              "Bedroom entry is complete, establishing the region in which the next left turn occurs."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly begins in the bedroom established by the preceding entry.",
+              "candidate_quotes": [
+                "In the bedroom"
+              ]
+            },
+            "target": {
+              "text": "The stopping position after passing through the doorway while leaving the bedroom.",
+              "candidate_quotes": [
+                "leave the bedroom",
+                "Stop after passing through the doorway leaving the bedroom."
+              ]
+            },
+            "process": {
+              "text": "Turn left in the bedroom, leave it through the doorway, and stop only after completing that crossing.",
+              "candidate_quotes": [
+                "In the bedroom, turn left and leave the bedroom.",
+                "Stop after passing through the doorway leaving the bedroom."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Stop after passing through the doorway while leaving the bedroom.",
+              "candidate_quotes": [
+                "Stop after passing through the doorway leaving the bedroom."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "The left turn occurs in the bedroom, and the stop occurs after the exit-doorway crossing.",
+              "candidate_quotes": [
+                "In the bedroom, turn left",
+                "after passing through the doorway leaving the bedroom"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "source_quotes": [
+              "Turn left in the bedroom and leave the bedroom.",
+              "Stop after passing through the doorway leaving the bedroom."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes entry into the bedroom.",
+              "candidate_quote": "enter the bedroom."
+            },
+            "next_entry": {
+              "text": "The next stage begins in that bedroom with the left turn as its first unperformed action.",
+              "candidate_quote": "In the bedroom, turn left and leave the bedroom."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The bedroom entered at the end of stage 0 is the region in which stage 1 begins."
+              },
+              {
+                "kind": "temporal_state",
+                "text": "Bedroom entry is complete; the left turn, exit, and post-crossing stop remain unperformed."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The explicit bedroom entry establishes the region needed for the next left turn. Stage 1 then preserves the exit crossing and the terminal stop after that crossing."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-035",
+        "R2R-REV-030",
+        "R2R-REV-017",
+        "R2R-REV-011",
+        "R2R-DIAG-13",
+        "R2R-DIAG-12",
+        "R2R-DIAG-04"
+      ],
+      "system_sha256": "1d6d235dcbeba55cf7deb6abe24d0d62f2651945360541f84d7a51419df107da",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a249b1-ad03-7fa2-aeaa-ab311e303e59"
+    }
+  ]
+}

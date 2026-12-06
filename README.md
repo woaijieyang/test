@@ -1,5 +1,7 @@
 # LLM-decompose-v6.6.4
 
+**问题2已验证组件与实验归档：** [规则、36条完整过程及PF10正向试验](docs/R2R_C2/README.md)。仅采用已测组件，失败／未测候选不进入默认。
+
 **当前权威说明。** 本仓库面向 R2R English 与 RxR en-US。两者共享语义合同、Runtime Schema、Renderer 和 Host 工作流；由 Adapter 的唯一 Profile 选择数据集专属规则、固定教学 Core 和 Dynamic Library。Generator 是唯一候选作者，Reviewer 独立审查并提出局部建议，Host 控制调用与释放，最终只向 AwareVLN 现有指令入口交付一条渲染后的自然语言指令。
 
 本仓库的工程测试不等于真实模型语义准确率或导航性能。没有明确记录的实验结果，不得表述为 SR、SPL、nDTW 或导航成功率提升。

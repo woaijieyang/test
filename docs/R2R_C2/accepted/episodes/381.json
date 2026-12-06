@@ -1,0 +1,586 @@
+{
+  "id": "381",
+  "scope": "portal_event",
+  "source": "Pass through the bedroom with the bed to your left. Move into the hallway just past the cream-colored curtain on the window. Move through the doorway. Move down the hallway and pass through the hall entryway. Continue forward, crossing another hallway running parallel. Move just past the lone bar stool on your left and then stop. ",
+  "final_Actor": "Pass through the bedroom with the bed to your left. Move into the hallway just past the cream-colored curtain on the window.\nMove through the doorway. Move down the hallway and pass through the hall entryway.\nContinue forward, crossing another hallway running parallel. Move just past the lone bar stool on your left and then stop. ",
+  "metrics": {
+    "sr": 0.0,
+    "spl": 0.0,
+    "ndtw": 0.13772571838331293,
+    "ne": 7.31806755065918,
+    "oracle_sr": 1.0
+  },
+  "steps": 315,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2CF6-candidate-20261206-r0/records/3f363f5ccb7d1bd5702d66da/result.json",
+  "original_record_sha256": "6148757ddd5b389bac422aa0741e0ea78b5b210cdc000f70dd85f29f46a97241",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2CF6-gpu67/v664-p2-C2CF6-candidate-20261206-r0/navigation-batch002/runs/D-r2r-002/trace/episodes/3f363f5ccb7d1bd5702d66dae3168bc7e073f3790879e0a5eabae4216d0443fd/trace.jsonl",
+  "trace_sha256": "bf3d8962fc0bdf8eaa81c89068a6fa61735af09458e6c4588468ebd4cd1c3749",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a24a22-3dfe-7581-9223-12bde53b31e6",
+      "actual_system_sha256": "a568199e96412c41b49b2f2e1078ef6c0acc7fdde62c2051cd890a14a8a39708",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a24a22-d895-7f82-bafe-dc9abf51c3bb",
+      "actual_system_sha256": "27464271f389fe102eb590c972fb7f7238768328df8907c34ca2bf2638c2b6ee",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Pass through the bedroom with the bed to your left. Move into the hallway just past the cream-colored curtain on the window.",
+          "Move through the doorway. Move down the hallway and pass through the hall entryway.",
+          "Continue forward, crossing another hallway running parallel. Move just past the lone bar stool on your left and then stop."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional location or orientation.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The hallway position just past the window's cream-colored curtain.",
+              "candidate_quotes": [
+                "Move into the hallway just past the cream-colored curtain on the window."
+              ]
+            },
+            "process": {
+              "text": "Pass through the bedroom while keeping the bed-to-left relation, then move into the hallway just past the specified curtain.",
+              "candidate_quotes": [
+                "Pass through the bedroom with the bed to your left.",
+                "Move into the hallway just past the cream-colored curtain on the window."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The stage ends upon moving into the hallway just past the cream-colored curtain; the boundary adds no stop.",
+              "candidate_quotes": [
+                "Move into the hallway just past the cream-colored curtain on the window."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The bed is to the agent's left during the bedroom traversal, and the hallway position is just past the cream-colored curtain on the window.",
+              "candidate_quotes": [
+                "with the bed to your left",
+                "just past the cream-colored curtain on the window"
+              ]
+            },
+            "source_quotes": [
+              "Pass through the bedroom with the bed to your left.",
+              "Move into the hallway just past the cream-colored curtain on the window."
+            ],
+            "carryover": [
+              "The agent has moved into the hallway just past the cream-colored curtain; the doorway crossing remains unperformed."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the hallway position established by the preceding stage.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The hall entryway that must be passed through after the doorway crossing and hallway traversal.",
+              "candidate_quotes": [
+                "pass through the hall entryway."
+              ]
+            },
+            "process": {
+              "text": "Move through the doorway, proceed down the hallway, and pass through the hall entryway in that order.",
+              "candidate_quotes": [
+                "Move through the doorway.",
+                "Move down the hallway and pass through the hall entryway."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The stage ends when the hall entryway has been passed through; the boundary adds no stop.",
+              "candidate_quotes": [
+                "pass through the hall entryway."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The hall entryway is reached by moving down the hallway after passing through the doorway.",
+              "candidate_quotes": [
+                "Move through the doorway. Move down the hallway and pass through the hall entryway."
+              ]
+            },
+            "source_quotes": [
+              "Move through the doorway.",
+              "Move down the hallway and pass through the hall entryway."
+            ],
+            "carryover": [
+              "The hall entryway has been passed through, establishing the continuation point for the forward crossing."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the position established by passing through the hall entryway.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The stopping position just past the lone bar stool on the agent's left.",
+              "candidate_quotes": [
+                "Move just past the lone bar stool on your left and then stop."
+              ]
+            },
+            "process": {
+              "text": "Continue forward across the parallel-running hallway, move just past the lone bar stool on the left, and stop.",
+              "candidate_quotes": [
+                "Continue forward, crossing another hallway running parallel.",
+                "Move just past the lone bar stool on your left and then stop."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The stage ends with the required stop just past the lone bar stool.",
+              "candidate_quotes": [
+                "Move just past the lone bar stool on your left and then stop."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Continue forward while crossing the parallel-running hallway, then stop only after moving just past the lone bar stool on the left.",
+              "candidate_quotes": [
+                "Continue forward, crossing another hallway running parallel.",
+                "just past the lone bar stool on your left"
+              ]
+            },
+            "source_quotes": [
+              "Continue forward, crossing another hallway running parallel.",
+              "Move just past the lone bar stool on your left and then stop."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes movement into the hallway just past the cream-colored curtain.",
+              "candidate_quote": "Move into the hallway just past the cream-colored curtain on the window."
+            },
+            "next_entry": {
+              "text": "The next stage begins with the still-unperformed doorway crossing.",
+              "candidate_quote": "Move through the doorway."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The hallway position just past the cream-colored curtain establishes the continuation context for the doorway crossing."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The hallway-entry position is explicitly established before the distinct doorway and hall-entryway traversal begins."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The second stage completes passage through the hall entryway.",
+              "candidate_quote": "Move down the hallway and pass through the hall entryway."
+            },
+            "next_entry": {
+              "text": "The final stage first continues forward across another hallway running parallel.",
+              "candidate_quote": "Continue forward, crossing another hallway running parallel."
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The completed hall-entryway passage supplies the continuation point for the forward crossing and final stool-relative stop."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-04",
+              "SRC-05",
+              "SRC-06"
+            ],
+            "handoff_rationale": "Passing through the hall entryway is a supported completed transition, after which the source explicitly directs continued forward movement."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-034",
+        "R2R-GEN-017",
+        "R2R-GEN-025",
+        "R2R-GEN-009"
+      ],
+      "system_sha256": "a568199e96412c41b49b2f2e1078ef6c0acc7fdde62c2051cd890a14a8a39708",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a24a22-3dfe-7581-9223-12bde53b31e6"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Pass through the bedroom with the bed to your left.",
+            "requirement": "Pass through the bedroom while keeping the bed on the left as the route reference.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Pass through the bedroom with the bed to your left."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Move into the hallway just past the cream-colored curtain on the window.",
+            "requirement": "Enter the hallway just past the window's cream-colored curtain.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Move into the hallway just past the cream-colored curtain on the window."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Move through the doorway.",
+            "requirement": "Complete the doorway crossing after entering the hallway.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Move through the doorway."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "Move down the hallway and pass through the hall entryway.",
+            "requirement": "Proceed down the hallway and pass through the hall entryway.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Move down the hallway and pass through the hall entryway."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-05",
+            "source_quote": "Continue forward, crossing another hallway running parallel.",
+            "requirement": "Continue forward and cross the other hallway that runs parallel.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "Continue forward, crossing another hallway running parallel."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-06",
+            "source_quote": "Move just past the lone bar stool on your left and then stop.",
+            "requirement": "Move just beyond the lone bar stool on the left and stop there.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "Move just past the lone bar stool on your left and then stop."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction matches the candidate stages lexically; the newline separators introduce no semantic difference."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Every commanded traversal, landmark relation, transition, and final stop is preserved in the candidate."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the source order, spatial relations, continuation across the parallel hallway, and stool-relative stopping condition."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All three stages have supported entries, processes, targets, and endings, including the terminal stop just past the stool."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both adjacent transitions continue from explicitly completed source events without assuming an unperformed crossing or unsupported pose."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The cuts follow completed hallway-related transitions and preserve coherent local objectives without fragmenting coupled maneuvers."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Source-to-plan coverage and plan-to-source support are complete, with continuous handoffs and faithful terminal placement."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start; no additional location or orientation is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The hallway just past the cream-colored curtain on the window.",
+              "candidate_quotes": [
+                "Move into the hallway just past the cream-colored curtain on the window."
+              ]
+            },
+            "process": {
+              "text": "Pass through the bedroom with the bed on the left, then enter the hallway just past the cream-colored curtain.",
+              "candidate_quotes": [
+                "Pass through the bedroom with the bed to your left.",
+                "Move into the hallway just past the cream-colored curtain on the window."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete entry into the hallway just past the cream-colored curtain; no physical stop is added.",
+              "candidate_quotes": [
+                "Move into the hallway just past the cream-colored curtain on the window."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Keep the bed on the left during the bedroom traversal and use the cream-colored window curtain to identify the hallway-entry location.",
+              "candidate_quotes": [
+                "with the bed to your left",
+                "just past the cream-colored curtain on the window"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Pass through the bedroom with the bed to your left.",
+              "Move into the hallway just past the cream-colored curtain on the window."
+            ],
+            "carryover": [
+              "The agent has entered the hallway just past the cream-colored curtain; the doorway crossing remains unperformed."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the hallway position established by the preceding stage; the doorway crossing is the first unperformed action.",
+              "candidate_quotes": [
+                "Move through the doorway."
+              ]
+            },
+            "target": {
+              "text": "The far side of the hall entryway after moving through the doorway and down the hallway.",
+              "candidate_quotes": [
+                "Move down the hallway and pass through the hall entryway."
+              ]
+            },
+            "process": {
+              "text": "Cross the doorway, move down the hallway, and pass through the hall entryway.",
+              "candidate_quotes": [
+                "Move through the doorway.",
+                "Move down the hallway and pass through the hall entryway."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete passage through the hall entryway; the boundary introduces no stop.",
+              "candidate_quotes": [
+                "pass through the hall entryway."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": null,
+              "candidate_quotes": []
+            },
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "Move through the doorway.",
+              "Move down the hallway and pass through the hall entryway."
+            ],
+            "carryover": [
+              "The hall entryway has been crossed; forward continuation toward the parallel hallway remains."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed passage through the hall entryway; forward travel is the first remaining action.",
+              "candidate_quotes": [
+                "Continue forward"
+              ]
+            },
+            "target": {
+              "text": "The stopping position just past the lone bar stool on the left.",
+              "candidate_quotes": [
+                "Move just past the lone bar stool on your left and then stop."
+              ]
+            },
+            "process": {
+              "text": "Continue forward across the parallel hallway, move just past the lone bar stool on the left, and stop.",
+              "candidate_quotes": [
+                "Continue forward, crossing another hallway running parallel.",
+                "Move just past the lone bar stool on your left and then stop."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Stop just past the lone bar stool on the left.",
+              "candidate_quotes": [
+                "Move just past the lone bar stool on your left and then stop."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Cross the other hallway while continuing forward, and preserve the stool's left-side relation when selecting the stopping position.",
+              "candidate_quotes": [
+                "Continue forward, crossing another hallway running parallel.",
+                "the lone bar stool on your left"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-05",
+              "SRC-06"
+            ],
+            "source_quotes": [
+              "Continue forward, crossing another hallway running parallel.",
+              "Move just past the lone bar stool on your left and then stop."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes entry into the hallway just past the cream-colored curtain.",
+              "candidate_quote": "Move into the hallway just past the cream-colored curtain on the window."
+            },
+            "next_entry": {
+              "text": "From that established hallway pose, the next unperformed action is to move through the doorway.",
+              "candidate_quote": "Move through the doorway."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The agent is in the hallway just past the cream-colored curtain."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The source orders the doorway crossing immediately after hallway entry, and the preceding stage explicitly completes that entry."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The second stage completes passage through the hall entryway.",
+              "candidate_quote": "Move down the hallway and pass through the hall entryway."
+            },
+            "next_entry": {
+              "text": "The next stage continues forward from the completed hall-entryway passage and crosses the parallel hallway.",
+              "candidate_quote": "Continue forward, crossing another hallway running parallel."
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "Passage through the hall entryway is complete before forward continuation across the parallel hallway."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-04",
+              "SRC-05"
+            ],
+            "handoff_rationale": "The explicit hall-entryway crossing supplies a supported endpoint for the source's immediately following forward continuation."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-034",
+        "R2R-REV-017",
+        "R2R-REV-025",
+        "R2R-REV-009",
+        "R2R-DIAG-19",
+        "R2R-DIAG-15"
+      ],
+      "system_sha256": "27464271f389fe102eb590c972fb7f7238768328df8907c34ca2bf2638c2b6ee",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a24a22-d895-7f82-bafe-dc9abf51c3bb"
+    }
+  ]
+}

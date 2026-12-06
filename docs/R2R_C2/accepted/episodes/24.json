@@ -1,0 +1,429 @@
+{
+  "id": "24",
+  "scope": "micro",
+  "source": "Walk from bathroom into bedroom. Walk out of bedroom into hallway. Walk into bedroom. Wait next to open bedroom door. ",
+  "final_Actor": "Walk from the bathroom into a bedroom. Walk out of the bedroom into the hallway.\nWalk into a bedroom. Wait next to the open bedroom door. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 1.0,
+    "ndtw": 0.9463305705743191,
+    "ne": 0.9162553548812866,
+    "oracle_sr": 1.0
+  },
+  "steps": 44,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2M2-candidate-20261206-r0/records/792458329fb55722fa3685e9/result.json",
+  "original_record_sha256": "ad46c6f53978affd941a3b0d1dace32bd7d9cf74cf643d15e55cd799d8b9e407",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2M2-gpu67/v664-p2-C2M2-candidate-20261206-r0/navigation-batch001/runs/D-r2r-001/trace/episodes/792458329fb55722fa3685e9c2123db807cc943261aef0048496d100885e8060/trace.jsonl",
+  "trace_sha256": "27b96bf66ac1148ed4a0dfdf067ecdbad38997066e61da9495919b0f099c3041",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a2495b-d898-7e42-ad05-a1ef39beb466",
+      "actual_system_sha256": "a3734b8c20e358db4998e5a646057a943f3eaa15262ab3939484034b1be3203c",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a2495c-78aa-7591-a9a0-7b436a3cc541",
+      "actual_system_sha256": "5d917ec3e0b7d2704a2a0b33a57ec58d8f023becff7e58d4b30c4054d83c109b",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Walk from the bathroom into a bedroom. Walk out of the bedroom into the hallway.",
+          "Walk into a bedroom. Wait next to the open bedroom door."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start in the bathroom; no additional pose or orientation is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "Entry into the hallway after traversing the bedroom from the bathroom.",
+              "candidate_quotes": [
+                "Walk out of the bedroom into the hallway."
+              ]
+            },
+            "process": {
+              "text": "Walk from the bathroom into a bedroom, then leave that bedroom and enter the hallway.",
+              "candidate_quotes": [
+                "Walk from the bathroom into a bedroom.",
+                "Walk out of the bedroom into the hallway."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The stage ends upon the source-required transition into the hallway; no physical stop is added.",
+              "candidate_quotes": [
+                "Walk out of the bedroom into the hallway."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Preserve the ordered transitions from the bathroom into a bedroom and from that bedroom into the hallway.",
+              "candidate_quotes": [
+                "from the bathroom into a bedroom",
+                "out of the bedroom into the hallway"
+              ]
+            },
+            "source_quotes": [
+              "Walk from bathroom into bedroom.",
+              "Walk out of bedroom into hallway."
+            ],
+            "carryover": [
+              "The completed hallway entry supplies the pose for the next bedroom entry."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the hallway reached at the end of the preceding stage.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The waiting position next to the open bedroom door after entering a bedroom.",
+              "candidate_quotes": [
+                "Wait next to the open bedroom door."
+              ]
+            },
+            "process": {
+              "text": "Enter a bedroom and wait next to its open bedroom door.",
+              "candidate_quotes": [
+                "Walk into a bedroom.",
+                "Wait next to the open bedroom door."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The source-required terminal wait next to the open bedroom door.",
+              "candidate_quotes": [
+                "Wait next to the open bedroom door."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "The later bedroom remains indefinite because the source does not establish whether it is the previously traversed bedroom; the waiting position must be next to its open door.",
+              "candidate_quotes": [
+                "Walk into a bedroom.",
+                "next to the open bedroom door"
+              ]
+            },
+            "source_quotes": [
+              "Walk into bedroom.",
+              "Wait next to open bedroom door."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes entry into the hallway.",
+              "candidate_quote": "Walk out of the bedroom into the hallway."
+            },
+            "next_entry": {
+              "text": "The next stage first enters a bedroom from the inherited hallway pose.",
+              "candidate_quote": "Walk into a bedroom."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The hallway reached by the preceding stage is the inherited region for the next bedroom entry."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The preceding hallway entry is an explicit completed transition and provides a supported pose for the next bedroom-entry objective without asserting that the later bedroom is the same as or different from the earlier one."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-034",
+        "R2R-GEN-010",
+        "R2R-GEN-009",
+        "R2R-GEN-016"
+      ],
+      "system_sha256": "a3734b8c20e358db4998e5a646057a943f3eaa15262ab3939484034b1be3203c",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a2495b-d898-7e42-ad05-a1ef39beb466"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Walk from bathroom into bedroom.",
+            "requirement": "Leave the bathroom and enter a bedroom.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Walk from the bathroom into a bedroom."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Walk out of bedroom into hallway.",
+            "requirement": "Exit that bedroom and enter the hallway.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Walk out of the bedroom into the hallway."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Walk into bedroom.",
+            "requirement": "From the established hallway state, enter a bedroom without asserting unsupported cross-visit identity.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Walk into a bedroom."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "Wait next to open bedroom door.",
+            "requirement": "Wait next to the open bedroom door after entering the bedroom.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Wait next to the open bedroom door."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction matches the two candidate stages; the newline is only the stage separator."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All four source events and the final door-relative waiting position are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The bathroom departure, first bedroom traversal, hallway entry, later bedroom entry, and final wait remain in source order without an unsupported return or re-entry claim."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both stages have supported entries, processes, targets, and explicit endings."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Stage 0 establishes hallway occupancy, from which stage 1 can execute the next bedroom entry."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The hallway entry provides a supported boundary before the distinct later bedroom-entry and waiting objective."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The complete candidate is bidirectionally supported by the source and adds no route requirement or cross-visit identity assertion."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly begins from the source-specified bathroom context.",
+              "candidate_quotes": [
+                "Walk from the bathroom into a bedroom."
+              ]
+            },
+            "target": {
+              "text": "The hallway reached after entering and then exiting a bedroom.",
+              "candidate_quotes": [
+                "Walk out of the bedroom into the hallway."
+              ]
+            },
+            "process": {
+              "text": "Walk from the bathroom into a bedroom, then leave that bedroom and enter the hallway.",
+              "candidate_quotes": [
+                "Walk from the bathroom into a bedroom.",
+                "Walk out of the bedroom into the hallway."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete entry into the hallway after exiting the bedroom; no physical stop is added.",
+              "candidate_quotes": [
+                "into the hallway."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Preserve the ordered bathroom-to-bedroom and bedroom-to-hallway transitions.",
+              "candidate_quotes": [
+                "from the bathroom into a bedroom",
+                "out of the bedroom into the hallway"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Walk from bathroom into bedroom.",
+              "Walk out of bedroom into hallway."
+            ],
+            "carryover": [
+              "The navigator has entered the hallway after leaving the first described bedroom."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the hallway established by the preceding stage; no additional anchor is needed for the next bedroom entry.",
+              "candidate_quotes": [
+                "Walk into a bedroom."
+              ]
+            },
+            "target": {
+              "text": "The waiting position next to the open bedroom door after entering a bedroom.",
+              "candidate_quotes": [
+                "Wait next to the open bedroom door."
+              ]
+            },
+            "process": {
+              "text": "Enter a bedroom and then wait next to its open bedroom door.",
+              "candidate_quotes": [
+                "Walk into a bedroom.",
+                "Wait next to the open bedroom door."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Wait next to the open bedroom door as the source-required terminal placement.",
+              "candidate_quotes": [
+                "Wait next to the open bedroom door."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "The final wait must be next to the open bedroom door; the source does not establish that this bedroom is a return to the earlier one.",
+              "candidate_quotes": [
+                "a bedroom",
+                "next to the open bedroom door"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "Walk into bedroom.",
+              "Wait next to open bedroom door."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "Stage 0 completes entry into the hallway after leaving the bedroom.",
+              "candidate_quote": "Walk out of the bedroom into the hallway."
+            },
+            "next_entry": {
+              "text": "Stage 1 begins with the still-unperformed entry into a bedroom from the established hallway state.",
+              "candidate_quote": "Walk into a bedroom."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The navigator is in the hallway established by the preceding explicit entry event."
+              },
+              {
+                "kind": "temporal_state",
+                "text": "The later bedroom entry and door-side wait remain unperformed at the boundary."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03",
+              "SRC-04"
+            ],
+            "handoff_rationale": "The preceding stage actually enters the hallway, providing a supported pose for the next bedroom entry without claiming that the later bedroom is the same physical bedroom as the earlier one."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-034",
+        "R2R-REV-010",
+        "R2R-REV-009",
+        "R2R-REV-016",
+        "R2R-DIAG-03",
+        "R2R-DIAG-04"
+      ],
+      "system_sha256": "5d917ec3e0b7d2704a2a0b33a57ec58d8f023becff7e58d4b30c4054d83c109b",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a2495c-78aa-7591-a9a0-7b436a3cc541"
+    }
+  ]
+}

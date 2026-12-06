@@ -1,0 +1,429 @@
+{
+  "id": "551",
+  "scope": "portal_event",
+  "source": "Facing the long table in the center of the room, turn left, then walk straight, and turn left and go through the open doorway to the right of a blue vase on a table. Continue straight down the red path until it turns left and goes through a doorway. Stop in that doorway. ",
+  "final_Actor": "Facing the long table in the center of the room, turn left, then walk straight, turn left, and go through the open doorway to the right of a blue vase on a table.\nContinue straight down the red path until the path turns left, then follow it left and through a doorway. Stop in that doorway. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 0.8713139882216535,
+    "ndtw": 0.9251370301566648,
+    "ne": 1.4914401769638062,
+    "oracle_sr": 1.0
+  },
+  "steps": 96,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2EB18-candidate-20261206-r0/records/f46b5dff77f81187f3d16b28/result.json",
+  "original_record_sha256": "f150c11eda54487bfd0c41a47b20a89a4e7d6af2010871758c76cedf59264bd0",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EB18-gpu67/v664-p2-C2EB18-candidate-20261206-r0/navigation-batch003/runs/D-r2r-003/trace/episodes/f46b5dff77f81187f3d16b286b882dce8f7293318a6e8a9a0f9d6738f65be02d/trace.jsonl",
+  "trace_sha256": "0a8e68afe2967e53d115b3fc9cc175b2ba070132bbde062a642ff7666afb7d14",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a249b0-b6d7-78a3-aa4a-579b40ee997e",
+      "actual_system_sha256": "6d777fdb7935ae71edc8bd7da0ec3548bc8e0464e7aebe04c7369bdea0e02342",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a249b1-4415-7580-9819-8440406a185e",
+      "actual_system_sha256": "0bfffcfa8b4be2f88f933fedd7f4be2fee35c8ea617ae31c731b073145a9e2b7",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Facing the long table in the center of the room, turn left, then walk straight, turn left, and go through the open doorway to the right of a blue vase on a table.",
+          "Continue straight down the red path until the path turns left, then follow it left and through a doorway. Stop in that doorway."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The initial facing direction is explicitly stated relative to the long table in the center of the room.",
+              "candidate_quotes": [
+                "Facing the long table in the center of the room"
+              ]
+            },
+            "target": {
+              "text": "The open doorway to the right of the blue vase on a table, crossed after the two left turns and straight movement.",
+              "candidate_quotes": [
+                "go through the open doorway to the right of a blue vase on a table."
+              ]
+            },
+            "process": {
+              "text": "Turn left from the stated initial orientation, walk straight, turn left again, and cross the selected open doorway.",
+              "candidate_quotes": [
+                "turn left, then walk straight, turn left, and go through the open doorway to the right of a blue vase on a table."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Crossing the open doorway to the right of the blue vase completes this stage; the boundary adds no physical stop.",
+              "candidate_quotes": [
+                "go through the open doorway to the right of a blue vase on a table."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The first turn uses the initial orientation facing the central long table, and the doorway is selected by its position to the right of the blue vase on a table.",
+              "candidate_quotes": [
+                "Facing the long table in the center of the room",
+                "to the right of a blue vase on a table"
+              ]
+            },
+            "source_quotes": [
+              "Facing the long table in the center of the room, turn left, then walk straight, and turn left and go through the open doorway to the right of a blue vase on a table."
+            ],
+            "carryover": [
+              "The commanded doorway crossing establishes the pose from which the red-path continuation begins."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the pose established by the preceding commanded doorway crossing; the red-path movement is the first unperformed action.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The stopping position in the doorway reached by following the red path straight and then left.",
+              "candidate_quotes": [
+                "follow it left and through a doorway. Stop in that doorway."
+              ]
+            },
+            "process": {
+              "text": "Continue straight along the red path until it turns left, follow that turn through a doorway, and stop in the doorway.",
+              "candidate_quotes": [
+                "Continue straight down the red path until the path turns left, then follow it left and through a doorway. Stop in that doorway."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The source-required terminal stop in the doorway reached by following the red path.",
+              "candidate_quotes": [
+                "Stop in that doorway."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Remain on the red path, continue straight until the path turns left, follow that leftward continuation through the doorway, and stop in that doorway.",
+              "candidate_quotes": [
+                "down the red path until the path turns left",
+                "follow it left and through a doorway",
+                "Stop in that doorway."
+              ]
+            },
+            "source_quotes": [
+              "Continue straight down the red path until it turns left and goes through a doorway.",
+              "Stop in that doorway."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage crosses the open doorway identified relative to the blue vase.",
+              "candidate_quote": "go through the open doorway to the right of a blue vase on a table."
+            },
+            "next_entry": {
+              "text": "The next stage begins with the unperformed continuation down the red path.",
+              "candidate_quote": "Continue straight down the red path"
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The completed first doorway crossing supplies the current pose for continuing along the red path without asserting that the later doorway is physically the same portal."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first doorway crossing is an explicit completed event, and the source then commands a distinct continuation down the red path to a terminal doorway stop."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-030",
+        "R2R-GEN-027",
+        "R2R-GEN-018",
+        "R2R-GEN-024"
+      ],
+      "system_sha256": "6d777fdb7935ae71edc8bd7da0ec3548bc8e0464e7aebe04c7369bdea0e02342",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a249b0-b6d7-78a3-aa4a-579b40ee997e"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Facing the long table in the center of the room, turn left, then walk straight, and turn left",
+            "requirement": "Preserve the initial table-relative facing context and the ordered left turn, straight movement, and second left turn.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Facing the long table in the center of the room, turn left, then walk straight, turn left"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "go through the open doorway to the right of a blue vase on a table.",
+            "requirement": "Select the open doorway using its position to the right of the blue vase on a table, and pass through it.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "go through the open doorway to the right of a blue vase on a table."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Continue straight down the red path until it turns left",
+            "requirement": "Continue straight along the red path until its left turn; keep the until condition attached to this movement.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Continue straight down the red path until the path turns left"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "and goes through a doorway. Stop in that doorway.",
+            "requirement": "Follow the continuing red path through the doorway and stop in that doorway.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "then follow it left and through a doorway. Stop in that doorway."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction contains the two candidate stages in order with only the expected newline separator and no lexical mismatch."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All commanded movements, target-identifying cues, the until condition, doorway crossings, and final doorway stop are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The action order is preserved, and the red-path left turn remains the trigger governing the continuing movement through the final doorway."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both stages have supported entries, processes, targets, conditions, and completion events."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Crossing the first identified doorway establishes a supported state from which the red-path continuation begins."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The first doorway crossing is a completed objective, while the red-path traversal and final doorway stop form a distinct, focused next objective."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The complete candidate preserves the source route in order without adding or strengthening any navigation requirement."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "explicit_context",
+              "text": "Begin while facing the long table in the center of the room.",
+              "candidate_quotes": [
+                "Facing the long table in the center of the room"
+              ]
+            },
+            "target": {
+              "text": "The open doorway to the right of a blue vase on a table.",
+              "candidate_quotes": [
+                "the open doorway to the right of a blue vase on a table"
+              ]
+            },
+            "process": {
+              "text": "From the stated facing context, turn left, walk straight, turn left again, and pass through the identified open doorway.",
+              "candidate_quotes": [
+                "Facing the long table in the center of the room, turn left, then walk straight, turn left, and go through the open doorway to the right of a blue vase on a table."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the crossing through the open doorway to the right of the blue vase; no stop is added at this boundary.",
+              "candidate_quotes": [
+                "go through the open doorway to the right of a blue vase on a table."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Preserve the initial table-facing frame, turn order, and the doorway's position to the right of the blue vase on a table.",
+              "candidate_quotes": [
+                "Facing the long table in the center of the room",
+                "turn left, then walk straight, turn left",
+                "to the right of a blue vase on a table"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Facing the long table in the center of the room, turn left, then walk straight, and turn left",
+              "go through the open doorway to the right of a blue vase on a table."
+            ],
+            "carryover": [
+              "The identified open doorway has been crossed, and the next stage continues from that established pose onto the red-path route."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the pose established after crossing the first open doorway; no additional entry action is required.",
+              "candidate_quotes": [
+                "Continue straight down the red path"
+              ]
+            },
+            "target": {
+              "text": "The doorway reached by following the red path through its left turn, with the final stop inside that doorway.",
+              "candidate_quotes": [
+                "follow it left and through a doorway",
+                "Stop in that doorway."
+              ]
+            },
+            "process": {
+              "text": "Continue straight down the red path until it turns left, follow the path left through the doorway, and stop there.",
+              "candidate_quotes": [
+                "Continue straight down the red path until the path turns left, then follow it left and through a doorway. Stop in that doorway."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Pass through the doorway on the continuing red path and stop in that doorway.",
+              "candidate_quotes": [
+                "through a doorway. Stop in that doorway."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "The straight movement continues until the red path turns left; that same path is then followed left through the doorway before the required stop.",
+              "candidate_quotes": [
+                "until the path turns left",
+                "then follow it left and through a doorway",
+                "Stop in that doorway."
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "Continue straight down the red path until it turns left",
+              "and goes through a doorway. Stop in that doorway."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes the crossing through the open doorway identified to the right of the blue vase.",
+              "candidate_quote": "go through the open doorway to the right of a blue vase on a table."
+            },
+            "next_entry": {
+              "text": "The next stage begins with the first unperformed action, continuing straight down the red path from the established post-crossing pose.",
+              "candidate_quote": "Continue straight down the red path"
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The first identified doorway has been crossed, and the route continues without a reset."
+              },
+              {
+                "kind": "temporal_state",
+                "text": "The red-path traversal is the next unperformed route event."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The first doorway crossing is an explicit completed transition, and the source immediately continues with the red-path traversal; the candidate preserves that event-to-event continuity."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-030",
+        "R2R-REV-027",
+        "R2R-REV-018",
+        "R2R-REV-024",
+        "R2R-DIAG-04",
+        "R2R-DIAG-12"
+      ],
+      "system_sha256": "0bfffcfa8b4be2f88f933fedd7f4be2fee35c8ea617ae31c731b073145a9e2b7",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a249b1-4415-7580-9819-8440406a185e"
+    }
+  ]
+}

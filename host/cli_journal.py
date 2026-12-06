@@ -1,5 +1,6 @@
-"""Request-bound Codex CLI journal. Keep outside the published source directory."""
+"""Task-local R2R Reviewer shape delivery; Generator and RxR use unchanged lossless IO."""
 import hashlib
+import importlib.util
 import json
 import os
 import shutil
@@ -9,6 +10,27 @@ from pathlib import Path
 from uuid import UUID, uuid4
 
 from shared.identity import obj_hash
+# Bind this component's helper, even when an older trial has a module with
+# the same import name. Do not change the caller's module cache or sys.path.
+_projection_spec = importlib.util.spec_from_file_location(
+    '_case1_r2r_reviewer_projection', Path(__file__).with_name('cli_schema_projection.py'))
+_projection = importlib.util.module_from_spec(_projection_spec)
+_projection_spec.loader.exec_module(_projection)
+for_cli = _projection.for_cli
+
+
+
+def _same_message_file(path, message):
+    """Read a complete CLI message without newline conversion or quote stripping."""
+    raw = path.read_bytes()
+    encoded = message.encode("utf8")
+    if raw in (encoded, encoded + b"\n", encoded + b"\r\n"):
+        return True
+    # Match the JSON encodings already supported by json.loads(raw), including
+    # BOM-marked Windows files. Only the file transport marker is decoded;
+    # quotes, escapes, internal CRLF and the message itself are unchanged.
+    text = raw.decode(json.detect_encoding(raw))
+    return text in (message, message + "\n", message + "\r\n")
 
 
 def save(path, value):
@@ -44,7 +66,7 @@ class JournalCLI:
                         and e.get("item", {}).get("type") == "agent_message"]
             output_file = attempt/"output.txt"
             if not (len(complete) == 1 and messages and output_file.is_file()
-                    and output_file.read_text(encoding="utf8").rstrip("\r\n") == messages[-1]
+                    and _same_message_file(output_file, messages[-1])
                     and events[-1].get("type") == "turn.completed"):
                 raise RuntimeError("CLI_EXIT_UNKNOWN: reconcile original invocation before resubmitting")
             code = 0
@@ -72,10 +94,13 @@ class JournalCLI:
         raw = (attempt/"output.txt").read_bytes()
         try:
             output = json.loads(raw)
+            # Exercise the same UTF-8 serialization used by the following
+            # journal/hash writes before returning an unencodable object.
+            json.dumps(output, ensure_ascii=False).encode("utf8")
             state = "parsed"
-        except json.JSONDecodeError:
+        except (json.JSONDecodeError, UnicodeEncodeError, RecursionError):
             # A completed, verified invocation can receive schema-type feedback.
-            output = raw.decode("utf8")
+            output = raw.decode(json.detect_encoding(raw))
             state = "malformed_json"
         usage = complete[0].get("usage") or {}
         receipt = dict(request_id=tids[0], model=request["model"], effort=request["effort"],
@@ -115,6 +140,12 @@ class JournalCLI:
                 args = [exe, "exec", "-m", request["model"], "-c", "model_reasoning_effort="+json.dumps(request["effort"]),
                         "-c", 'approval_policy="never"', "--sandbox", "read-only", "--skip-git-repo-check",
                         "--json", "--color", "never", "--output-last-message", str(attempt/"output.txt"), "-"]
+                if request.get("role") == "reviewer" and request.get("profile") == "r2r-en":
+                    schema_file = attempt/"schema.json"
+                    wire_schema, unsupported = for_cli(request["output_schema"])
+                    save(schema_file, wire_schema)
+                    save(attempt/"w.json", {"original_schema":request["output_schema"], "wire_schema":wire_schema, "wire_unsupported_keywords":unsupported})
+                    args[-1:-1] = ["--output-schema", str(schema_file)]
                 with (attempt/"events.jsonl").open("xb") as log, (attempt/"stderr.txt").open("xb") as err:
                     proc = subprocess.run(args, input="\n\n".join(m["content"] for m in request["messages"]).encode(),
                                           stdout=log, stderr=err, timeout=self.timeout)

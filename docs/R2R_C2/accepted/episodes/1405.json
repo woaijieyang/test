@@ -1,0 +1,581 @@
+{
+  "id": "1405",
+  "scope": "micro",
+  "source": "Enter the bedroom. Turn right and exit the bedroom using the door on the right. Go straight, pass the stairs. Continue straight until you enter a bedroom. Wait near the entrance. ",
+  "final_Actor": "Enter the bedroom.\nTurn right and exit the bedroom using the door on the right.\nGo straight, pass the stairs. Continue straight until you enter a bedroom. Wait near the entrance. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 0.9685843886250417,
+    "ndtw": 0.9296664312993528,
+    "ne": 0.20432081818580627,
+    "oracle_sr": 1.0
+  },
+  "steps": 53,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2M15-candidate-20261206-r0/records/bebb328fa91ffba8151bc5de/result.json",
+  "original_record_sha256": "83e4fe1ec6754edf036e534e286da076e1ec86fc7548343e03c9574acb794541",
+  "trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch245/runs/D-r2r-245/trace/episodes/bebb328fa91ffba8151bc5deb4d3653f51dfc5979c3d3babce65993b7e07ddf1/trace.jsonl",
+  "trace_sha256": "03cd03ca638a9d8d517c80cb644e11b153ca9c21efc143e10f8fffcbd90a4ce9",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a24961-e140-7932-8a36-ff8f8c38c69f",
+      "actual_system_sha256": "672bb650e3151fa99d1c04b312e20e38ebcea9811d76493081be7db7e45e061a",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a24962-7248-7040-a8b1-84e69482357a",
+      "actual_system_sha256": "fb84b9213f01862df255416eb727dd28e960ac230a11d23c0b50c14081195793",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Enter the bedroom.",
+          "Turn right and exit the bedroom using the door on the right.",
+          "Go straight, pass the stairs. Continue straight until you enter a bedroom. Wait near the entrance."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The bedroom interior entered from the episode start.",
+              "candidate_quotes": [
+                "Enter the bedroom."
+              ]
+            },
+            "process": {
+              "text": "Enter the bedroom.",
+              "candidate_quotes": [
+                "Enter the bedroom."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Entry into the bedroom completes this stage; the boundary adds no physical stop.",
+              "candidate_quotes": [
+                "Enter the bedroom."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": null,
+              "candidate_quotes": []
+            },
+            "source_quotes": [
+              "Enter the bedroom."
+            ],
+            "carryover": [
+              "The entered bedroom is the bedroom exited in the next stage."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_entity",
+              "text": "Continue with the bedroom uniquely established by the preceding entry.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The completed exit from the bedroom through its right-side door.",
+              "candidate_quotes": [
+                "exit the bedroom using the door on the right."
+              ]
+            },
+            "process": {
+              "text": "Turn right and exit the bedroom using the door on the right.",
+              "candidate_quotes": [
+                "Turn right",
+                "exit the bedroom using the door on the right."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Exiting the bedroom through the specified door completes this stage; the boundary adds no physical stop.",
+              "candidate_quotes": [
+                "exit the bedroom using the door on the right."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Turn right, then use the door on the right to exit.",
+              "candidate_quotes": [
+                "Turn right",
+                "door on the right"
+              ]
+            },
+            "source_quotes": [
+              "Turn right and exit the bedroom using the door on the right."
+            ],
+            "carryover": [
+              "The completed bedroom exit establishes the pose from which the straight movement begins."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed bedroom exit; going straight is the first unperformed action.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "A bedroom entered after passing the stairs, with the final waiting position near its entrance.",
+              "candidate_quotes": [
+                "until you enter a bedroom",
+                "Wait near the entrance."
+              ]
+            },
+            "process": {
+              "text": "Go straight, pass the stairs. Continue straight until you enter a bedroom. Wait near the entrance.",
+              "candidate_quotes": [
+                "Go straight, pass the stairs.",
+                "Continue straight until you enter a bedroom.",
+                "Wait near the entrance."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Wait near the entrance of the bedroom entered after the straight traversal.",
+              "candidate_quotes": [
+                "Wait near the entrance."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Proceed straight past the stairs and continue straight until entering a bedroom; wait near that bedroom's entrance.",
+              "candidate_quotes": [
+                "Go straight, pass the stairs.",
+                "Continue straight until you enter a bedroom.",
+                "near the entrance"
+              ]
+            },
+            "source_quotes": [
+              "Go straight, pass the stairs.",
+              "Continue straight until you enter a bedroom.",
+              "Wait near the entrance."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The bedroom has been entered.",
+              "candidate_quote": "Enter the bedroom."
+            },
+            "next_entry": {
+              "text": "Turn right within that bedroom and exit through its right-side door.",
+              "candidate_quote": "Turn right and exit the bedroom using the door on the right."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The bedroom entered in the first stage is the uniquely established bedroom exited in the second stage."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The explicit bedroom entry supports the subsequent turn and exit from that bedroom without repeating the entry."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The bedroom exit through the right-side door is complete.",
+              "candidate_quote": "exit the bedroom using the door on the right."
+            },
+            "next_entry": {
+              "text": "Begin the straight movement from the completed exit pose.",
+              "candidate_quote": "Go straight, pass the stairs."
+            },
+            "shared_context": [
+              {
+                "kind": "orientation",
+                "text": "The completed exit establishes the current pose from which the source directs straight movement."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "After the explicit bedroom exit, the straight route past the stairs is the first remaining action; no additional location or heading is inferred."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-027",
+        "R2R-GEN-032",
+        "R2R-GEN-018",
+        "R2R-GEN-012"
+      ],
+      "system_sha256": "672bb650e3151fa99d1c04b312e20e38ebcea9811d76493081be7db7e45e061a",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a24961-e140-7932-8a36-ff8f8c38c69f"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Enter the bedroom.",
+            "requirement": "Enter the first bedroom.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Enter the bedroom."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Turn right and exit the bedroom using the door on the right.",
+            "requirement": "Turn right and exit the bedroom through the right-hand door.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Turn right and exit the bedroom using the door on the right."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Go straight, pass the stairs.",
+            "requirement": "Proceed straight and pass the stairs after exiting the bedroom.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "Go straight, pass the stairs."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "Continue straight until you enter a bedroom.",
+            "requirement": "Continue straight until entry into a bedroom; the source does not establish that it is the same bedroom as the earlier one.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "Continue straight until you enter a bedroom."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-05",
+            "source_quote": "Wait near the entrance.",
+            "requirement": "Wait near the entrance of the bedroom just entered.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "Wait near the entrance."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction lexically matches the three candidate stages; its newline separators introduce no semantic difference."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Every source action, direction, landmark relation, until condition, entry event, and final waiting placement is preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the entry, right-turn exit, stair pass, continued straight movement until the later bedroom entry, and final wait in source order without asserting unsupported cross-visit identity."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Each stage has a supported entry, process, target, and completion event; the final stage retains the until-bound movement and terminal wait."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Entering the first bedroom supports the following exit, and completing that exit supports the subsequent straight traversal without requiring redundant entry wording."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The boundaries follow explicit completed entry and exit events and preserve useful focus for the distinct succeeding route objectives."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The complete candidate is bidirectionally faithful to the source, has continuous handoffs, and adds no unsupported navigation requirement."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional location or heading.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The first bedroom interior.",
+              "candidate_quotes": [
+                "Enter the bedroom."
+              ]
+            },
+            "process": {
+              "text": "Enter the bedroom.",
+              "candidate_quotes": [
+                "Enter the bedroom."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete entry into the bedroom; no physical stop is added.",
+              "candidate_quotes": [
+                "Enter the bedroom."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": null,
+              "candidate_quotes": []
+            },
+            "source_requirement_ids": [
+              "SRC-01"
+            ],
+            "source_quotes": [
+              "Enter the bedroom."
+            ],
+            "carryover": [
+              "The agent has entered the first bedroom, establishing the region from which the next turn and exit occur."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed entry into the first bedroom.",
+              "candidate_quotes": [
+                "Turn right and exit the bedroom using the door on the right."
+              ]
+            },
+            "target": {
+              "text": "The bedroom exit through the door on the right.",
+              "candidate_quotes": [
+                "exit the bedroom using the door on the right"
+              ]
+            },
+            "process": {
+              "text": "Turn right and exit the bedroom using the right-hand door.",
+              "candidate_quotes": [
+                "Turn right and exit the bedroom using the door on the right."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the exit from the bedroom through the specified right-hand door.",
+              "candidate_quotes": [
+                "exit the bedroom using the door on the right"
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The exit must follow a right turn and use the door on the right.",
+              "candidate_quotes": [
+                "Turn right",
+                "using the door on the right"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Turn right and exit the bedroom using the door on the right."
+            ],
+            "carryover": [
+              "The bedroom exit has been completed, providing the ordinary current pose for the straight route past the stairs."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed bedroom exit; no additional heading or location is inferred.",
+              "candidate_quotes": [
+                "Go straight, pass the stairs."
+              ]
+            },
+            "target": {
+              "text": "A bedroom reached by continuing straight past the stairs, with the final waiting position near its entrance.",
+              "candidate_quotes": [
+                "Continue straight until you enter a bedroom.",
+                "Wait near the entrance."
+              ]
+            },
+            "process": {
+              "text": "Go straight past the stairs, continue straight until entering a bedroom, and wait near its entrance.",
+              "candidate_quotes": [
+                "Go straight, pass the stairs.",
+                "Continue straight until you enter a bedroom.",
+                "Wait near the entrance."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "After entering the later bedroom, wait near its entrance.",
+              "candidate_quotes": [
+                "Wait near the entrance."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Passing the stairs occurs during the straight route; the continuing straight movement lasts until bedroom entry, after which the wait remains near that entrance.",
+              "candidate_quotes": [
+                "Go straight, pass the stairs.",
+                "Continue straight until you enter a bedroom.",
+                "Wait near the entrance."
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04",
+              "SRC-05"
+            ],
+            "source_quotes": [
+              "Go straight, pass the stairs.",
+              "Continue straight until you enter a bedroom.",
+              "Wait near the entrance."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes entry into the bedroom.",
+              "candidate_quote": "Enter the bedroom."
+            },
+            "next_entry": {
+              "text": "From the established bedroom interior, the next unperformed action is to turn right and exit through the door on the right.",
+              "candidate_quote": "Turn right and exit the bedroom using the door on the right."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The bedroom entered in stage 0 is the bedroom exited in the immediately following stage."
+              },
+              {
+                "kind": "temporal_state",
+                "text": "Bedroom entry is complete before the right turn and exit begin."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The explicit bedroom entry establishes the region required for the immediately following right turn and exit; no redundant contextual preamble is necessary."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The second stage completes the bedroom exit through the right-hand door.",
+              "candidate_quote": "Turn right and exit the bedroom using the door on the right."
+            },
+            "next_entry": {
+              "text": "The next stage begins the unperformed straight movement from the ordinary pose established by that exit.",
+              "candidate_quote": "Go straight, pass the stairs."
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The bedroom exit is complete before the straight route past the stairs begins."
+              },
+              {
+                "kind": "inherited_context",
+                "text": "The ordinary current pose after the exit is sufficient for the source's unqualified instruction to go straight."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03",
+              "SRC-04",
+              "SRC-05"
+            ],
+            "handoff_rationale": "The completed exit directly supports the following straight movement. The later unqualified bedroom entry remains a new entry event without an unsupported claim of return or re-entry."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-027",
+        "R2R-REV-032",
+        "R2R-REV-018",
+        "R2R-REV-012",
+        "R2R-DIAG-13",
+        "R2R-DIAG-12",
+        "R2R-DIAG-19"
+      ],
+      "system_sha256": "fb84b9213f01862df255416eb727dd28e960ac230a11d23c0b50c14081195793",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a24962-7248-7040-a8b1-84e69482357a"
+    }
+  ]
+}

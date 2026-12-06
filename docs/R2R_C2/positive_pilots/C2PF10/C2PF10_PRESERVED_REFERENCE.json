@@ -1,0 +1,24 @@
+{
+  "status": "EXACT_HISTORICAL_PF10_PRESERVED_USER_REQUESTED_REFERENCE",
+  "source": "outputs/subtaskAdapter/v664-p2-C2PF10-candidate-20261130-r0/source",
+  "source_manifest_sha256": "14f1422ef0752f7f215166dd3673b7200da55e4a91880064077c0a9452a83607",
+  "original_success": 2,
+  "current_success": 4,
+  "original_success_retained": 2,
+  "recovery_ids": [
+    "44",
+    "859"
+  ],
+  "regression_ids": [],
+  "n": 10,
+  "not_full_population_or_large_protection": true,
+  "larger_batch_known_source_defect": "C2PG15_DECISION.json:667; noGPU executed",
+  "no_rewriting_of_original_records": true,
+  "no_formal_default_rollback": true,
+  "fallback_status": "Keep exact measured component/inputs as research reference; do not call it a newly validated modern-base policy or deploy the entire old source.",
+  "original_receipts": {
+    "C2PF10_DECISION.json": "dac6d8748663edf528d959ffc652055e3682d30c3ea5c51e6922d29f336789ee",
+    "C2PF10_PREREGISTRATION.json": "2325c11ac93650de534f2f3926ea2de89132a6b55e398ef10bc1340bb1476b68",
+    "C2PF10_MATCHED_SEGMENTATION_AUDIT.json": "42005517fec1c2e2918f9b6eab675d8a869c8b46c0132319c899602c0b152873"
+  }
+}

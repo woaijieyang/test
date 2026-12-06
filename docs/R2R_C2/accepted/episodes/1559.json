@@ -1,0 +1,240 @@
+{
+  "id": "1559",
+  "scope": "portal_event",
+  "source": "Walk through the doorway to your left, and stop as you pass through the door. ",
+  "final_Actor": "Walk through the doorway to your left, and stop as you pass through the door. ",
+  "metrics": {
+    "sr": 0.0,
+    "spl": 0.0,
+    "ndtw": 0.09261276651983608,
+    "ne": 12.211105346679688,
+    "oracle_sr": 0.0
+  },
+  "steps": 38,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2EB18-candidate-20261206-r0/records/76bb96b2d7734179e96eea34/result.json",
+  "original_record_sha256": "d5d7bd407ff59262140a85d16b915180454ef6cbeb637cbf1cd0835e95ab4a7f",
+  "trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch027/runs/D-r2r-027/trace/episodes/76bb96b2d7734179e96eea341e8d34e0a51d80c35904e6acb42c813448bc03f0/trace.jsonl",
+  "trace_sha256": "780d3a89a2bcc00a4c5c9e544402de2b1402fe1c2b3746cb7408067f538cc74f",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a249b1-b281-7bd0-994a-c599e398b3d3",
+      "actual_system_sha256": "875b5835ee65e4376c8a1983fe7ac8f8eaea3a245341fcda7d563000d464802a",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a249b2-0856-7382-a9eb-52f971cefe9f",
+      "actual_system_sha256": "e77a6794be16def19ce3bb8407014ba3f16404e68aae33f626d6c3c0d7d212fc",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Walk through the doorway to your left, and stop as you pass through the door."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start; no additional pose is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The stopping position reached while passing through the doorway on the left.",
+              "candidate_quotes": [
+                "stop as you pass through the door"
+              ]
+            },
+            "process": {
+              "text": "Walk through the doorway to the left and stop during the doorway crossing.",
+              "candidate_quotes": [
+                "Walk through the doorway to your left",
+                "stop as you pass through the door"
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The source-prescribed stop while passing through the door.",
+              "candidate_quotes": [
+                "stop as you pass through the door"
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Select the doorway to the left, and stop as the doorway is being passed through.",
+              "candidate_quotes": [
+                "doorway to your left",
+                "as you pass through the door"
+              ]
+            },
+            "source_quotes": [
+              "Walk through the doorway to your left",
+              "stop as you pass through the door"
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-022",
+        "R2R-GEN-009",
+        "R2R-GEN-017",
+        "R2R-GEN-034"
+      ],
+      "system_sha256": "875b5835ee65e4376c8a1983fe7ac8f8eaea3a245341fcda7d563000d464802a",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a249b1-b281-7bd0-994a-c599e398b3d3"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Walk through the doorway to your left, and stop as you pass through the door.",
+            "requirement": "Walk through the doorway on the left and stop while passing through that doorway.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Walk through the doorway to your left, and stop as you pass through the door."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate and rendered instruction are lexically identical."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The left-hand doorway traversal and the associated stopping condition are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The stop remains bound to passage through the selected doorway."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The single stage has a supported entry, target, process, condition, and explicit terminal event."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "not_applicable",
+            "finding_indices": [],
+            "conclusion": "The candidate contains one stage, so there is no adjacent-stage handoff."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The doorway traversal and its coupled stopping condition form one coherent objective."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate exactly preserves the complete source-directed route event without unsupported additions."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start; no additional location or pose is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The doorway to the navigator's left, with the stopping position reached while passing through it.",
+              "candidate_quotes": [
+                "the doorway to your left",
+                "stop as you pass through the door"
+              ]
+            },
+            "process": {
+              "text": "Walk through the left-hand doorway and stop during passage through the door.",
+              "candidate_quotes": [
+                "Walk through the doorway to your left, and stop as you pass through the door."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Stop while passing through the selected doorway.",
+              "candidate_quotes": [
+                "stop as you pass through the door."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "The doorway is selected relative to the navigator's left, and the stop is temporally bound to passing through it.",
+              "candidate_quotes": [
+                "to your left",
+                "as you pass through the door"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01"
+            ],
+            "source_quotes": [
+              "Walk through the doorway to your left, and stop as you pass through the door."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-022",
+        "R2R-REV-009",
+        "R2R-REV-017",
+        "R2R-REV-034",
+        "R2R-DIAG-04",
+        "R2R-DIAG-28"
+      ],
+      "system_sha256": "e77a6794be16def19ce3bb8407014ba3f16404e68aae33f626d6c3c0d7d212fc",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a249b2-0856-7382-a9eb-52f971cefe9f"
+    }
+  ]
+}

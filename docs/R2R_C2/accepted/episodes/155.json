@@ -1,0 +1,428 @@
+{
+  "id": "155",
+  "scope": "portal_event",
+  "source": "TURN SLIGHTLY TO THE RIGHT AND WALK THROUGH THE DOOR TOWARDS THE BUTLERS PANTRY, WALK FORWARD INTO THE KITCHEN, AT THE END OF THE KITCHEN COUNTER TURN LEFT TOWARDS THE HALL,  WALK FORWARD THROUGH THE OPEN DOOR TO THE SINK. ",
+  "final_Actor": "Turn slightly to the right and walk through the door towards the butler's pantry. Walk forward into the kitchen.\nIn the kitchen, at the end of the kitchen counter, turn left towards the hall. Walk forward through the open door to the sink. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 1.0,
+    "ndtw": 0.8867343398112448,
+    "ne": 2.4978251457214355,
+    "oracle_sr": 1.0
+  },
+  "steps": 48,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2EB18-candidate-20261206-r0/records/f3fe90a6e767ec5ca39b69c2/result.json",
+  "original_record_sha256": "3a7c1465ba3d18909ef03485d749a7cbf639de1152a04f13c8d144bc52272453",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EB18-gpu67/v664-p2-C2EB18-candidate-20261206-r0/navigation-batch002/runs/D-r2r-002/trace/episodes/f3fe90a6e767ec5ca39b69c2403500b3c6d96cfd79d0c826ebced70113fcd997/trace.jsonl",
+  "trace_sha256": "888d846e85405ce1efdb8d783f83e7a4ab40a0a9259216452c95ce713dc4ac85",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a249b1-1a79-7970-a82d-6a22281fe670",
+      "actual_system_sha256": "f983b130bc74d9d9e2c25e1ef67feb3e877e753208067be590f629f13c568147",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a249b1-b05c-73c1-96d6-7a5a3e286da6",
+      "actual_system_sha256": "ffb8a5e979071c96742777cc9ea3b1f3d49ef74adbd7557e7877a6c0a94ffa9f",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Turn slightly to the right and walk through the door towards the butler's pantry. Walk forward into the kitchen.",
+          "In the kitchen, at the end of the kitchen counter, turn left towards the hall. Walk forward through the open door to the sink."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional location or pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The kitchen interior reached after turning slightly right, crossing the door towards the butler's pantry, and continuing forward.",
+              "candidate_quotes": [
+                "Walk forward into the kitchen."
+              ]
+            },
+            "process": {
+              "text": "Turn slightly right, cross the door towards the butler's pantry, and continue forward into the kitchen.",
+              "candidate_quotes": [
+                "Turn slightly to the right and walk through the door towards the butler's pantry.",
+                "Walk forward into the kitchen."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Entry into the kitchen completes the stage; the boundary adds no stop.",
+              "candidate_quotes": [
+                "Walk forward into the kitchen."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The turn is slightly to the right, and the doorway traversal is towards the butler's pantry before continuing into the kitchen.",
+              "candidate_quotes": [
+                "slightly to the right",
+                "through the door towards the butler's pantry"
+              ]
+            },
+            "source_quotes": [
+              "TURN SLIGHTLY TO THE RIGHT AND WALK THROUGH THE DOOR TOWARDS THE BUTLERS PANTRY",
+              "WALK FORWARD INTO THE KITCHEN"
+            ],
+            "carryover": [
+              "The agent has entered the kitchen; its counter supplies the next turn trigger and local reference frame."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly retains the kitchen context established by the preceding entry.",
+              "candidate_quotes": [
+                "In the kitchen"
+              ]
+            },
+            "target": {
+              "text": "The sink reached by turning left at the end of the kitchen counter and walking through the open door.",
+              "candidate_quotes": [
+                "Walk forward through the open door to the sink."
+              ]
+            },
+            "process": {
+              "text": "At the end of the kitchen counter, turn left towards the hall, then walk forward through the open door to the sink.",
+              "candidate_quotes": [
+                "at the end of the kitchen counter, turn left towards the hall.",
+                "Walk forward through the open door to the sink."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The source-directed movement through the open door to the sink completes the final stage without an added stop.",
+              "candidate_quotes": [
+                "Walk forward through the open door to the sink."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The end of the kitchen counter triggers the left turn towards the hall; the subsequent path continues forward through the open door.",
+              "candidate_quotes": [
+                "at the end of the kitchen counter",
+                "turn left towards the hall",
+                "through the open door"
+              ]
+            },
+            "source_quotes": [
+              "AT THE END OF THE KITCHEN COUNTER TURN LEFT TOWARDS THE HALL",
+              "WALK FORWARD THROUGH THE OPEN DOOR TO THE SINK"
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes entry into the kitchen.",
+              "candidate_quote": "Walk forward into the kitchen."
+            },
+            "next_entry": {
+              "text": "The next stage begins in that kitchen and uses the end of its counter as the turn trigger.",
+              "candidate_quote": "In the kitchen, at the end of the kitchen counter, turn left towards the hall."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The kitchen entered in the first stage is the region containing the counter that governs the next turn."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "Kitchen entry is explicitly completed before the counter-relative turn and open-door route to the sink begin."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-013",
+        "R2R-GEN-022",
+        "R2R-GEN-032",
+        "R2R-GEN-010"
+      ],
+      "system_sha256": "f983b130bc74d9d9e2c25e1ef67feb3e877e753208067be590f629f13c568147",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a249b1-1a79-7970-a82d-6a22281fe670"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "TURN SLIGHTLY TO THE RIGHT AND WALK THROUGH THE DOOR TOWARDS THE BUTLERS PANTRY",
+            "requirement": "Turn slightly right, cross the door, and proceed toward the butler's pantry.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Turn slightly to the right and walk through the door towards the butler's pantry."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "WALK FORWARD INTO THE KITCHEN",
+            "requirement": "Walk forward and enter the kitchen.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Walk forward into the kitchen."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "AT THE END OF THE KITCHEN COUNTER TURN LEFT TOWARDS THE HALL",
+            "requirement": "At the end of the kitchen counter, turn left toward the hall.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "In the kitchen, at the end of the kitchen counter, turn left towards the hall."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "WALK FORWARD THROUGH THE OPEN DOOR TO THE SINK.",
+            "requirement": "Walk forward through the already-open door to the sink.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Walk forward through the open door to the sink."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction lexically matches the two candidate stages; the newline is only stage formatting."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All commanded movements, transitions, landmarks, directions, and the final sink destination are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the action order and keeps the counter-end trigger attached to the left turn toward the hall."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both stages have supported entries, processes, targets, conditions, and endings."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Kitchen entry completes the first stage and directly supports the second stage's kitchen-relative counter instruction."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The kitchen-entry boundary provides a supported outcome and a useful entry context for the distinct counter-turn and sink objective."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The complete candidate follows the source from the initial turn and doorway crossing through kitchen entry to the sink, without unsupported navigation requirements."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring any additional pose or location.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "Entry into the kitchen after crossing the door toward the butler's pantry.",
+              "candidate_quotes": [
+                "walk through the door towards the butler's pantry",
+                "Walk forward into the kitchen."
+              ]
+            },
+            "process": {
+              "text": "Turn slightly right, cross the door toward the butler's pantry, and walk forward into the kitchen.",
+              "candidate_quotes": [
+                "Turn slightly to the right and walk through the door towards the butler's pantry.",
+                "Walk forward into the kitchen."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete entry into the kitchen; the stage boundary adds no physical stop.",
+              "candidate_quotes": [
+                "Walk forward into the kitchen."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Preserve the slight-right turn, doorway crossing, and pantry-directed relation before kitchen entry.",
+              "candidate_quotes": [
+                "slightly to the right",
+                "through the door towards the butler's pantry"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "TURN SLIGHTLY TO THE RIGHT AND WALK THROUGH THE DOOR TOWARDS THE BUTLERS PANTRY",
+              "WALK FORWARD INTO THE KITCHEN"
+            ],
+            "carryover": [
+              "The agent has entered the kitchen, establishing the region needed for the counter-relative instruction."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly starts in the kitchen established by the preceding entry event.",
+              "candidate_quotes": [
+                "In the kitchen"
+              ]
+            },
+            "target": {
+              "text": "The sink reached by walking through the open door after the counter-end left turn.",
+              "candidate_quotes": [
+                "Walk forward through the open door to the sink."
+              ]
+            },
+            "process": {
+              "text": "At the end of the kitchen counter, turn left toward the hall and walk forward through the open door to the sink.",
+              "candidate_quotes": [
+                "at the end of the kitchen counter, turn left towards the hall.",
+                "Walk forward through the open door to the sink."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Reach the sink through the open door; no additional stop is required.",
+              "candidate_quotes": [
+                "through the open door to the sink."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The left turn occurs at the end of the kitchen counter and is directed toward the hall; the traversed door is already open.",
+              "candidate_quotes": [
+                "at the end of the kitchen counter",
+                "turn left towards the hall",
+                "through the open door"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "AT THE END OF THE KITCHEN COUNTER TURN LEFT TOWARDS THE HALL",
+              "WALK FORWARD THROUGH THE OPEN DOOR TO THE SINK."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes entry into the kitchen.",
+              "candidate_quote": "Walk forward into the kitchen."
+            },
+            "next_entry": {
+              "text": "The next stage uses that established kitchen region to locate the end of the kitchen counter.",
+              "candidate_quote": "In the kitchen, at the end of the kitchen counter, turn left towards the hall."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The kitchen entered at the end of stage 0 is the region containing the counter used to trigger stage 1's left turn."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "Kitchen entry is explicitly completed before the kitchen-relative counter instruction begins, so no additional movement or pose anchor is needed."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-013",
+        "R2R-REV-022",
+        "R2R-REV-032",
+        "R2R-REV-010",
+        "R2R-DIAG-15",
+        "R2R-DIAG-12",
+        "R2R-DIAG-13"
+      ],
+      "system_sha256": "ffb8a5e979071c96742777cc9ea3b1f3d49ef74adbd7557e7877a6c0a94ffa9f",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a249b1-b05c-73c1-96d6-7a5a3e286da6"
+    }
+  ]
+}

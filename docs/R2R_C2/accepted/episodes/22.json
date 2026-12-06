@@ -1,0 +1,442 @@
+{
+  "id": "22",
+  "scope": "portal_event",
+  "source": "Walk past the bed, through the doorway.  You'll go past the top of the stairs and a mirror.  Keep going, through the white door.  You'll be in a bedroom.  Stop and wait just inside that room. ",
+  "final_Actor": "Walk past the bed and through the doorway.\nGo past the top of the stairs and a mirror. Keep going through the white door. You'll be in a bedroom.  Stop and wait just inside that room. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 1.0,
+    "ndtw": 0.9504954669999953,
+    "ne": 0.666352391242981,
+    "oracle_sr": 1.0
+  },
+  "steps": 45,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2CS6-candidate-20261206-r0/records/9514f0ca7479e9a5c4f3e5f6/result.json",
+  "original_record_sha256": "d376c4632e652ec2303cb143413626c8e6dd50d1e11b112e084290954e360ac1",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2CS6-gpu67/v664-p2-C2CS6-candidate-20261206-r0/navigation-batch001/runs/D-r2r-001/trace/episodes/9514f0ca7479e9a5c4f3e5f64974ed159a9f6f0bf5c34db8677e59091eed2869/trace.jsonl",
+  "trace_sha256": "cab811c2fa69cc45e54ad557d16025d1d822fcc5df4fe92f37a4e6e9b92c97af",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a24a2b-e84b-79e3-b3f1-ab0fb5cc3757",
+      "actual_system_sha256": "675af88dcd70330689207ea98a26e98ca9631794ba59662b27b620450c13d124",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a24a2c-57d6-7df3-b7de-bf77b6f112b9",
+      "actual_system_sha256": "4c0a466071733f674ce20bbe8598f50891cd3f5678ac2b7039bf8ddfd8afe5a2",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Walk past the bed and through the doorway.",
+          "Go past the top of the stairs and a mirror. Keep going through the white door. You'll be in a bedroom. Stop and wait just inside that room."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring any additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "Cross the doorway after passing the bed.",
+              "candidate_quotes": [
+                "Walk past the bed and through the doorway."
+              ]
+            },
+            "process": {
+              "text": "Pass the bed and cross the doorway.",
+              "candidate_quotes": [
+                "Walk past the bed and through the doorway."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The source-commanded doorway crossing completes this stage; the boundary adds no stop.",
+              "candidate_quotes": [
+                "through the doorway."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The route passes the bed before crossing the doorway.",
+              "candidate_quotes": [
+                "past the bed",
+                "through the doorway"
+              ]
+            },
+            "source_quotes": [
+              "Walk past the bed, through the doorway."
+            ],
+            "carryover": [
+              "The doorway has been crossed, establishing the pose from which the route continues past the stairs and mirror."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed doorway crossing; no additional entry anchor is needed.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The waiting position just inside the bedroom reached through the white door.",
+              "candidate_quotes": [
+                "Stop and wait just inside that room."
+              ]
+            },
+            "process": {
+              "text": "Pass the top of the stairs and a mirror, continue through the white door into the bedroom, then stop and wait just inside it.",
+              "candidate_quotes": [
+                "Go past the top of the stairs and a mirror.",
+                "Keep going through the white door.",
+                "You'll be in a bedroom.",
+                "Stop and wait just inside that room."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Stop and wait just inside the bedroom after crossing the white door.",
+              "candidate_quotes": [
+                "Stop and wait just inside that room."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Continue past the top of the stairs and a mirror, cross the white door, and wait just inside the resulting bedroom.",
+              "candidate_quotes": [
+                "past the top of the stairs and a mirror",
+                "through the white door",
+                "in a bedroom",
+                "just inside that room"
+              ]
+            },
+            "source_quotes": [
+              "You'll go past the top of the stairs and a mirror.",
+              "Keep going, through the white door.",
+              "You'll be in a bedroom.",
+              "Stop and wait just inside that room."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first doorway has been crossed after passing the bed.",
+              "candidate_quote": "Walk past the bed and through the doorway."
+            },
+            "next_entry": {
+              "text": "The next unperformed action is to continue past the top of the stairs and a mirror.",
+              "candidate_quote": "Go past the top of the stairs and a mirror."
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The completed first doorway crossing establishes the continuation point for the route toward the white door."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first doorway crossing is an explicit completed transition. The following stage continues from that pose toward a distinct white-door crossing and the terminal waiting position inside the bedroom."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-035",
+        "R2R-GEN-003",
+        "R2R-GEN-032",
+        "R2R-GEN-009"
+      ],
+      "system_sha256": "675af88dcd70330689207ea98a26e98ca9631794ba59662b27b620450c13d124",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a24a2b-e84b-79e3-b3f1-ab0fb5cc3757"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Walk past the bed, through the doorway.",
+            "requirement": "Walk past the bed and complete the doorway crossing.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Walk past the bed and through the doorway."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "You'll go past the top of the stairs and a mirror.",
+            "requirement": "Continue past the top of the stairs and the mirror in the stated order.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Go past the top of the stairs and a mirror."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Keep going, through the white door.",
+            "requirement": "Continue onward and cross the identified white door.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Keep going through the white door."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "You'll be in a bedroom.",
+            "requirement": "Preserve that crossing the white door leads into the bedroom that supplies the final room reference.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "You'll be in a bedroom."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-05",
+            "source_quote": "Stop and wait just inside that room.",
+            "requirement": "Stop and wait just inside the bedroom.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Stop and wait just inside that room."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction reproduces both candidate stages in order; the newline is only the supplied stage separator."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All commanded movements, landmark cues, crossings, room identity, and final stop-and-wait position are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the order from the first doorway crossing through the stair-top and mirror pass, white-door crossing, bedroom entry, and final placement."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both stages have supported entries, processes, targets, and endings; the final stop and wait remains just inside the bedroom."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The first stage completes its doorway crossing, and the second continues from that established pose with the next unperformed action."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The doorway crossing provides a supported first-stage outcome, while the second stage retains the coherent route to and final placement inside the bedroom."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Every candidate command is source-supported, and every material source requirement survives in executable order."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The space beyond the first doorway, reached after passing the bed.",
+              "candidate_quotes": [
+                "through the doorway"
+              ]
+            },
+            "process": {
+              "text": "Pass the bed and cross the doorway.",
+              "candidate_quotes": [
+                "Walk past the bed and through the doorway."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the first doorway crossing; no physical stop is added at the boundary.",
+              "candidate_quotes": [
+                "through the doorway."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The bed is a pass-by landmark on the route to the doorway.",
+              "candidate_quotes": [
+                "past the bed"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01"
+            ],
+            "source_quotes": [
+              "Walk past the bed, through the doorway."
+            ],
+            "carryover": [
+              "The first doorway has been crossed, establishing the current pose for the onward route."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the pose established by crossing the first doorway; no additional critical anchor is required.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The stopping position just inside the bedroom reached through the white door.",
+              "candidate_quotes": [
+                "through the white door",
+                "You'll be in a bedroom.",
+                "Stop and wait just inside that room."
+              ]
+            },
+            "process": {
+              "text": "Pass the top of the stairs and the mirror, continue through the white door into the bedroom, then stop and wait just inside it.",
+              "candidate_quotes": [
+                "Go past the top of the stairs and a mirror.",
+                "Keep going through the white door.",
+                "You'll be in a bedroom.",
+                "Stop and wait just inside that room."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Stop and wait just inside the bedroom.",
+              "candidate_quotes": [
+                "Stop and wait just inside that room."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Preserve the stair-top and mirror pass-by cues, identify the white door, and bind “that room” to the bedroom entered through it.",
+              "candidate_quotes": [
+                "past the top of the stairs and a mirror",
+                "through the white door",
+                "You'll be in a bedroom",
+                "just inside that room"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03",
+              "SRC-04",
+              "SRC-05"
+            ],
+            "source_quotes": [
+              "You'll go past the top of the stairs and a mirror.",
+              "Keep going, through the white door.",
+              "You'll be in a bedroom.",
+              "Stop and wait just inside that room."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes the doorway crossing after passing the bed.",
+              "candidate_quote": "Walk past the bed and through the doorway."
+            },
+            "next_entry": {
+              "text": "The second stage begins with the next unperformed movement past the top of the stairs and the mirror.",
+              "candidate_quote": "Go past the top of the stairs and a mirror."
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The first doorway has been crossed, and navigation continues from the resulting current pose."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The source places the stair-top and mirror pass after the first doorway crossing. The left stage completes that crossing, so the right stage can inherit the resulting ordinary pose without repeating it."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-035",
+        "R2R-REV-003",
+        "R2R-REV-032",
+        "R2R-REV-009",
+        "R2R-DIAG-13",
+        "R2R-DIAG-16"
+      ],
+      "system_sha256": "4c0a466071733f674ce20bbe8598f50891cd3f5678ac2b7039bf8ddfd8afe5a2",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a24a2c-57d6-7df3-b7de-bf77b6f112b9"
+    }
+  ]
+}

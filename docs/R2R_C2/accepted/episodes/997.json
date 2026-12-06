@@ -1,0 +1,414 @@
+{
+  "id": "997",
+  "scope": "portal_event",
+  "source": "With the table to your left, go through the door on the right and down the stairs.  On the landing, go outside through the door rather than going down more stairs.  Stop in the doorway going outside. ",
+  "final_Actor": "With the table to your left, go through the door on the right and down the stairs to the landing.\nOn the landing, go outside through the door rather than going down more stairs.  Stop in the doorway going outside. ",
+  "metrics": {
+    "sr": 0.0,
+    "spl": 0.0,
+    "ndtw": 0.00021893090456671623,
+    "ne": 5.992166519165039,
+    "oracle_sr": 1.0
+  },
+  "steps": 500,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2EB18-candidate-20261206-r0/records/73f88de1670e35e594feadef/result.json",
+  "original_record_sha256": "63fe77423ea53ea11af1fd239c1e15bb8364352e339d7e7deb50363516d23e1b",
+  "trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch179/runs/D-r2r-179/trace/episodes/73f88de1670e35e594feadef7a6d532caaf95db6da72c0a7b2f5e886f6264edc/trace.jsonl",
+  "trace_sha256": "692b39c65a087b94eecc93c15ef8297a5be2540a2b98a66a279ba69b1e98ed38",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a249b1-3e1a-7f72-9b8e-d965ffa49f8a",
+      "actual_system_sha256": "bd3877aa18c93e936654f51a2c4ca66afaf407b008e60db1e68b9591968007d9",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a249b1-f071-7343-b302-c8c4415c2f99",
+      "actual_system_sha256": "9adfd0fbff59380f63e5980b1fd1c8adc0c181a820f4a50bf841bc2e2123d121",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "With the table to your left, go through the door on the right and down the stairs to the landing.",
+          "On the landing, go outside through the door rather than going down more stairs. Stop in the doorway going outside."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start with the table-to-left reference supplied by the instruction.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The landing reached by crossing the right-hand door and descending the stairs.",
+              "candidate_quotes": [
+                "go through the door on the right and down the stairs to the landing."
+              ]
+            },
+            "process": {
+              "text": "Keep the table to the left, cross the door on the right, and descend the stairs to the landing.",
+              "candidate_quotes": [
+                "With the table to your left",
+                "go through the door on the right and down the stairs to the landing."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The stair descent ends at the landing, which establishes the next stage's selection point.",
+              "candidate_quotes": [
+                "down the stairs to the landing."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The table is to the agent's left, and the selected door is on the right.",
+              "candidate_quotes": [
+                "With the table to your left",
+                "door on the right"
+              ]
+            },
+            "source_quotes": [
+              "With the table to your left, go through the door on the right and down the stairs.",
+              "On the landing"
+            ],
+            "carryover": [
+              "The stair descent establishes the landing as the location for choosing the outside door."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "explicit_context",
+              "text": "Continue from the landing reached by the preceding stair descent.",
+              "candidate_quotes": [
+                "On the landing"
+              ]
+            },
+            "target": {
+              "text": "The doorway leading outside, where the agent must stop.",
+              "candidate_quotes": [
+                "Stop in the doorway going outside."
+              ]
+            },
+            "process": {
+              "text": "From the landing, take the door leading outside instead of descending further, then stop in that doorway.",
+              "candidate_quotes": [
+                "On the landing, go outside through the door rather than going down more stairs.",
+                "Stop in the doorway going outside."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The final required position is stopped in the doorway leading outside.",
+              "candidate_quotes": [
+                "Stop in the doorway going outside."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "At the landing, choose the outside door rather than the route continuing down more stairs.",
+              "candidate_quotes": [
+                "On the landing",
+                "go outside through the door rather than going down more stairs"
+              ]
+            },
+            "source_quotes": [
+              "On the landing, go outside through the door rather than going down more stairs.",
+              "Stop in the doorway going outside."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes the descent at the landing.",
+              "candidate_quote": "down the stairs to the landing."
+            },
+            "next_entry": {
+              "text": "The next stage begins on that landing with the outside-door choice.",
+              "candidate_quote": "On the landing"
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The landing reached after the stair descent is the location from which the outside door must be taken."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "Reaching the landing completes the first maneuver and establishes the source-supported context for choosing the outside door instead of descending further."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-009",
+        "R2R-GEN-032",
+        "R2R-GEN-017",
+        "R2R-GEN-003"
+      ],
+      "system_sha256": "bd3877aa18c93e936654f51a2c4ca66afaf407b008e60db1e68b9591968007d9",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a249b1-3e1a-7f72-9b8e-d965ffa49f8a"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "With the table to your left, go through the door on the right and down the stairs.",
+            "requirement": "Keep the table on the left as the initial reference, cross the right-hand door, and descend the stairs to the landing established by the following clause.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "With the table to your left, go through the door on the right and down the stairs to the landing."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "On the landing, go outside through the door rather than going down more stairs.",
+            "requirement": "From the landing, choose and cross the outside door instead of continuing down additional stairs.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "On the landing, go outside through the door rather than going down more stairs."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Stop in the doorway going outside.",
+            "requirement": "Stop in the outside doorway as the final placement.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Stop in the doorway going outside."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction preserves the candidate wording; the newline is only the stage separator."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All route actions, spatial references, the rejected continuation down more stairs, and the final doorway stop are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The landing correctly anchors the outside-door choice, and the stop remains attached to the doorway used to go outside."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both stages have supported entries, processes, targets, and endings; the final stage retains the explicit stop."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The first stage reaches the landing, which is the explicit entry context for the outside-door action in the second stage."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The landing is a supported completion point, and the subsequent outside-door choice and doorway stop form a useful distinct objective."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate faithfully executes the complete route in order without adding an unsupported navigation requirement."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start with the source-specified table relation; no additional pose is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The landing reached by crossing the right-hand door and descending the stairs.",
+              "candidate_quotes": [
+                "go through the door on the right and down the stairs to the landing"
+              ]
+            },
+            "process": {
+              "text": "Keep the table on the left, cross the door on the right, and descend the stairs to the landing.",
+              "candidate_quotes": [
+                "With the table to your left, go through the door on the right and down the stairs to the landing."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Reach the landing established by the source's following landing-relative instruction; no stop is added at this boundary.",
+              "candidate_quotes": [
+                "down the stairs to the landing."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Preserve the initial table-left reference and select the door on the right.",
+              "candidate_quotes": [
+                "With the table to your left",
+                "the door on the right"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01"
+            ],
+            "source_quotes": [
+              "With the table to your left, go through the door on the right and down the stairs.",
+              "On the landing"
+            ],
+            "carryover": [
+              "The stair descent has reached the landing from which the outside door must be selected."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly begins on the landing reached by the preceding stair descent.",
+              "candidate_quotes": [
+                "On the landing"
+              ]
+            },
+            "target": {
+              "text": "The outside doorway, with the final stopping position in that doorway.",
+              "candidate_quotes": [
+                "go outside through the door",
+                "Stop in the doorway going outside."
+              ]
+            },
+            "process": {
+              "text": "From the landing, take the door outside instead of descending further, then stop in that outside doorway.",
+              "candidate_quotes": [
+                "On the landing, go outside through the door rather than going down more stairs.",
+                "Stop in the doorway going outside."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Stop in the doorway used to go outside.",
+              "candidate_quotes": [
+                "Stop in the doorway going outside."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Choose the outside door rather than the route down additional stairs.",
+              "candidate_quotes": [
+                "rather than going down more stairs"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "source_quotes": [
+              "On the landing, go outside through the door rather than going down more stairs.",
+              "Stop in the doorway going outside."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The stair descent reaches the landing without adding an intermediate stop.",
+              "candidate_quote": "down the stairs to the landing."
+            },
+            "next_entry": {
+              "text": "The next stage explicitly uses that landing as the context for selecting the outside door.",
+              "candidate_quote": "On the landing, go outside through the door rather than going down more stairs."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The landing reached after descending the stairs."
+              },
+              {
+                "kind": "temporal_state",
+                "text": "The outside-door choice occurs after reaching the landing and before any further stair descent."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first stage establishes the source-supported landing, and the second begins there with the first remaining action: choosing the outside door instead of continuing down the stairs."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-009",
+        "R2R-REV-032",
+        "R2R-REV-017",
+        "R2R-REV-003",
+        "R2R-DIAG-19",
+        "R2R-DIAG-04"
+      ],
+      "system_sha256": "9adfd0fbff59380f63e5980b1fd1c8adc0c181a820f4a50bf841bc2e2123d121",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a249b1-f071-7343-b302-c8c4415c2f99"
+    }
+  ]
+}

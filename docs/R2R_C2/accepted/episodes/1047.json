@@ -1,0 +1,567 @@
+{
+  "id": "1047",
+  "scope": "portal_event",
+  "source": "Walk forward into the sitting room ahead. Once in, turn left and walk through the doorway. Once through, turn left and walk to the bottom of the steps. Stop once you reach the door at the bottom. ",
+  "final_Actor": "Walk forward into the sitting room ahead.\nOnce in the sitting room, turn left and walk through the doorway.\nOnce through the doorway, turn left and walk to the bottom of the steps. Stop once you reach the door at the bottom. ",
+  "metrics": {
+    "sr": 0.0,
+    "spl": 0.0,
+    "ndtw": 0.8331141955760999,
+    "ne": 3.2444334030151367,
+    "oracle_sr": 0.0
+  },
+  "steps": 119,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2CF6-candidate-20261206-r0/records/cb1e242111a6ff1ca2a62f58/result.json",
+  "original_record_sha256": "11a099bf028b8bbbeac8e3e212c18c9708f527656fd9fdb9777ecc1fe418efdd",
+  "trace": "outputs/subtaskAdapter/v664-r2r-formal-20261126-r0/navigation-gpu567/navigation-batch173/runs/D-r2r-173/trace/episodes/cb1e242111a6ff1ca2a62f58b45e13500a30c67491e83e2c2e0c00ef24b9f04d/trace.jsonl",
+  "trace_sha256": "8b973daea7169a99a9d130037105506a3e59f20128d4e7644ef0fac37952b831",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a24a22-3dfd-7703-ac70-b306247b75a8",
+      "actual_system_sha256": "8e6a7d603eb342e1a4b734c88cb4d23b891601e06cc0f45b5ea5421e003a3fe8",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a24a22-da34-7311-a793-0f08d33dab96",
+      "actual_system_sha256": "44ef2fb2fdebaa0e0a349c8b488225988550c2863ecb44c396af3f099422d92f",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Walk forward into the sitting room ahead.",
+          "Once in the sitting room, turn left and walk through the doorway.",
+          "Once through the doorway, turn left and walk to the bottom of the steps. Stop once you reach the door at the bottom."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring any additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The sitting room ahead, entered by walking forward.",
+              "candidate_quotes": [
+                "Walk forward into the sitting room ahead."
+              ]
+            },
+            "process": {
+              "text": "Walk forward into the sitting room ahead.",
+              "candidate_quotes": [
+                "Walk forward into the sitting room ahead."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Entry into the sitting room completes this stage; the boundary adds no physical stop.",
+              "candidate_quotes": [
+                "into the sitting room ahead"
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The movement is forward into the sitting room ahead.",
+              "candidate_quotes": [
+                "forward into the sitting room ahead"
+              ]
+            },
+            "source_quotes": [
+              "Walk forward into the sitting room ahead."
+            ],
+            "carryover": [
+              "Entry into the sitting room establishes the region for the following left turn and doorway crossing."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage begins once the sitting room has been entered.",
+              "candidate_quotes": [
+                "Once in the sitting room"
+              ]
+            },
+            "target": {
+              "text": "The doorway crossed after turning left inside the sitting room.",
+              "candidate_quotes": [
+                "turn left and walk through the doorway."
+              ]
+            },
+            "process": {
+              "text": "Once in the sitting room, turn left and walk through the doorway.",
+              "candidate_quotes": [
+                "turn left and walk through the doorway."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Crossing through the doorway completes this stage; the boundary adds no physical stop.",
+              "candidate_quotes": [
+                "walk through the doorway."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The left turn and doorway crossing occur once inside the sitting room.",
+              "candidate_quotes": [
+                "Once in the sitting room",
+                "turn left"
+              ]
+            },
+            "source_quotes": [
+              "Once in, turn left and walk through the doorway."
+            ],
+            "carryover": [
+              "The doorway crossing establishes the entry context for the next left turn and descent-side destination."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage begins once the doorway has been crossed.",
+              "candidate_quotes": [
+                "Once through the doorway"
+              ]
+            },
+            "target": {
+              "text": "The door at the bottom, reached after turning left and walking to the bottom of the steps.",
+              "candidate_quotes": [
+                "Stop once you reach the door at the bottom."
+              ]
+            },
+            "process": {
+              "text": "Once through the doorway, turn left and walk to the bottom of the steps. Stop once you reach the door at the bottom.",
+              "candidate_quotes": [
+                "turn left and walk to the bottom of the steps.",
+                "Stop once you reach the door at the bottom."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Reaching the door at the bottom and stopping there is the source-prescribed terminal event.",
+              "candidate_quotes": [
+                "Stop once you reach the door at the bottom."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "After crossing the doorway, turn left, proceed to the bottom of the steps, and stop only once the door at the bottom is reached.",
+              "candidate_quotes": [
+                "Once through the doorway",
+                "turn left",
+                "to the bottom of the steps",
+                "once you reach the door at the bottom"
+              ]
+            },
+            "source_quotes": [
+              "Once through, turn left and walk to the bottom of the steps.",
+              "Stop once you reach the door at the bottom."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The sitting room has been entered.",
+              "candidate_quote": "Walk forward into the sitting room ahead."
+            },
+            "next_entry": {
+              "text": "The next stage starts inside that sitting room with the left turn.",
+              "candidate_quote": "Once in the sitting room, turn left and walk through the doorway."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The entered sitting room establishes the region for the doorway-crossing maneuver."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "Entering the sitting room is an explicit completed transition, and the next source clause begins once inside it."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The doorway has been crossed.",
+              "candidate_quote": "Once in the sitting room, turn left and walk through the doorway."
+            },
+            "next_entry": {
+              "text": "The next stage begins beyond that doorway with the following left turn.",
+              "candidate_quote": "Once through the doorway, turn left and walk to the bottom of the steps."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The completed doorway crossing establishes the context for the next left turn and movement toward the bottom of the steps."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The source explicitly makes crossing the doorway the prerequisite for the next left turn and final approach."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-024",
+        "R2R-GEN-016",
+        "R2R-GEN-006",
+        "R2R-GEN-011"
+      ],
+      "system_sha256": "8e6a7d603eb342e1a4b734c88cb4d23b891601e06cc0f45b5ea5421e003a3fe8",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a24a22-3dfd-7703-ac70-b306247b75a8"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Walk forward into the sitting room ahead.",
+            "requirement": "Walk forward and enter the sitting room ahead.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Walk forward into the sitting room ahead."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Once in, turn left and walk through the doorway.",
+            "requirement": "After entering the sitting room, turn left and cross the doorway.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Once in the sitting room, turn left and walk through the doorway."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Once through, turn left and walk to the bottom of the steps.",
+            "requirement": "After crossing the doorway, turn left and walk to the bottom of the steps.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "Once through the doorway, turn left and walk to the bottom of the steps."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "Stop once you reach the door at the bottom.",
+            "requirement": "Stop upon reaching the door at the bottom.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "Stop once you reach the door at the bottom."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction and candidate contain the same route text; newline layout introduces no lexical or semantic mismatch."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All source actions, transition triggers, target relations, and the final stop are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The sitting-room entry and doorway crossing correctly establish the two successive Once triggers, and the final stop remains bound to reaching the bottom door."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Each stage has a supported entry, process, target, and ending; the final stage preserves the required stop."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The sitting-room entry supports the subsequent left turn and doorway crossing, which in turn supports the final left turn and movement toward the bottom door."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The cuts follow explicit completed entries and expose distinct subsequent objectives without fragmenting a coupled maneuver."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The complete candidate faithfully executes the source route in order and adds no unsupported navigation requirement."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional pose or location.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The sitting room ahead.",
+              "candidate_quotes": [
+                "the sitting room ahead"
+              ]
+            },
+            "process": {
+              "text": "Walk forward and enter the sitting room ahead.",
+              "candidate_quotes": [
+                "Walk forward into the sitting room ahead."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Entry into the sitting room completes the stage without adding a physical stop.",
+              "candidate_quotes": [
+                "into the sitting room ahead"
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The sitting room is ahead of the starting position.",
+              "candidate_quotes": [
+                "ahead"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01"
+            ],
+            "source_quotes": [
+              "Walk forward into the sitting room ahead."
+            ],
+            "carryover": [
+              "The sitting room has been entered, establishing the trigger for the next left turn and doorway crossing."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly begins once the sitting room has been entered.",
+              "candidate_quotes": [
+                "Once in the sitting room"
+              ]
+            },
+            "target": {
+              "text": "The doorway crossed after turning left in the sitting room.",
+              "candidate_quotes": [
+                "turn left and walk through the doorway"
+              ]
+            },
+            "process": {
+              "text": "From inside the sitting room, turn left and walk through the doorway.",
+              "candidate_quotes": [
+                "Once in the sitting room, turn left and walk through the doorway."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Crossing through the doorway completes the stage without adding a physical stop.",
+              "candidate_quotes": [
+                "walk through the doorway"
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The left turn and doorway crossing occur only after entering the sitting room.",
+              "candidate_quotes": [
+                "Once in the sitting room"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Once in, turn left and walk through the doorway."
+            ],
+            "carryover": [
+              "The doorway has been crossed, establishing the trigger for the next left turn."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "status": "supported",
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly begins after the preceding doorway has been crossed.",
+              "candidate_quotes": [
+                "Once through the doorway"
+              ]
+            },
+            "target": {
+              "text": "The door at the bottom, reached after turning left and walking to the bottom of the steps.",
+              "candidate_quotes": [
+                "the door at the bottom"
+              ]
+            },
+            "process": {
+              "text": "After crossing the doorway, turn left, walk to the bottom of the steps, and stop upon reaching the door there.",
+              "candidate_quotes": [
+                "Once through the doorway, turn left and walk to the bottom of the steps.",
+                "Stop once you reach the door at the bottom."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Reach the door at the bottom and execute the source-required final stop.",
+              "candidate_quotes": [
+                "Stop once you reach the door at the bottom."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "The left turn follows the doorway crossing, and the stop is triggered by reaching the door at the bottom.",
+              "candidate_quotes": [
+                "Once through the doorway",
+                "once you reach the door at the bottom"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "Once through, turn left and walk to the bottom of the steps.",
+              "Stop once you reach the door at the bottom."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes entry into the sitting room.",
+              "candidate_quote": "Walk forward into the sitting room ahead."
+            },
+            "next_entry": {
+              "text": "The second stage explicitly uses that completed sitting-room entry as its trigger.",
+              "candidate_quote": "Once in the sitting room, turn left and walk through the doorway."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The agent is inside the sitting room, where the next left turn and doorway crossing begin."
+              },
+              {
+                "kind": "temporal_state",
+                "text": "Sitting-room entry is complete before the left turn."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "Entering the sitting room is an explicit completed transition that directly supports the next stage's Once-in trigger."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The second stage completes the required doorway crossing.",
+              "candidate_quote": "Once in the sitting room, turn left and walk through the doorway."
+            },
+            "next_entry": {
+              "text": "The third stage explicitly begins after that doorway crossing.",
+              "candidate_quote": "Once through the doorway, turn left and walk to the bottom of the steps."
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The doorway crossing is complete before the next left turn."
+              },
+              {
+                "kind": "inherited_context",
+                "text": "The crossed doorway supplies the source-supported context for continuing toward the bottom of the steps."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03",
+              "SRC-04"
+            ],
+            "handoff_rationale": "The actual doorway crossing establishes the trigger required for the final left turn, descent-side approach, and stop at the bottom door."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-024",
+        "R2R-REV-016",
+        "R2R-REV-006",
+        "R2R-REV-011",
+        "R2R-DIAG-07",
+        "R2R-DIAG-12",
+        "R2R-DIAG-13"
+      ],
+      "system_sha256": "44ef2fb2fdebaa0e0a349c8b488225988550c2863ecb44c396af3f099422d92f",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a24a22-da34-7311-a793-0f08d33dab96"
+    }
+  ]
+}

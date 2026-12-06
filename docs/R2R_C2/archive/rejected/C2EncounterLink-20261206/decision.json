@@ -1,0 +1,78 @@
+{
+  "status": "REJECTED_GAIN_AND_RETENTION_CANCEL_OUT",
+  "source_manifest_sha256": "2eee3f486a3a0439e3f737a8997071b8a26a8b82c561657ff682b67de2b71957",
+  "failure31_success": 5,
+  "protected46_reference_success": 46,
+  "protected46_current_success": 41,
+  "combined_reference_success": 46,
+  "combined_current_success": 46,
+  "combined_n": 77,
+  "net_success": 0,
+  "regression_ids": [
+    "155",
+    "793",
+    "1102",
+    "1327",
+    "551"
+  ],
+  "protection_groups": {
+    "accepted_component_success": {
+      "n": 16,
+      "old_success": 16.0,
+      "new_success": 12.0,
+      "retained_success": 12,
+      "recovery_ids": [],
+      "regression_ids": [
+        "155",
+        "793",
+        "1102",
+        "551"
+      ],
+      "mean_delta": {
+        "sr": -0.25,
+        "spl": -0.1980394522607145,
+        "ndtw": -0.16617158732998,
+        "ne": 2.954179994761944
+      }
+    },
+    "new_scope_original_success": {
+      "n": 10,
+      "old_success": 10.0,
+      "new_success": 9.0,
+      "retained_success": 9,
+      "recovery_ids": [],
+      "regression_ids": [
+        "1327"
+      ],
+      "mean_delta": {
+        "sr": -0.1,
+        "spl": -0.048502220263798176,
+        "ndtw": -0.011169890734402632,
+        "ne": 0.33443630230613053
+      }
+    },
+    "outside_original_success": {
+      "n": 20,
+      "old_success": 20.0,
+      "new_success": 20.0,
+      "retained_success": 20,
+      "recovery_ids": [],
+      "regression_ids": [],
+      "mean_delta": {
+        "sr": 0.0,
+        "spl": -0.006179387120016278,
+        "ndtw": 0.0014990511477181278,
+        "ne": -0.08742603734135627
+      }
+    }
+  },
+  "required_retained_success": 45,
+  "passed": false,
+  "adopted": false,
+  "published": false,
+  "first_class107_unchanged": true,
+  "attribution": "New Generator outputs changed command phrasing, grouping and route realization within the active rule scope. All outside20 retained. Correlation and matched-context traces motivate narrowing the linkage preference; individual fragment causal contributions remain unproven.",
+  "next_source_manifest_sha256": "c1992c0a0a70c77bacac18d1fd68d65ba7af0e8b14307d45a67a65e0b6a6bf63",
+  "next_pilot": "C2CL20",
+  "old_failed_gates_not_overwritten": true
+}

@@ -1,0 +1,481 @@
+{
+  "source_manifest": "3e64508166040c4c707f54410360d7b32385845caecea4dc2ba7d409ef417f54",
+  "n": 36,
+  "original_success": 17,
+  "current_success": 22,
+  "original_success_retained": 17,
+  "prior24_not_new_gain": true,
+  "reference_with_prior24": 18,
+  "improvement_vs_that_reference": 4,
+  "not36_fresh_executions": true,
+  "episodes": [
+    {
+      "id": "24",
+      "scope": "micro",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 1.0,
+        "ndtw": 0.9463305705743191,
+        "ne": 0.9162553548812866,
+        "oracle_sr": 1.0
+      },
+      "steps": 44,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "1281",
+      "scope": "micro",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 0.9203002665936202,
+        "ndtw": 0.9158228747679152,
+        "ne": 0.2269575148820877,
+        "oracle_sr": 1.0
+      },
+      "steps": 74,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "1011",
+      "scope": "micro",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 0.8909247725672631,
+        "ndtw": 0.955279034947152,
+        "ne": 0.8867810964584351,
+        "oracle_sr": 1.0
+      },
+      "steps": 77,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "1405",
+      "scope": "micro",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 0.9685843886250417,
+        "ndtw": 0.9296664312993528,
+        "ne": 0.20432081818580627,
+        "oracle_sr": 1.0
+      },
+      "steps": 53,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "1567",
+      "scope": "micro",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 1.0,
+        "ndtw": 0.9140339015951018,
+        "ne": 0.9482603669166565,
+        "oracle_sr": 1.0
+      },
+      "steps": 30,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "28",
+      "scope": "micro",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 0.9063220018053914,
+        "ndtw": 0.7425364147258605,
+        "ne": 0.9539997577667236,
+        "oracle_sr": 1.0
+      },
+      "steps": 65,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "44",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.056125011432452514,
+        "ne": 16.65044593811035,
+        "oracle_sr": 0.0
+      },
+      "steps": 121,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "140",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.027088198568394166,
+        "ne": 22.95465850830078,
+        "oracle_sr": 0.0
+      },
+      "steps": 127,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "155",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 1.0,
+        "ndtw": 0.8867343398112448,
+        "ne": 2.4978251457214355,
+        "oracle_sr": 1.0
+      },
+      "steps": 48,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "167",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 1.0,
+        "ndtw": 0.9368459318909849,
+        "ne": 0.8478789329528809,
+        "oracle_sr": 1.0
+      },
+      "steps": 27,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "551",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 0.8713139882216535,
+        "ndtw": 0.9251370301566648,
+        "ne": 1.4914401769638062,
+        "oracle_sr": 1.0
+      },
+      "steps": 96,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "622",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 1.0,
+        "ndtw": 0.9447951720003512,
+        "ne": 1.3646628856658936,
+        "oracle_sr": 1.0
+      },
+      "steps": 46,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "832",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.22611854625938205,
+        "ne": 10.118270874023438,
+        "oracle_sr": 0.0
+      },
+      "steps": 64,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "851",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 0.8365687666165736,
+        "ndtw": 0.7247342806724391,
+        "ne": 1.8525718450546265,
+        "oracle_sr": 1.0
+      },
+      "steps": 312,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "859",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.4907611123783067,
+        "ne": 4.782594203948975,
+        "oracle_sr": 0.0
+      },
+      "steps": 79,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "979",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 1.0,
+        "ndtw": 0.9495397522756956,
+        "ne": 0.2435656487941742,
+        "oracle_sr": 1.0
+      },
+      "steps": 38,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "997",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.00021893090456671623,
+        "ne": 5.992166519165039,
+        "oracle_sr": 1.0
+      },
+      "steps": 500,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "1034",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 0.754220566741576,
+        "ndtw": 0.8760088209302849,
+        "ne": 0.7036811113357544,
+        "oracle_sr": 1.0
+      },
+      "steps": 121,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "1087",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.6180139984668469,
+        "ne": 3.4097676277160645,
+        "oracle_sr": 1.0
+      },
+      "steps": 43,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "1102",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 0.8727665793530114,
+        "ndtw": 0.8986582573688989,
+        "ne": 1.0691561698913574,
+        "oracle_sr": 1.0
+      },
+      "steps": 79,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "1384",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 1.0,
+        "ndtw": 0.9153299613371688,
+        "ne": 2.2791388034820557,
+        "oracle_sr": 1.0
+      },
+      "steps": 79,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "1409",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 1.0,
+        "ndtw": 0.9171770882336819,
+        "ne": 1.3793553113937378,
+        "oracle_sr": 1.0
+      },
+      "steps": 33,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "1433",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.5083322722134623,
+        "ne": 5.706768035888672,
+        "oracle_sr": 0.0
+      },
+      "steps": 78,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "1559",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.09261276651983608,
+        "ne": 12.211105346679688,
+        "oracle_sr": 0.0
+      },
+      "steps": 38,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "32",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.08141002311719725,
+        "ne": 9.472062110900879,
+        "oracle_sr": 1.0
+      },
+      "steps": 162,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "180",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.021847307329971203,
+        "ne": 8.488304138183594,
+        "oracle_sr": 0.0
+      },
+      "steps": 201,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "381",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.13772571838331293,
+        "ne": 7.31806755065918,
+        "oracle_sr": 1.0
+      },
+      "steps": 315,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "403",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.8259671892979121,
+        "ne": 3.1145849227905273,
+        "oracle_sr": 0.0
+      },
+      "steps": 32,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "592",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.14094090158551953,
+        "ne": 9.607109069824219,
+        "oracle_sr": 1.0
+      },
+      "steps": 123,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "1047",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 0.0,
+        "spl": 0.0,
+        "ndtw": 0.8331141955760999,
+        "ne": 3.2444334030151367,
+        "oracle_sr": 0.0
+      },
+      "steps": 119,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "22",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 1.0,
+        "ndtw": 0.9504954669999953,
+        "ne": 0.666352391242981,
+        "oracle_sr": 1.0
+      },
+      "steps": 45,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "233",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 1.0,
+        "ndtw": 0.7194258096121293,
+        "ne": 1.4614278078079224,
+        "oracle_sr": 1.0
+      },
+      "steps": 45,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "793",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 0.6383862239688298,
+        "ndtw": 0.5720340437162956,
+        "ne": 1.3189849853515625,
+        "oracle_sr": 1.0
+      },
+      "steps": 127,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "1116",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 1.0,
+        "ndtw": 0.939722923194784,
+        "ne": 1.7089176177978516,
+        "oracle_sr": 1.0
+      },
+      "steps": 54,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "1349",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 1.0,
+        "ndtw": 0.9093368179507298,
+        "ne": 1.5091288089752197,
+        "oracle_sr": 1.0
+      },
+      "steps": 61,
+      "actual_source_label": "current"
+    },
+    {
+      "id": "1471",
+      "scope": "portal_event",
+      "metrics": {
+        "sr": 1.0,
+        "spl": 0.27729383471663344,
+        "ndtw": 0.06838130499935414,
+        "ne": 1.6314568519592285,
+        "oracle_sr": 1.0
+      },
+      "steps": 294,
+      "actual_source_label": "current"
+    }
+  ]
+}

@@ -1,0 +1,569 @@
+{
+  "id": "233",
+  "scope": "portal_event",
+  "source": "Turn right, go through the doorway and head up the stairs. Once you get up the stairs to the landing turn right and head through that doorway. Go into the room ahead of you. There should be a door to your left, and in front of you should be a fireplace with a portrait of a man above it. You are at your destination. ",
+  "final_Actor": "Turn right, go through the doorway, and head up the stairs to the landing.\nAt the landing, turn right and head through that doorway.\nGo into the room ahead of you. There should be a door to your left, and in front of you should be a fireplace with a portrait of a man above it. You are at your destination. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 1.0,
+    "ndtw": 0.7194258096121293,
+    "ne": 1.4614278078079224,
+    "oracle_sr": 1.0
+  },
+  "steps": 45,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2CS6-candidate-20261206-r0/records/cb1c57db9f40cc8579649739/result.json",
+  "original_record_sha256": "b6e28793ffa2cc100f242c0ccceb57fc54663a05efb5440522a8f4c8ac6517d7",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2CS6-gpu67/v664-p2-C2CS6-candidate-20261206-r0/navigation-batch002/runs/D-r2r-002/trace/episodes/cb1c57db9f40cc85796497392a11cfd243f23ab593e589c3cd48538dd62b0ff8/trace.jsonl",
+  "trace_sha256": "559d31c586a139903ace208c1cb3589fa2d794d637b0e7026abef1b77712b3aa",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a24a2b-e84d-7df1-880f-1cb9daa7a252",
+      "actual_system_sha256": "3250456cbc2edc8e735da7f4612641a96bd8729ef9878259d7923a9ac2a6fb75",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a24a2c-ccfb-7331-ad19-ef6fb0f6b2a3",
+      "actual_system_sha256": "ac40ddd2a89eb5f40719a9e4eebb65d489a02a5ad0296970575572e8b8eb3f66",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Turn right, go through the doorway, and head up the stairs to the landing.",
+          "At the landing, turn right and head through that doorway.",
+          "Go into the room ahead of you. There should be a door to your left, and in front of you should be a fireplace with a portrait of a man above it. You are at your destination."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The landing at the top of the stairs.",
+              "candidate_quotes": [
+                "head up the stairs to the landing."
+              ]
+            },
+            "process": {
+              "text": "Turn right, cross the doorway, and ascend the stairs to the landing.",
+              "candidate_quotes": [
+                "Turn right, go through the doorway, and head up the stairs to the landing."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Reaching the landing completes the stair ascent; no stop is added.",
+              "candidate_quotes": [
+                "head up the stairs to the landing."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Turn right before crossing the doorway, then ascend the stairs to the landing.",
+              "candidate_quotes": [
+                "Turn right, go through the doorway",
+                "head up the stairs to the landing"
+              ]
+            },
+            "source_quotes": [
+              "Turn right, go through the doorway and head up the stairs.",
+              "Once you get up the stairs to the landing"
+            ],
+            "carryover": [
+              "The stair landing establishes the location and frame for the next right turn."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage begins at the landing reached by the preceding stair ascent.",
+              "candidate_quotes": [
+                "At the landing"
+              ]
+            },
+            "target": {
+              "text": "Cross the doorway selected by turning right at the landing.",
+              "candidate_quotes": [
+                "turn right and head through that doorway."
+              ]
+            },
+            "process": {
+              "text": "At the landing, turn right and pass through the referenced doorway.",
+              "candidate_quotes": [
+                "At the landing, turn right and head through that doorway."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Crossing the landing-side doorway completes this stage; no stop is added.",
+              "candidate_quotes": [
+                "head through that doorway."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The right turn and doorway crossing are performed at the stair landing.",
+              "candidate_quotes": [
+                "At the landing",
+                "turn right",
+                "through that doorway"
+              ]
+            },
+            "source_quotes": [
+              "Once you get up the stairs to the landing turn right and head through that doorway."
+            ],
+            "carryover": [
+              "The crossed doorway establishes the position from which the commanded room is ahead."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed doorway crossing; the room ahead is the next commanded destination.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "Enter the room ahead, identified at the destination by the left-side door and the fireplace with a man's portrait in front.",
+              "candidate_quotes": [
+                "Go into the room ahead of you.",
+                "There should be a door to your left, and in front of you should be a fireplace with a portrait of a man above it."
+              ]
+            },
+            "process": {
+              "text": "Enter the room ahead and retain the stated destination observations and their viewpoint-relative positions.",
+              "candidate_quotes": [
+                "Go into the room ahead of you.",
+                "There should be a door to your left, and in front of you should be a fireplace with a portrait of a man above it."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Entering the specified room reaches the stated destination; no physical stop is prescribed.",
+              "candidate_quotes": [
+                "Go into the room ahead of you.",
+                "You are at your destination."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The room is ahead from the post-doorway pose; at the destination, a door should be on the left and the fireplace should be in front with the portrait above it.",
+              "candidate_quotes": [
+                "room ahead of you",
+                "a door to your left",
+                "in front of you should be a fireplace",
+                "a portrait of a man above it"
+              ]
+            },
+            "source_quotes": [
+              "Go into the room ahead of you.",
+              "There should be a door to your left, and in front of you should be a fireplace with a portrait of a man above it.",
+              "You are at your destination."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The stair ascent reaches the landing.",
+              "candidate_quote": "head up the stairs to the landing."
+            },
+            "next_entry": {
+              "text": "The next turn begins at that landing.",
+              "candidate_quote": "At the landing, turn right and head through that doorway."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The reached stair landing is the location of the next right turn."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "Reaching the landing completes the ascent and supplies the explicit location for the next right turn and doorway crossing."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The landing-side doorway has been crossed.",
+              "candidate_quote": "head through that doorway."
+            },
+            "next_entry": {
+              "text": "The first remaining action is to enter the room ahead.",
+              "candidate_quote": "Go into the room ahead of you."
+            },
+            "shared_context": [
+              {
+                "kind": "orientation",
+                "text": "The post-doorway pose supplies the viewpoint from which the commanded room is ahead."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The doorway crossing is complete, while entering the room ahead remains a separate commanded crossing and destination event."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-032",
+        "R2R-GEN-012",
+        "R2R-GEN-017",
+        "R2R-GEN-003"
+      ],
+      "system_sha256": "3250456cbc2edc8e735da7f4612641a96bd8729ef9878259d7923a9ac2a6fb75",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a24a2b-e84d-7df1-880f-1cb9daa7a252"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Turn right, go through the doorway and head up the stairs. Once you get up the stairs to the landing",
+            "requirement": "Turn right, cross the doorway, and ascend the stairs to the landing.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Turn right, go through the doorway, and head up the stairs to the landing."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "turn right and head through that doorway.",
+            "requirement": "At the landing, turn right and cross the indicated doorway.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "At the landing, turn right and head through that doorway."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Go into the room ahead of you.",
+            "requirement": "Enter the room ahead after crossing the landing doorway.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "Go into the room ahead of you."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "There should be a door to your left, and in front of you should be a fireplace with a portrait of a man above it. You are at your destination.",
+            "requirement": "Preserve the destination-identifying observations: a door on the left and a fireplace ahead with a portrait of a man above it, without converting them into additional visits.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "There should be a door to your left, and in front of you should be a fireplace with a portrait of a man above it. You are at your destination."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction matches the candidate stages lexically; newline and trailing-space differences are nonsemantic."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All commanded transitions, the landing refinement, destination-room entry, and destination-identifying observations are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The landing correctly closes the stair ascent and anchors the subsequent right turn and doorway crossing; the room entry follows in source order."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Each stage has a supported entry, process, target, and ending, and the final observation cues remain descriptive rather than additional destinations."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both adjacent transitions preserve the source-supported state: arrival at the landing and completion of the landing-doorway crossing."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The landing, subsequent doorway crossing, and final destination-room entry form supported, locally focused stages without fragmenting a coupled maneuver."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The complete candidate preserves the source route and adds no unsupported movement, arrival, stop, or landmark visit."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional pose or location.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The stair landing reached after the right turn and doorway crossing.",
+              "candidate_quotes": [
+                "head up the stairs to the landing"
+              ]
+            },
+            "process": {
+              "text": "Turn right, cross the doorway, and ascend the stairs to the landing.",
+              "candidate_quotes": [
+                "Turn right, go through the doorway, and head up the stairs to the landing."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Reach the landing at the top of the prescribed stair ascent; no physical stop is added.",
+              "candidate_quotes": [
+                "head up the stairs to the landing"
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The landing is the source-supported endpoint refinement for the stair ascent.",
+              "candidate_quotes": [
+                "to the landing"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01"
+            ],
+            "source_quotes": [
+              "Turn right, go through the doorway and head up the stairs. Once you get up the stairs to the landing"
+            ],
+            "carryover": [
+              "The stair ascent has reached the landing, which supplies the entry context for the next right turn."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly begins at the landing established by the preceding ascent.",
+              "candidate_quotes": [
+                "At the landing"
+              ]
+            },
+            "target": {
+              "text": "The doorway selected after turning right at the landing.",
+              "candidate_quotes": [
+                "turn right and head through that doorway"
+              ]
+            },
+            "process": {
+              "text": "At the landing, turn right and cross the indicated doorway.",
+              "candidate_quotes": [
+                "At the landing, turn right and head through that doorway."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the crossing of the doorway selected at the landing; no physical stop is required.",
+              "candidate_quotes": [
+                "head through that doorway"
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The right turn and doorway selection are anchored to the landing.",
+              "candidate_quotes": [
+                "At the landing",
+                "turn right"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Once you get up the stairs to the landing turn right and head through that doorway."
+            ],
+            "carryover": [
+              "The landing doorway has been crossed; the room ahead remains the next unperformed destination."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed landing-doorway crossing; the first unperformed action is entry into the room ahead.",
+              "candidate_quotes": [
+                "Go into the room ahead of you."
+              ]
+            },
+            "target": {
+              "text": "The room ahead, identified as the destination by the left-hand door and the fireplace ahead with a portrait above it.",
+              "candidate_quotes": [
+                "Go into the room ahead of you.",
+                "There should be a door to your left, and in front of you should be a fireplace with a portrait of a man above it."
+              ]
+            },
+            "process": {
+              "text": "Enter the room ahead and use the stated spatial observations to identify the destination.",
+              "candidate_quotes": [
+                "Go into the room ahead of you.",
+                "There should be a door to your left, and in front of you should be a fireplace with a portrait of a man above it. You are at your destination."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The destination is established by entry into the room ahead with the stated identifying observations; the source does not require a physical stop.",
+              "candidate_quotes": [
+                "Go into the room ahead of you.",
+                "You are at your destination."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The door is expected on the left; the fireplace is expected ahead with a portrait of a man above it. These are destination-identifying observations, not extra visit commands.",
+              "candidate_quotes": [
+                "There should be a door to your left",
+                "in front of you should be a fireplace with a portrait of a man above it"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "Go into the room ahead of you.",
+              "There should be a door to your left, and in front of you should be a fireplace with a portrait of a man above it. You are at your destination."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage reaches the landing after the doorway crossing and stair ascent.",
+              "candidate_quote": "head up the stairs to the landing"
+            },
+            "next_entry": {
+              "text": "The next stage explicitly uses that landing as the context for its right turn.",
+              "candidate_quote": "At the landing, turn right and head through that doorway."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The landing reached at the end of the stair ascent."
+              },
+              {
+                "kind": "temporal_state",
+                "text": "The ascent is complete before the landing-relative right turn begins."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The left stage explicitly reaches the source-supported landing, and the right stage begins there with the next unperformed turn and doorway crossing."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The second stage completes the crossing of the doorway selected at the landing.",
+              "candidate_quote": "head through that doorway."
+            },
+            "next_entry": {
+              "text": "The next stage continues from that crossing by entering the room ahead.",
+              "candidate_quote": "Go into the room ahead of you."
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The landing doorway has been crossed, leaving the room ahead as the next source-directed target."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03",
+              "SRC-04"
+            ],
+            "handoff_rationale": "The doorway crossing is actually completed before the candidate commands entry into the room ahead, preserving the source event order without inventing a pose or stop."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-032",
+        "R2R-REV-012",
+        "R2R-REV-017",
+        "R2R-REV-003",
+        "R2R-DIAG-13",
+        "R2R-DIAG-12"
+      ],
+      "system_sha256": "ac40ddd2a89eb5f40719a9e4eebb65d489a02a5ad0296970575572e8b8eb3f66",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a24a2c-ccfb-7331-ad19-ef6fb0f6b2a3"
+    }
+  ]
+}

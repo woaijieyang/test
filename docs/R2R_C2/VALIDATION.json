@@ -1,0 +1,17 @@
+{
+  "status": "VALIDATED_DELIVERY_BEFORE_PUBLICATION",
+  "base_commit": "2d865663e8292bfcfb1c63b350e53ed5142644b8",
+  "measured_semantic_source_manifest": "3e64508166040c4c707f54410360d7b32385845caecea4dc2ba7d409ef417f54",
+  "original_Actor_or_model_changes": 0,
+  "template_changes": 0,
+  "shared_semantic_Schema_RxR_changes": 0,
+  "server_repository_tests": 433,
+  "server_tests_skipped": 0,
+  "actual_episode_contexts_checked": 36,
+  "actual_role_calls_checked": 72,
+  "operational_CLI_equal_measured_configuration": true,
+  "original_source_versions_not_relabelled": true,
+  "rejected_and_unvalidated_rules_not_active": true,
+  "scientific_data": "accepted/index.json and accepted/episodes",
+  "software_tests_not_NAV_performance": true
+}

@@ -1,0 +1,423 @@
+{
+  "id": "832",
+  "scope": "portal_event",
+  "source": "Walk toward the oven.  Go through the archway on your right that is past the painting of the girl in a blue bonnet.  Go through the doorway on your left.  Stop in front of the small sink, before you reach the grill. ",
+  "final_Actor": "Walk toward the oven.  Go through the archway on your right that is past the painting of the girl in a blue bonnet.\nGo through the doorway on your left.  Stop in front of the small sink, before you reach the grill. ",
+  "metrics": {
+    "sr": 0.0,
+    "spl": 0.0,
+    "ndtw": 0.22611854625938205,
+    "ne": 10.118270874023438,
+    "oracle_sr": 0.0
+  },
+  "steps": 64,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2EB18-candidate-20261206-r0/records/eaa610a4f19c6d9d71496bba/result.json",
+  "original_record_sha256": "8fe848264c445ca6d242c54ed5fcf34eb8894c4c8c81e8b13c47c52343b8787b",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2EV10-gpu67/v664-p2-C2EV10-candidate-20261206-r0/navigation-batch002/runs/D-r2r-002/trace/episodes/eaa610a4f19c6d9d71496bba1a90032582fed6205af60e7ff6b18218d4990dc1/trace.jsonl",
+  "trace_sha256": "63d8ae52d8df89641e193df790731e0e9ad518b5efc0dd63258c1f541e6fa4a2",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a249b0-b672-7a93-ad12-7ae10b32fbd3",
+      "actual_system_sha256": "ea3fb3c53c1838921538b4386d155d61df3f27d739b9386e7a868c4153d4c7a2",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a249b1-2a8a-7983-ac8b-acf664d2caa8",
+      "actual_system_sha256": "d220bc5e94b05bd307733f880d2432d417e10213ff9158bcb1ecee011539603f",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Walk toward the oven. Go through the archway on your right that is past the painting of the girl in a blue bonnet.",
+          "Go through the doorway on your left. Stop in front of the small sink, before you reach the grill."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring an additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The right-hand archway past the painting of the girl in a blue bonnet, crossed after moving toward the oven.",
+              "candidate_quotes": [
+                "Go through the archway on your right that is past the painting of the girl in a blue bonnet."
+              ]
+            },
+            "process": {
+              "text": "Move toward the oven, identify the right-hand archway using the painting, and pass through it.",
+              "candidate_quotes": [
+                "Walk toward the oven.",
+                "Go through the archway on your right that is past the painting of the girl in a blue bonnet."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Crossing the specified right-hand archway completes the stage; no physical stop is added.",
+              "candidate_quotes": [
+                "Go through the archway on your right that is past the painting of the girl in a blue bonnet."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "The archway is on the right and past the painting of the girl in a blue bonnet.",
+              "candidate_quotes": [
+                "archway on your right",
+                "past the painting of the girl in a blue bonnet"
+              ]
+            },
+            "source_quotes": [
+              "Walk toward the oven.",
+              "Go through the archway on your right that is past the painting of the girl in a blue bonnet."
+            ],
+            "carryover": [
+              "The right-hand archway has been crossed, establishing the pose from which the left-hand doorway is selected."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the supported pose after crossing the right-hand archway; the left-hand doorway crossing is the first unperformed action.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The terminal stopping position in front of the small sink and before the grill, reached after crossing the left-hand doorway.",
+              "candidate_quotes": [
+                "Stop in front of the small sink, before you reach the grill."
+              ]
+            },
+            "process": {
+              "text": "Cross the doorway on the left, then stop in front of the small sink before reaching the grill.",
+              "candidate_quotes": [
+                "Go through the doorway on your left.",
+                "Stop in front of the small sink, before you reach the grill."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The source-required terminal stop in front of the small sink, before the grill.",
+              "candidate_quotes": [
+                "Stop in front of the small sink, before you reach the grill."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "The doorway is on the left, and the final stop is in front of the small sink before reaching the grill.",
+              "candidate_quotes": [
+                "doorway on your left",
+                "in front of the small sink",
+                "before you reach the grill"
+              ]
+            },
+            "source_quotes": [
+              "Go through the doorway on your left.",
+              "Stop in front of the small sink, before you reach the grill."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The specified right-hand archway is crossed.",
+              "candidate_quote": "Go through the archway on your right that is past the painting of the girl in a blue bonnet."
+            },
+            "next_entry": {
+              "text": "From the resulting pose, cross the doorway on the left.",
+              "candidate_quote": "Go through the doorway on your left."
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The completed archway crossing establishes the current pose for selecting and crossing the left-hand doorway."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first stage explicitly completes the right-hand archway crossing. The second stage begins with the next unperformed crossing through the doorway on the left, so no additional movement or stop is inferred."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-027",
+        "R2R-GEN-035",
+        "R2R-GEN-009",
+        "R2R-GEN-022"
+      ],
+      "system_sha256": "ea3fb3c53c1838921538b4386d155d61df3f27d739b9386e7a868c4153d4c7a2",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a249b0-b672-7a93-ad12-7ae10b32fbd3"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Walk toward the oven.",
+            "requirement": "Approach the oven before selecting and crossing the archway.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Walk toward the oven."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Go through the archway on your right that is past the painting of the girl in a blue bonnet.",
+            "requirement": "Cross the right-hand archway identified as being past the painting of the girl in a blue bonnet.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Go through the archway on your right that is past the painting of the girl in a blue bonnet."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Go through the doorway on your left.",
+            "requirement": "After the archway crossing, cross the doorway on the left.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Go through the doorway on your left."
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-04",
+            "source_quote": "Stop in front of the small sink, before you reach the grill.",
+            "requirement": "Stop in front of the small sink before reaching the grill, preserving the terminal position and before-condition.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "Stop in front of the small sink, before you reach the grill."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction contains the candidate stages in the same lexical order; the newline is only the intended stage separator."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "All commanded movements, target-identifying cues, crossings, and the terminal sink placement before the grill are preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the oven approach, identified archway crossing, subsequent left doorway crossing, and final before-grill stop in source order."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both stages have supported entries, processes, targets, and endings; the final stage retains the terminal stop and its spatial condition."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The first stage completes the archway crossing, providing a supported inherited pose for the next left-doorway action."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The cut follows a completed threshold crossing and leaves a distinct doorway-and-sink objective without fragmenting a coupled maneuver."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Every candidate command is source-supported, and every material source requirement remains executable in the rendered route."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring any additional location or heading.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The right-hand archway past the painting of the girl in a blue bonnet.",
+              "candidate_quotes": [
+                "the archway on your right that is past the painting of the girl in a blue bonnet"
+              ]
+            },
+            "process": {
+              "text": "Approach the oven, then cross the identified right-hand archway.",
+              "candidate_quotes": [
+                "Walk toward the oven.",
+                "Go through the archway on your right that is past the painting of the girl in a blue bonnet."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the crossing through the identified archway; the boundary adds no physical stop.",
+              "candidate_quotes": [
+                "Go through the archway on your right that is past the painting of the girl in a blue bonnet."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Select the archway on the right that is past the painting of the girl in a blue bonnet.",
+              "candidate_quotes": [
+                "on your right",
+                "past the painting of the girl in a blue bonnet"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Walk toward the oven.",
+              "Go through the archway on your right that is past the painting of the girl in a blue bonnet."
+            ],
+            "carryover": [
+              "The identified right-hand archway has been crossed, establishing the pose from which the left doorway is selected."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "inherited_pose",
+              "text": "Continue from the completed archway crossing; no additional textual anchor is needed for the next left-doorway action.",
+              "candidate_quotes": [
+                "Go through the doorway on your left."
+              ]
+            },
+            "target": {
+              "text": "The terminal position in front of the small sink, reached before the grill.",
+              "candidate_quotes": [
+                "Stop in front of the small sink, before you reach the grill."
+              ]
+            },
+            "process": {
+              "text": "Cross the doorway on the left and stop in front of the small sink before reaching the grill.",
+              "candidate_quotes": [
+                "Go through the doorway on your left.",
+                "Stop in front of the small sink, before you reach the grill."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Stop in front of the small sink before reaching the grill.",
+              "candidate_quotes": [
+                "Stop in front of the small sink, before you reach the grill."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "The doorway is on the left, and the sink stop must occur before reaching the grill.",
+              "candidate_quotes": [
+                "doorway on your left",
+                "before you reach the grill"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-03",
+              "SRC-04"
+            ],
+            "source_quotes": [
+              "Go through the doorway on your left.",
+              "Stop in front of the small sink, before you reach the grill."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes the crossing through the right-hand archway past the painting.",
+              "candidate_quote": "Go through the archway on your right that is past the painting of the girl in a blue bonnet."
+            },
+            "next_entry": {
+              "text": "From the resulting pose, the next unperformed action is to cross the doorway on the left.",
+              "candidate_quote": "Go through the doorway on your left."
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The archway crossing is complete, and the route continues directly with the left-doorway crossing."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The source orders the left-doorway crossing after the identified archway crossing. Stage 0 completes that threshold event, so stage 1 can inherit the resulting ordinary pose without repeating the transition."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-027",
+        "R2R-REV-035",
+        "R2R-REV-009",
+        "R2R-REV-022",
+        "R2R-DIAG-19",
+        "R2R-DIAG-22"
+      ],
+      "system_sha256": "d220bc5e94b05bd307733f880d2432d417e10213ff9158bcb1ecee011539603f",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a249b1-2a8a-7983-ac8b-acf664d2caa8"
+    }
+  ]
+}

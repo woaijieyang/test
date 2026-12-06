@@ -1,0 +1,554 @@
+{
+  "id": "28",
+  "scope": "micro",
+  "source": "Exit the room through the door on the right. Walk past the stairs and the bathroom and enter the room with the cardboard boxes. Stop by the doorway on the left that leads to the living room. ",
+  "final_Actor": "Exit the room through the door on the right.\nAfter exiting through the door on the right, walk past the stairs and the bathroom and enter the room with the cardboard boxes.\nInside the room with the cardboard boxes, stop by the doorway on the left that leads to the living room. ",
+  "metrics": {
+    "sr": 1.0,
+    "spl": 0.9063220018053914,
+    "ndtw": 0.7425364147258605,
+    "ne": 0.9539997577667236,
+    "oracle_sr": 1.0
+  },
+  "steps": 65,
+  "actual_source_label": "current",
+  "original_record": "outputs/subtaskAdapter/v664-p2-C2M15-candidate-20261206-r0/records/b20cfe9d11ad1e0dde45d9fd/result.json",
+  "original_record_sha256": "9cc91de22ea0c016b148cdbea2c473fe3c40b0ecb070dbd0450f2e2f0e09290d",
+  "trace": "outputs/subtaskAdapter/v664-p2-targeted-20261127/navigation-C2M15-gpu67/v664-p2-C2M15-candidate-20261206-r0/navigation-batch004/runs/D-r2r-004/trace/episodes/b20cfe9d11ad1e0dde45d9fd40e96692bb71005ad8f543f316c7639c2ccd412c/trace.jsonl",
+  "trace_sha256": "21b587cb5ac77ec80800717f6c61cd08f026428f37ad98addc2d6392150c42c0",
+  "current_source_compatibility_checks": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "actual_thread": "01a24962-0979-7343-8e23-cedece0a94e0",
+      "actual_system_sha256": "7ee39ac0848a01b859426910b5f1b99794ca32331002ea83d0dc41a948a63698",
+      "current_visible_context_equal": true
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "actual_thread": "01a24962-986b-7412-88f3-6cd71ab7873e",
+      "actual_system_sha256": "710b5c9f463e4c04784ff972c917a195b8dc45f5416b41d93726a0c29f1f8f44",
+      "current_visible_context_equal": true
+    }
+  ],
+  "historical_receipt_not_relabelled": true,
+  "calls": [
+    {
+      "role": "generator",
+      "phase": "initial",
+      "raw_output": {
+        "status": "ok",
+        "subtasks": [
+          "Exit the room through the door on the right.",
+          "After exiting through the door on the right, walk past the stairs and the bathroom and enter the room with the cardboard boxes.",
+          "Inside the room with the cardboard boxes, stop by the doorway on the left that leads to the living room."
+        ],
+        "issues": [],
+        "stage_audit": [
+          {
+            "subtask_index": 0,
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start without inferring any additional pose.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "Exit the current room through its right-hand door.",
+              "candidate_quotes": [
+                "Exit the room through the door on the right."
+              ]
+            },
+            "process": {
+              "text": "Exit the room through the specified door.",
+              "candidate_quotes": [
+                "Exit the room through the door on the right."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The stage ends when the right-hand doorway has been crossed to exit the room; no stop is added.",
+              "candidate_quotes": [
+                "Exit the room through the door on the right."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Use the door on the right.",
+              "candidate_quotes": [
+                "door on the right"
+              ]
+            },
+            "source_quotes": [
+              "Exit the room through the door on the right."
+            ],
+            "carryover": [
+              "The room has been exited through the right-hand door, establishing the starting context for the following walk."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "entry": {
+              "mode": "explicit_context",
+              "text": "Continue after the preceding exit through the right-hand door.",
+              "candidate_quotes": [
+                "After exiting through the door on the right"
+              ]
+            },
+            "target": {
+              "text": "Enter the room identified by the cardboard boxes.",
+              "candidate_quotes": [
+                "enter the room with the cardboard boxes."
+              ]
+            },
+            "process": {
+              "text": "Walk past both the stairs and the bathroom, then enter the room with the cardboard boxes.",
+              "candidate_quotes": [
+                "walk past the stairs and the bathroom and enter the room with the cardboard boxes."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The stage ends with entry into the room containing the cardboard boxes; the boundary adds no stop.",
+              "candidate_quotes": [
+                "enter the room with the cardboard boxes."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Pass the stairs and the bathroom before entering the room identified by cardboard boxes.",
+              "candidate_quotes": [
+                "past the stairs and the bathroom",
+                "room with the cardboard boxes"
+              ]
+            },
+            "source_quotes": [
+              "Walk past the stairs and the bathroom and enter the room with the cardboard boxes."
+            ],
+            "carryover": [
+              "The agent is inside the room with the cardboard boxes, which supplies the frame for selecting the left-hand doorway."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "entry": {
+              "mode": "explicit_context",
+              "text": "Begin this placement inside the room with the cardboard boxes.",
+              "candidate_quotes": [
+                "Inside the room with the cardboard boxes"
+              ]
+            },
+            "target": {
+              "text": "Stop by the left-hand doorway identified as leading to the living room, without entering it.",
+              "candidate_quotes": [
+                "stop by the doorway on the left that leads to the living room."
+              ]
+            },
+            "process": {
+              "text": "Move to the specified doorway and stop beside it.",
+              "candidate_quotes": [
+                "stop by the doorway on the left that leads to the living room."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "The route ends at the required stopping position beside the left-hand doorway leading to the living room.",
+              "candidate_quotes": [
+                "stop by the doorway on the left that leads to the living room."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Select the doorway on the left that leads to the living room and stop by it; living-room entry is not requested.",
+              "candidate_quotes": [
+                "doorway on the left that leads to the living room"
+              ]
+            },
+            "source_quotes": [
+              "Stop by the doorway on the left that leads to the living room."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The initial room has been exited through the right-hand door.",
+              "candidate_quote": "Exit the room through the door on the right."
+            },
+            "next_entry": {
+              "text": "The next walk begins after that right-hand-door exit.",
+              "candidate_quote": "After exiting through the door on the right"
+            },
+            "shared_context": [
+              {
+                "kind": "inherited_context",
+                "text": "The completed right-hand-door exit establishes the context for walking past the stairs and bathroom."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The first stage completes the expressly required room exit, and the second stage explicitly binds its first movement to that completed transition."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "Entry into the room with the cardboard boxes is complete.",
+              "candidate_quote": "enter the room with the cardboard boxes."
+            },
+            "next_entry": {
+              "text": "The final placement begins inside that same cardboard-box room.",
+              "candidate_quote": "Inside the room with the cardboard boxes"
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The entered cardboard-box room supplies the region-relative frame for selecting the doorway on the left."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "The second stage completes entry into the cardboard-box room, and the final stage uses that established room to locate the left-hand doorway where the agent must stop."
+          }
+        ]
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-GEN-016",
+        "R2R-GEN-035",
+        "R2R-GEN-022",
+        "R2R-GEN-032",
+        "R2R-GEN-009"
+      ],
+      "system_sha256": "7ee39ac0848a01b859426910b5f1b99794ca32331002ea83d0dc41a948a63698",
+      "schema_sha256": "4759ed0f5f6c69529a2538e22d0a86535716d4b6a03ee46a02c5d89814f7d645",
+      "actual_thread": "01a24962-0979-7343-8e23-cedece0a94e0"
+    },
+    {
+      "role": "reviewer",
+      "phase": "review",
+      "raw_output": {
+        "verdict": "pass",
+        "dimensions": {
+          "source_fidelity": "pass",
+          "closure_handoff": "pass",
+          "segmentation_adequacy": "pass"
+        },
+        "source_coverage": [
+          {
+            "requirement_id": "SRC-01",
+            "source_quote": "Exit the room through the door on the right.",
+            "requirement": "Exit the starting room through the door on the right.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 0,
+                "quote": "Exit the room through the door on the right."
+              },
+              {
+                "subtask_index": 1,
+                "quote": "After exiting through the door on the right"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-02",
+            "source_quote": "Walk past the stairs and the bathroom and enter the room with the cardboard boxes.",
+            "requirement": "After the exit, pass the stairs and bathroom in order and enter the room identified by cardboard boxes.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 1,
+                "quote": "walk past the stairs and the bathroom and enter the room with the cardboard boxes."
+              },
+              {
+                "subtask_index": 2,
+                "quote": "Inside the room with the cardboard boxes"
+              }
+            ],
+            "status": "covered"
+          },
+          {
+            "requirement_id": "SRC-03",
+            "source_quote": "Stop by the doorway on the left that leads to the living room.",
+            "requirement": "Stop beside the left-hand doorway identified as leading to the living room.",
+            "candidate_evidence": [
+              {
+                "subtask_index": 2,
+                "quote": "stop by the doorway on the left that leads to the living room."
+              }
+            ],
+            "status": "covered"
+          }
+        ],
+        "layer_checks": [
+          {
+            "layer": "L0_integrity",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The rendered instruction lexically matches the three candidate stages; newline separation introduces no semantic difference."
+          },
+          {
+            "layer": "L1_source_coverage",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The right-hand exit, ordered landmark pass, cardboard-box room entry, and final stop by the identified left doorway are all preserved."
+          },
+          {
+            "layer": "L2_dependencies",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The candidate preserves the source order and correctly binds each later stage to the transition completed by the preceding stage."
+          },
+          {
+            "layer": "L3_stage_checks",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Each stage has a supported entry, process, target, and closing event, including the explicit terminal stop in the final stage."
+          },
+          {
+            "layer": "L4_handoffs",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Both adjacent handoffs follow completed entry or exit events and retain only source-supported regional context."
+          },
+          {
+            "layer": "L5_grouping",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "The boundaries follow the completed room exit and cardboard-box room entry, exposing distinct subsequent objectives without fragmenting a coupled maneuver."
+          },
+          {
+            "layer": "L6_route_readback",
+            "status": "pass",
+            "finding_indices": [],
+            "conclusion": "Every candidate command is source-supported, and every material source requirement survives in executable order."
+          }
+        ],
+        "findings": [],
+        "stage_checks": [
+          {
+            "subtask_index": 0,
+            "status": "supported",
+            "entry": {
+              "mode": "episode_start",
+              "text": "Begin at the episode start; no additional location or heading is inferred.",
+              "candidate_quotes": []
+            },
+            "target": {
+              "text": "The door on the right as the required exit from the starting room.",
+              "candidate_quotes": [
+                "the door on the right"
+              ]
+            },
+            "process": {
+              "text": "Exit the room through the specified right-hand door.",
+              "candidate_quotes": [
+                "Exit the room through the door on the right."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete the exit through the door on the right; no physical stop is added at the boundary.",
+              "candidate_quotes": [
+                "Exit the room through the door on the right."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Select the exit door by its right-side relation.",
+              "candidate_quotes": [
+                "door on the right"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01"
+            ],
+            "source_quotes": [
+              "Exit the room through the door on the right."
+            ],
+            "carryover": [
+              "The room exit through the right-hand door is complete."
+            ]
+          },
+          {
+            "subtask_index": 1,
+            "status": "supported",
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly begins after the right-hand doorway exit completed in the preceding stage.",
+              "candidate_quotes": [
+                "After exiting through the door on the right"
+              ]
+            },
+            "target": {
+              "text": "The room identified by the cardboard boxes.",
+              "candidate_quotes": [
+                "enter the room with the cardboard boxes."
+              ]
+            },
+            "process": {
+              "text": "From the completed exit, walk past the stairs and bathroom and enter the cardboard-box room.",
+              "candidate_quotes": [
+                "After exiting through the door on the right, walk past the stairs and the bathroom and enter the room with the cardboard boxes."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Complete entry into the room with the cardboard boxes; the boundary adds no stop.",
+              "candidate_quotes": [
+                "enter the room with the cardboard boxes."
+              ],
+              "stop_scope": "none"
+            },
+            "conditions": {
+              "text": "Preserve the post-exit sequence past the stairs and bathroom and use the cardboard boxes to identify the destination room.",
+              "candidate_quotes": [
+                "After exiting through the door on the right",
+                "past the stairs and the bathroom",
+                "room with the cardboard boxes"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "source_quotes": [
+              "Exit the room through the door on the right.",
+              "Walk past the stairs and the bathroom and enter the room with the cardboard boxes."
+            ],
+            "carryover": [
+              "Entry into the room with the cardboard boxes is complete."
+            ]
+          },
+          {
+            "subtask_index": 2,
+            "status": "supported",
+            "entry": {
+              "mode": "explicit_context",
+              "text": "The stage explicitly places the agent inside the cardboard-box room entered by the preceding stage.",
+              "candidate_quotes": [
+                "Inside the room with the cardboard boxes"
+              ]
+            },
+            "target": {
+              "text": "The stopping position by the left-hand doorway that leads to the living room.",
+              "candidate_quotes": [
+                "stop by the doorway on the left that leads to the living room."
+              ]
+            },
+            "process": {
+              "text": "Inside the cardboard-box room, move to and stop by the specified left-hand living-room doorway.",
+              "candidate_quotes": [
+                "Inside the room with the cardboard boxes, stop by the doorway on the left that leads to the living room."
+              ]
+            },
+            "ending": {
+              "kind": "explicit_event",
+              "text": "Stop by the left-hand doorway identified as leading to the living room.",
+              "candidate_quotes": [
+                "stop by the doorway on the left that leads to the living room."
+              ],
+              "stop_scope": "terminal"
+            },
+            "conditions": {
+              "text": "Select the doorway by both its left-side relation and its connection to the living room.",
+              "candidate_quotes": [
+                "doorway on the left",
+                "that leads to the living room"
+              ]
+            },
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "source_quotes": [
+              "Walk past the stairs and the bathroom and enter the room with the cardboard boxes.",
+              "Stop by the doorway on the left that leads to the living room."
+            ],
+            "carryover": []
+          }
+        ],
+        "handoffs": [
+          {
+            "from_subtask_index": 0,
+            "to_subtask_index": 1,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The first stage completes the required exit through the right-hand door.",
+              "candidate_quote": "Exit the room through the door on the right."
+            },
+            "next_entry": {
+              "text": "The second stage treats that completed exit as context before beginning the landmark-passing movement.",
+              "candidate_quote": "After exiting through the door on the right, walk past the stairs and the bathroom"
+            },
+            "shared_context": [
+              {
+                "kind": "temporal_state",
+                "text": "The exit through the right-hand door has occurred; walking past the stairs and bathroom is the next unperformed action."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-01",
+              "SRC-02"
+            ],
+            "handoff_rationale": "The left stage executes the doorway exit, while the right stage explicitly references that completed event and continues with the next source-prescribed movement."
+          },
+          {
+            "from_subtask_index": 1,
+            "to_subtask_index": 2,
+            "status": "supported",
+            "preceding_exit": {
+              "text": "The second stage completes entry into the room with the cardboard boxes.",
+              "candidate_quote": "enter the room with the cardboard boxes."
+            },
+            "next_entry": {
+              "text": "The third stage uses the established cardboard-box room as context for selecting the final doorway and stopping position.",
+              "candidate_quote": "Inside the room with the cardboard boxes, stop by the doorway on the left that leads to the living room."
+            },
+            "shared_context": [
+              {
+                "kind": "entity_or_region",
+                "text": "The agent is inside the room identified by the cardboard boxes."
+              }
+            ],
+            "source_requirement_ids": [
+              "SRC-02",
+              "SRC-03"
+            ],
+            "handoff_rationale": "Actual entry into the cardboard-box room is complete before the final stage selects the left-hand living-room doorway and performs the required stop."
+          }
+        ],
+        "prior_finding_reviews": []
+      },
+      "validation_state": "validated",
+      "validation_error": null,
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "selected_example_ids": [
+        "R2R-REV-016",
+        "R2R-REV-035",
+        "R2R-REV-022",
+        "R2R-REV-032",
+        "R2R-REV-009",
+        "R2R-DIAG-04",
+        "R2R-DIAG-13",
+        "R2R-DIAG-07"
+      ],
+      "system_sha256": "710b5c9f463e4c04784ff972c917a195b8dc45f5416b41d93726a0c29f1f8f44",
+      "schema_sha256": "05d270f9caf762d824903a210eccc5a3f7a1979c8b752037857fa2b6f57591e6",
+      "actual_thread": "01a24962-986b-7412-88f3-6cd71ab7873e"
+    }
+  ]
+}
